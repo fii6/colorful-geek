@@ -847,6 +847,37 @@ button:hover { background: var(--bg-muted); }
   text-align: center;
 }
 
+.post-body ul.contains-task-list { padding-left: 1.6em; }
+.post-body ul.contains-task-list .contains-task-list { padding-left: 1.4em; }
+.post-body li.task-list-item { padding-left: 0; }
+.post-body li.task-list-item::before { content: none; }
+.post-body li.task-list-item > input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 1em;
+  height: 1em;
+  margin: 0 0.5em 0 -1.55em;
+  vertical-align: -0.15em;
+  border: 1px solid var(--border-default);
+  border-radius: 3px;
+  background: var(--bg-subtle);
+  display: inline-grid;
+  place-content: center;
+  cursor: default;
+}
+.post-body li.task-list-item > input[type="checkbox"]:checked {
+  background: var(--success-fg);
+  border-color: var(--success-fg);
+}
+.post-body li.task-list-item > input[type="checkbox"]:checked::before {
+  content: "\f00c";
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  color: #fff;
+  font-size: 0.72em;
+  line-height: 1;
+}
+
 .post-body blockquote {
   margin: 1.4em 0;
   padding: 10px 18px;
