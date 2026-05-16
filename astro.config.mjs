@@ -1,4 +1,6 @@
 import { defineConfig } from 'astro/config';
+import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { join } from 'node:path';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import expressiveCode from 'astro-expressive-code';
@@ -9,8 +11,9 @@ import rehypeAutolinkHeadings from 'rehype-autolink-headings';
 import remarkGithubBlockquoteAlert from 'remark-github-blockquote-alert';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
-import { siteConfig } from './src/lib/site-config.js';
+import { siteConfig, themeConfig } from './src/lib/site-config.js';
 import { pluginCustomCopyButton } from './src/plugins/expressive-code/custom-copy-button.ts';
+import { pluginLanguageBadge } from './src/plugins/expressive-code/language-badge.ts';
 
 function remarkMermaidBlock() {
   const escape = (s) =>
@@ -30,6 +33,83 @@ function remarkMermaidBlock() {
   return (tree) => walk(tree);
 }
 
+// Build a Map of URL pathname → lastmod ISO string, scanned from
+// src/content/posts and src/content/pages frontmatter. The sitemap
+// integration's serialize() hook reads from this map so search engines
+// know when each page actually changed.
+function buildLastmodMap() {
+  const map = new Map();
+  // Extract a scalar value for `key` from a YAML frontmatter block.
+  // Handles plain, single-quoted, and double-quoted values. Block scalars
+  // (`>`, `|`) and arrays/maps return null — those forms aren't used for
+  // dates in this project.
+  const fmDate = (text, key) => {
+    const re = new RegExp(`^${key}:[ \\t]*(.+?)[ \\t]*$`, 'm');
+    const m = text.match(re);
+    if (!m) return null;
+    let v = m[1];
+    if (v === '>' || v === '|' || v === '>-' || v === '|-') return null;
+    // strip a matching pair of surrounding quotes
+    if ((v.startsWith('"') && v.endsWith('"') && v.length >= 2) ||
+        (v.startsWith("'") && v.endsWith("'") && v.length >= 2)) {
+      v = v.slice(1, -1);
+    }
+    return v.trim() || null;
+  };
+  const scan = (dir, toPath) => {
+    let entries;
+    try { entries = readdirSync(dir, { withFileTypes: true }); }
+    catch (e) { return; }
+    for (const ent of entries) {
+      if (!ent.isFile()) continue;
+      if (!/\.(md|mdx)$/.test(ent.name)) continue;
+      const full = join(dir, ent.name);
+      const slug = ent.name.replace(/\.(md|mdx)$/, '');
+      const text = readFileSync(full, 'utf8');
+      const fmMatch = text.match(/^---\n([\s\S]*?)\n---/);
+      const front = fmMatch ? fmMatch[1] : '';
+      const updated = fmDate(front, 'updated') || fmDate(front, 'date');
+      let iso;
+      if (updated) {
+        const d = new Date(updated);
+        if (!Number.isNaN(+d)) iso = d.toISOString();
+      }
+      if (!iso) {
+        try { iso = statSync(full).mtime.toISOString(); } catch (e) {}
+      }
+      if (iso) map.set(toPath(slug), iso);
+    }
+  };
+  scan('./src/content/posts', (slug) => `/posts/${slug}/`);
+  scan('./src/content/pages', (slug) => `/${slug}/`);
+  return map;
+}
+
+const LASTMOD_MAP = buildLastmodMap();
+const postConfig = themeConfig.post || {};
+const expressiveCodePlugins = [
+  pluginCollapsibleSections(),
+  pluginLineNumbers(),
+];
+if (postConfig.copy_code !== false) expressiveCodePlugins.push(pluginCustomCopyButton());
+if (postConfig.lang_badge !== false) expressiveCodePlugins.push(pluginLanguageBadge());
+
+const remarkPlugins = [remarkMermaidBlock];
+if (postConfig.callouts !== false) remarkPlugins.push(remarkGithubBlockquoteAlert);
+remarkPlugins.push(remarkMath);
+
+const rehypePlugins = [rehypeSlug];
+if (postConfig.heading_anchors !== false) {
+  rehypePlugins.push([
+    rehypeAutolinkHeadings,
+    {
+      behavior: 'prepend',
+      properties: { className: ['headerlink'], ariaHidden: 'true', tabIndex: -1 },
+    },
+  ]);
+}
+rehypePlugins.push(rehypeKatex);
+
 export default defineConfig({
   site: siteConfig.url,
   trailingSlash: 'ignore',
@@ -38,11 +118,7 @@ export default defineConfig({
       themes: ['github-dark-high-contrast', 'github-light-default'],
       themeCssSelector: (theme) => `[data-theme='${theme.type}']`,
       useDarkModeMediaQuery: false,
-      plugins: [
-        pluginCollapsibleSections(),
-        pluginLineNumbers(),
-        pluginCustomCopyButton(),
-      ],
+      plugins: expressiveCodePlugins,
       defaultProps: {
         wrap: false,
         overridesByLang: {
@@ -79,20 +155,20 @@ export default defineConfig({
       },
     }),
     mdx(),
-    sitemap(),
+    sitemap({
+      serialize(item) {
+        try {
+          const path = new URL(item.url).pathname;
+          const lastmod = LASTMOD_MAP.get(path);
+          if (lastmod) item.lastmod = lastmod;
+        } catch (e) {}
+        if (item.url.endsWith('/')) item.changefreq = 'weekly';
+        return item;
+      },
+    }),
   ],
   markdown: {
-    remarkPlugins: [remarkMermaidBlock, remarkGithubBlockquoteAlert, remarkMath],
-    rehypePlugins: [
-      rehypeSlug,
-      [
-        rehypeAutolinkHeadings,
-        {
-          behavior: 'prepend',
-          properties: { className: ['headerlink'], ariaHidden: 'true', tabIndex: -1 },
-        },
-      ],
-      rehypeKatex,
-    ],
+    remarkPlugins,
+    rehypePlugins,
   },
 });

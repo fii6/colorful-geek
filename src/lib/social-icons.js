@@ -1,4 +1,4 @@
-// Social icon registry — same set ported from the Hexo sidebar.ejs.
+// Social icon registry used by the profile sidebar.
 
 export const SOCIAL_ALIASES = { x: 'twitter', mail: 'email', tg: 'telegram', gh: 'github' };
 

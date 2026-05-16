@@ -20,6 +20,8 @@ const posts = defineCollection({
     reward: z.boolean().optional().default(true),
     toc: z.boolean().optional().default(true),
     published: z.boolean().optional().default(true),
+    math: z.boolean().optional(),
+    mermaid: z.boolean().optional(),
   }),
 });
 

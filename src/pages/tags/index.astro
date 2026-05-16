@@ -28,3 +28,50 @@ const tags = buildTaxonomy(posts, 'tags');
     </ul>
   </section>
 </BaseLayout>
+
+<style is:global>
+  .tag-cloud,
+  .tag-label-grid {
+    list-style: none;
+    margin: 16px 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .tag-cloud a,
+  .tag-label-grid a {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 14px;
+    border: 1px solid hsla(var(--tag-hue, 210), var(--tag-border-s, 60%), var(--tag-border-l, 55%), var(--tag-border-a, 0.45));
+    border-radius: 999px;
+    font-size: 13px;
+    color: hsl(var(--tag-hue, 210), var(--tag-text-s, 70%), var(--tag-text-l, 65%));
+    background: hsla(var(--tag-hue, 210), var(--tag-bg-s, 70%), var(--tag-bg-l, 50%), var(--tag-bg-a, 0.10));
+    transition: color 160ms ease, border-color 160ms ease,
+                background 160ms ease, transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 220ms ease;
+  }
+  .tag-cloud a:hover,
+  .tag-label-grid a:hover {
+    color: hsl(var(--tag-hue, 210), var(--tag-text-hover-s, 80%), var(--tag-text-hover-l, 75%));
+    border-color: hsl(var(--tag-hue, 210), var(--tag-border-hover-s, 70%), var(--tag-border-hover-l, 60%));
+    background: hsla(var(--tag-hue, 210), var(--tag-bg-s, 70%), var(--tag-bg-l, 50%), var(--tag-bg-hover-a, 0.20));
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 4px 14px hsla(var(--tag-hue, 210), var(--tag-bg-s, 70%), var(--tag-bg-l, 50%), 0.28);
+  }
+  .tag-cloud .count,
+  .tag-label-grid .count {
+    color: hsla(var(--tag-hue, 210), var(--tag-text-s, 70%), var(--tag-text-l, 65%), 0.7);
+    font-size: 11px;
+  }
+  .tag-label-grid .tag-mini-icon {
+    flex-shrink: 0;
+    color: inherit;
+    transition: color 120ms ease;
+  }
+  .tag-label-grid a:hover .tag-mini-icon { color: inherit; }
+</style>
+

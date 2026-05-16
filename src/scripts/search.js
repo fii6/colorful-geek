@@ -4,8 +4,16 @@
 //
 // During `astro dev` Pagefind has not yet indexed anything, so the search
 // input will load the runtime lazily on first input and report no results.
+//
+// This module is now lazy-imported by main.js the first time the user opens
+// the search overlay, so non-searching visitors never pay for it.
 
-(function () {
+let initialized = false;
+
+export function initSearch() {
+  if (initialized) return;
+  initialized = true;
+
   const input = document.getElementById('search-input');
   const resultsEl = document.getElementById('search-results');
   if (!input || !resultsEl) return;
@@ -20,15 +28,11 @@
     if (unavailable) return null;
     if (loading) return loading;
 
-    // Skip entirely in `astro dev` — Pagefind is a post-build step against
-    // `dist/`, so the bundle never exists during development.
     if (import.meta.env.DEV) {
       unavailable = true;
       return null;
     }
 
-    // Probe with HEAD first so we don't log a noisy 404 when the index hasn't
-    // been generated yet (e.g. previewing a build without the index step).
     const pagefindUrl = new URL('/pagefind/pagefind.js', window.location.origin).href;
     loading = fetch(pagefindUrl, { method: 'HEAD' })
       .then(function (res) {
@@ -51,7 +55,6 @@
   }
 
   function highlightWrap(html) {
-    // Pagefind's excerpt already includes <mark> tags around hits.
     return html;
   }
 
@@ -78,7 +81,7 @@
       .map(function (d, i) {
         const title = (d.meta && d.meta.title) || d.url;
         return (
-          '<a class="result" href="' + d.url + '" data-idx="' + i + '">' +
+          '<a class="result" href="' + escapeHtml(d.url) + '" data-idx="' + i + '">' +
           '<span class="result-title">' + escapeHtml(title) + '</span>' +
           '<span class="result-snippet">' + highlightWrap(d.excerpt) + '</span>' +
           '</a>'
@@ -130,6 +133,8 @@
     }
   });
 
-  // Preload pagefind on first focus.
-  input.addEventListener('focus', loadPagefind, { once: true });
-})();
+  // Kick off the Pagefind probe right away so the index is warm by the time
+  // the user starts typing.
+  loadPagefind();
+}
+

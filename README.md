@@ -1,6 +1,6 @@
 # theme-colorful-geek-astro
 
-GitHub Dark terminal-style blog, ported from the Hexo theme `colorful-geek` to Astro 5.
+GitHub Dark terminal-style blog theme built with Astro 6.
 
 **Live demo:** <https://colorful-geek.pages.dev/>
 
@@ -29,11 +29,11 @@ npm run build:site   # astro build only — Pagefind step skipped
 npm run index        # run later on a supported host (linux/mac x86_64/arm64)
 ```
 
-The site itself builds & previews fine without the index; the search overlay will say "search index unavailable" until `npm run index` has been run against `dist/`.
+The site itself builds and previews without the Pagefind index. Search requires `npm run index` to be run against `dist/` on a supported host.
 
 ## Site & theme configuration
 
-All configuration lives in `src/lib/site-config.js`. The shape mirrors the Hexo `_config.yml` + theme `_config.yml`:
+All configuration lives in `src/lib/site-config.js`:
 
 - `siteConfig.url`, `title`, `author`, `description`, `language` — top-level site
 - `themeConfig.brand`, `header`, `menu`, `sidebar`, `profile`, `post`, `license`, `reward`, `appearance`, `footer`, `friend_links`, `favicon`, `since`
@@ -74,33 +74,19 @@ Static pages live under `src/content/pages/*.md`.
 - 404 page, archives, categories/tags index + per-taxonomy listings
 - Friend-links page, RSS feed, sitemap
 
-## Layout map (Hexo → Astro)
+## Project Structure
 
-| Hexo template                       | Astro file                              |
-|-------------------------------------|------------------------------------------|
-| `layout/layout.ejs`                 | `src/layouts/BaseLayout.astro`           |
-| `layout/_partial/head.ejs`          | `src/components/Head.astro`              |
-| `layout/_partial/header.ejs`        | `src/components/Header.astro`            |
-| `layout/_partial/footer.ejs`        | `src/components/Footer.astro`            |
-| `layout/_partial/sidebar.ejs`       | `src/components/Sidebar.astro`           |
-| `layout/_partial/search.ejs`        | `src/components/SearchOverlay.astro`     |
-| `layout/_partial/reading-progress`  | `src/components/ReadingProgress.astro`   |
-| `layout/_partial/post-card.ejs`     | `src/components/PostCard.astro`          |
-| `layout/_partial/pagination.ejs`    | `src/components/Pagination.astro`        |
-| `layout/_partial/license.ejs`       | `src/components/License.astro`           |
-| `layout/_partial/reward.ejs`        | `src/components/Reward.astro`            |
-| `layout/_partial/related-posts.ejs` | `src/components/RelatedPosts.astro`      |
-| `layout/_partial/toc.ejs`           | `src/components/Toc.astro`               |
-| `layout/index.ejs`                  | `src/pages/index.astro` + `page/[page].astro` |
-| `layout/post.ejs`                   | `src/pages/posts/[...slug].astro`        |
-| `layout/page.ejs`                   | `src/pages/[slug].astro`                 |
-| `layout/archive.ejs`                | `src/pages/archives/index.astro`         |
-| `layout/category.ejs`               | `src/pages/categories/[name].astro`      |
-| `layout/categories.ejs`             | `src/pages/categories/index.astro`       |
-| `layout/tag.ejs`                    | `src/pages/tags/[name].astro`            |
-| `layout/tags.ejs`                   | `src/pages/tags/index.astro`             |
-| `layout/links.ejs`                  | `src/pages/links.astro`                  |
-| `layout/404.ejs`                    | `src/pages/404.astro`                    |
+| Path | Purpose |
+| --- | --- |
+| `src/content/posts/` | Blog posts |
+| `src/content/pages/` | Static pages |
+| `src/lib/site-config.js` | Site and theme configuration |
+| `src/components/` | Shared UI components |
+| `src/layouts/BaseLayout.astro` | Page shell |
+| `src/pages/` | Routes and listing pages |
+| `src/styles/` | Global theme styles |
+| `public/` | Static assets copied to the site root |
+| `astro.config.mjs` | Astro, Markdown, Mermaid, KaTeX, sitemap, and syntax-highlight configuration |
 
 ---
 

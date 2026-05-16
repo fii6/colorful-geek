@@ -43,3 +43,96 @@ for (const post of posts) {
     </div>
   </section>
 </BaseLayout>
+
+<style is:global>
+  /* Timeline — vertical line with year nodes and post nodes */
+  .timeline {
+    position: relative;
+    margin: 24px 0 0;
+    padding-left: 26px;
+  }
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: 8px;
+    bottom: 8px;
+    width: 1px;
+    background: linear-gradient(
+      to bottom,
+      transparent 0,
+      var(--border-default) 12px,
+      var(--border-default) calc(100% - 12px),
+      transparent 100%
+    );
+  }
+
+  .timeline-year {
+    position: relative;
+    margin: 28px 0 14px;
+    padding-left: 6px;
+    font-family: var(--font-mono);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--accent-fg);
+    letter-spacing: 0.02em;
+  }
+  .timeline-year:first-child { margin-top: 8px; }
+  .timeline-year::before {
+    content: "";
+    position: absolute;
+    left: -26px;
+    top: 50%;
+    width: 13px;
+    height: 13px;
+    border: 2px solid var(--accent-fg);
+    background: var(--bg-subtle);
+    border-radius: 50%;
+    transform: translateY(-50%);
+    box-shadow: 0 0 0 3px rgba(88,166,255,0.10);
+  }
+
+  .timeline-item {
+    position: relative;
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    padding: 8px 0 8px 6px;
+    border-bottom: 1px dashed var(--border-subtle);
+    transition: transform 160ms ease;
+  }
+  .timeline-item:last-child { border-bottom: 0; }
+  .timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -25px;
+    top: 14px;
+    width: 11px;
+    height: 11px;
+    border: 1.5px solid var(--accent-fg);
+    background: var(--bg-subtle);
+    border-radius: 50%;
+    box-sizing: border-box;
+    transition: background 160ms ease, transform 160ms ease;
+  }
+  .timeline-item:hover { transform: translateX(2px); }
+  .timeline-item:hover::before {
+    background: var(--accent-fg);
+    transform: scale(1.15);
+  }
+  .timeline-date {
+    color: var(--fg-subtle);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+    width: 50px;
+    font-family: var(--font-mono);
+  }
+  .timeline-link {
+    color: var(--fg-default);
+    border-bottom: none;
+    transition: color 160ms ease;
+  }
+  .timeline-link:hover { color: var(--accent-fg); }
+</style>
+

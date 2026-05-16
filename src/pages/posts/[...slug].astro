@@ -12,6 +12,11 @@ import {
   formatDate,
   isoDate,
   stripHtml,
+  stripMarkdown,
+  normalizeList,
+  detectMath,
+  detectMermaid,
+  detectImages,
 } from '~/lib/posts.js';
 
 export async function getStaticPaths() {
@@ -30,20 +35,72 @@ const { post, prev, next } = Astro.props;
 const { Content } = await render(post);
 
 const data = post.data;
-const cover = data.cover || data.top_img || data.thumbnail;
+const cover = data.cover || data.top_img || data.thumbnail || data.banner;
 const showUpdated =
   themeConfig.post?.show_updated &&
   data.updated &&
   new Date(data.updated).toISOString() !== new Date(data.date).toISOString();
 
 const bodyText = stripHtml(post.body || '');
+const cleanBody = stripMarkdown(post.body || '');
+const rawBody = post.body || '';
+const hasMath = data.math === true || (data.math !== false && detectMath(rawBody));
+const hasMermaid = data.mermaid === true || (data.mermaid !== false && detectMermaid(rawBody));
+const hasImages = detectImages(rawBody);
+
+const tags = normalizeList(data.tags);
+const categories = normalizeList(data.categories);
+const author = data.author || siteConfig.author;
+const postDescription = data.description || cleanBody.slice(0, 160) || bodyText.slice(0, 160);
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site || siteConfig.url).toString();
+
+function absoluteUrl(value: string | undefined): string | undefined {
+  if (!value) return undefined;
+  if (/^https?:\/\//i.test(value)) return value;
+  const origin = (Astro.site && Astro.site.toString().replace(/\/$/, '')) || siteConfig.url || '';
+  if (!origin) return value;
+  return value.startsWith('/') ? `${origin}${value}` : `${origin}/${value}`;
+}
+
+const articleMeta = {
+  publishedTime: isoDate(data.date),
+  modifiedTime: isoDate(data.updated || data.date),
+  author,
+  tags,
+  section: categories[0],
+};
+
+const blogPostingJsonLd: Record<string, any> = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
+  headline: data.title,
+  description: postDescription,
+  datePublished: articleMeta.publishedTime,
+  dateModified: articleMeta.modifiedTime,
+  author: { '@type': 'Person', name: author },
+  publisher: {
+    '@type': 'Organization',
+    name: siteConfig.title,
+    logo: { '@type': 'ImageObject', url: absoluteUrl(themeConfig.favicon || siteConfig.og_image) },
+  },
+  url: canonicalUrl,
+};
+if (cover) blogPostingJsonLd.image = absoluteUrl(cover);
+if (tags.length) blogPostingJsonLd.keywords = tags.join(', ');
+if (categories[0]) blogPostingJsonLd.articleSection = categories[0];
 ---
 <BaseLayout
   pageType="post"
   title={data.title}
-  description={data.description || bodyText.slice(0, 160)}
+  description={postDescription}
   cover={cover}
-  keywords={(Array.isArray(data.tags) ? data.tags : data.tags ? [data.tags] : []).join(',')}
+  keywords={tags.join(',')}
+  hasMath={hasMath}
+  hasImages={hasImages}
+  hasMermaid={hasMermaid}
+  article={articleMeta}
+  jsonLd={blogPostingJsonLd}
 >
   <article class="post post-single" itemscope itemtype="https://schema.org/BlogPosting">
     <header class="post-header">
@@ -87,3 +144,297 @@ const bodyText = stripHtml(post.body || '');
     <Reward post={post} />
   </article>
 </BaseLayout>
+
+<style is:global>
+  /* ─── Post footer / nav ──────────────────────────────────────────────── */
+  .post-footer { margin-top: 32px; }
+
+  .post-nav {
+    display: grid;
+    gap: 12px;
+    grid-template-columns: 1fr;
+    margin: 24px 0;
+  }
+  @media (min-width: 720px) {
+    .post-nav { grid-template-columns: 1fr 1fr; }
+  }
+  .post-nav-prev, .post-nav-next {
+    display: block;
+    padding: 14px 16px;
+    background: var(--bg-default);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-base);
+    border-bottom: 1px solid var(--border-default);
+    color: var(--fg-default);
+    transition: border-color 120ms ease, transform 120ms ease;
+  }
+  .post-nav-prev:hover, .post-nav-next:hover {
+    border-color: var(--accent-fg);
+    transform: translateY(-1px);
+  }
+  .post-nav-next { text-align: right; }
+  .post-nav-label {
+    font-size: 12px;
+    color: var(--fg-muted);
+    margin-bottom: 4px;
+  }
+  .post-nav-label .prompt { color: var(--success-fg); }
+  .post-nav-title {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 14px;
+  }
+
+  /* ─── Related ─────────────────────────────────────────────────────────── */
+  .related-posts {
+    margin: 24px 0;
+    padding: 14px 16px;
+    background: var(--bg-default);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-base);
+  }
+  .related-header {
+    display: flex;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--fg-muted);
+    margin-bottom: 10px;
+  }
+  .related-header .prompt { color: var(--success-fg); }
+  .related-list {
+    list-style: none;
+    margin: 0; padding: 0;
+  }
+  .related-list li { padding: 4px 0; }
+  .related-list a {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: baseline;
+    border-bottom: 1px dashed var(--border-subtle);
+    padding: 4px 0;
+  }
+  .related-list a:hover { background: var(--bg-subtle); border-bottom-style: solid; }
+  .related-title { color: var(--fg-default); }
+  .related-list time { color: var(--fg-muted); font-size: 12px; flex-shrink: 0; }
+
+  /* ─── TOC ─────────────────────────────────────────────────────────────── */
+  .post-toc {
+    margin: 0 0 24px;
+    padding: 12px 16px;
+    background: var(--bg-default);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-base);
+    font-size: 13px;
+  }
+  .toc-header {
+    display: flex;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--fg-muted);
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed var(--border-subtle);
+  }
+  .toc-header .prompt { color: var(--success-fg); }
+  .post-toc ol, .post-toc ul {
+    list-style: none;
+    margin: 0;
+    padding-left: 14px;
+  }
+  .post-toc > .toc { padding-left: 0; }
+  .post-toc .toc-item { margin: 2px 0; }
+  .post-toc .toc-link {
+    color: var(--fg-muted);
+    border-bottom: none;
+    display: inline-block;
+    padding: 1px 4px;
+    border-radius: var(--radius-sm);
+  }
+  .post-toc .toc-link::before {
+    content: "├─ ";
+    color: var(--fg-subtle);
+  }
+  .post-toc .toc-link:hover { color: var(--fg-default); background: var(--bg-muted); }
+  .post-toc .toc-link.is-active {
+    color: var(--accent-fg);
+    background: rgba(56,139,253,0.10);
+  }
+
+  /* ─── License & Reward cards ──────────────────────────────────────────── */
+  .post-license {
+    margin-top: 24px;
+    padding: 16px 20px;
+    background: var(--bg-default);
+    border: 1px solid var(--border-default);
+    border-left: 3px solid var(--accent-fg);
+    border-radius: var(--radius-base);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .license-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-muted);
+  }
+  .license-cc {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--fg-muted);
+    flex-shrink: 0;
+  }
+  .license-cc svg { display: block; }
+  .license-name {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--accent-fg);
+    border-bottom: none;
+  }
+  .license-name:hover { text-decoration: underline; }
+  .license-meta {
+    margin: 0;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 14px;
+    row-gap: 6px;
+  }
+  .license-meta > div {
+    display: contents;
+  }
+  .license-meta dt {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--fg-muted);
+    white-space: nowrap;
+  }
+  .license-meta dt::after { content: ":"; margin-left: 2px; color: var(--fg-subtle); }
+  .license-meta dd {
+    margin: 0;
+    font-size: 13px;
+    color: var(--fg-default);
+    min-width: 0;
+    word-break: break-all;
+  }
+  .license-meta dd a {
+    color: var(--accent-fg);
+    border-bottom: 1px dashed transparent;
+    transition: border-color 120ms ease;
+  }
+  .license-meta dd a:hover { border-bottom-color: var(--accent-fg); }
+
+  .post-reward {
+    margin-top: 24px;
+    text-align: center;
+  }
+  .reward-toggle {
+    background: transparent;
+    border: none;
+    padding: 0;
+  }
+  .reward-toggle > summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 18px;
+    background: var(--bg-default);
+    border: 1px solid var(--border-default);
+    border-radius: 999px;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--danger-fg);
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+    transition: color 120ms ease, border-color 120ms ease, background 120ms ease, transform 160ms ease;
+  }
+  .reward-toggle > summary::-webkit-details-marker { display: none; }
+  .reward-toggle > summary:hover {
+    border-color: var(--danger-fg);
+    background: color-mix(in srgb, var(--danger-fg) 8%, var(--bg-default));
+    transform: translateY(-1px);
+  }
+  .reward-toggle[open] > summary {
+    border-color: var(--danger-fg);
+    background: color-mix(in srgb, var(--danger-fg) 10%, var(--bg-default));
+  }
+  .reward-body {
+    margin-top: 16px;
+    padding: 18px 20px 22px;
+    background: var(--bg-default);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-base);
+  }
+  .reward-head { margin-bottom: 14px; }
+  .reward-title {
+    font-family: var(--font-article);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--fg-default);
+  }
+  .reward-desc {
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--fg-muted);
+  }
+  .reward-methods {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+  }
+  .reward-method {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  .reward-method img {
+    width: 140px;
+    height: 140px;
+    object-fit: contain;
+    background: #fff;
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-sm);
+    padding: 6px;
+  }
+  .reward-method figcaption {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--fg-muted);
+  }
+  .reward-link {
+    display: inline-block;
+    padding: 8px 14px;
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    color: var(--fg-default);
+  }
+  .reward-link:hover { color: var(--accent-fg); border-color: var(--accent-fg); }
+
+  /* ─── Comments ────────────────────────────────────────────────────────── */
+  .comments {
+    margin-top: 24px;
+    padding: 14px 16px;
+    background: var(--bg-default);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-base);
+  }
+  .comments-header {
+    display: flex;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--fg-muted);
+    margin-bottom: 12px;
+  }
+  .comments-header .prompt { color: var(--success-fg); }
+</style>
+

@@ -1,5 +1,5 @@
 // Single source of truth for site + theme settings.
-// Mirrors Hexo's _config.yml + themes/colorful-geek/_config.yml.
+// Central site and theme configuration.
 
 export const siteConfig = {
   url: 'https://ericlee.pages.dev',
@@ -12,6 +12,12 @@ export const siteConfig = {
   date_format: 'YYYY-MM-DD',
   per_page: 6,
   feed: { path: '/atom.xml' },
+  // SEO defaults — used when a page does not provide its own cover.
+  // `og_image` is the absolute or root-relative URL of the fallback social
+  // card image. `twitter_handle` (without leading "@") populates
+  // twitter:site / twitter:creator when set.
+  og_image: '/img/favicon.svg',
+  twitter_handle: 'x_ericlee',
 };
 
 export const themeConfig = {
@@ -109,11 +115,18 @@ export const themeConfig = {
       '"Microsoft YaHei", "微软雅黑", "PingFang SC", "Hiragino Sans GB", sans-serif',
   },
 
-  custom_css: [
-    'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css',
-    'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css',
-  ],
+  custom_css: [],
   custom_js: [],
+
+  // Per-feature CDN URLs. Loaded only on pages that actually need them
+  // (post pages with math / images / mermaid blocks). Override these to
+  // self-host or pin a different version.
+  assets: {
+    katex_css: 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css',
+    fancybox_css: 'https://cdn.jsdelivr.net/npm/@fancyapps/ui@5/dist/fancybox/fancybox.css',
+    fancybox_js: 'https://cdn.jsdelivr.net/npm/@fancyapps/ui@5/dist/fancybox/fancybox.umd.js',
+    mermaid_esm: 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs',
+  },
 
   footer: {
     copyright: '&copy; 2026 Eric All Rights reserved.',

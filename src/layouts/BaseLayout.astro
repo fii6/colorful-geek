@@ -1,6 +1,7 @@
 ---
 import { themeConfig } from '~/lib/site-config.js';
-import Head from '~/components/Head.astro';
+import { siteConfig } from '~/lib/site-config.js';
+import Head, { type ArticleMeta } from '~/components/Head.astro';
 import Header from '~/components/Header.astro';
 import Footer from '~/components/Footer.astro';
 import Sidebar from '~/components/Sidebar.astro';
@@ -14,9 +15,26 @@ export interface Props {
   keywords?: string;
   cover?: string;
   canonical?: string;
+  hasMath?: boolean;
+  hasImages?: boolean;
+  hasMermaid?: boolean;
+  article?: ArticleMeta;
+  jsonLd?: Record<string, any> | Array<Record<string, any>>;
 }
 
-const { title, description, pageType = 'page', keywords, cover, canonical } = Astro.props;
+const {
+  title,
+  description,
+  pageType = 'page',
+  keywords,
+  cover,
+  canonical,
+  hasMath = false,
+  hasImages = false,
+  hasMermaid = false,
+  article,
+  jsonLd,
+} = Astro.props;
 
 const sb = themeConfig.sidebar || {};
 const sbShowOn = sb.show_on || ['home', 'post', 'page', 'archive', 'category', 'tag'];
@@ -27,10 +45,12 @@ const backEnable = back.enable !== false;
 const backThreshold = Number.isFinite(back.threshold) ? back.threshold : 320;
 const post = themeConfig.post || {};
 const search = themeConfig.search || {};
+const fancyboxActive = !!(post.fancybox && pageType === 'post' && hasImages);
+const mermaidEsm = themeConfig.assets?.mermaid_esm;
 ---
 <!DOCTYPE html>
-<html lang={themeConfig.appearance?.default_mode ? undefined : undefined} data-theme={themeConfig.appearance?.default_mode || 'dark'}>
-  <Head title={title} description={description} pageType={pageType} keywords={keywords} cover={cover} canonical={canonical} />
+<html lang={siteConfig.language || 'en'} data-theme={themeConfig.appearance?.default_mode || 'dark'}>
+  <Head title={title} description={description} pageType={pageType} keywords={keywords} cover={cover} canonical={canonical} hasMath={hasMath} hasImages={hasImages} article={article} jsonLd={jsonLd} />
   <body
     data-copy-code={post.copy_code !== false ? '1' : '0'}
     data-external-link={post.external_link ? '1' : '0'}
@@ -68,45 +88,41 @@ const search = themeConfig.search || {};
       </button>
     )}
 
-    {post.fancybox && (
-      <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5/dist/fancybox/fancybox.umd.js" defer is:inline></script>
+    {fancyboxActive && (
+      <script src={themeConfig.assets?.fancybox_js} defer is:inline></script>
     )}
 
     <script>
       import '~/scripts/main.js';
     </script>
 
-    {search.enable && (
-      <script>
-        import '~/scripts/search.js';
-      </script>
-    )}
-
     {(themeConfig.custom_js || []).map((src: string) => <script src={src} defer is:inline></script>)}
 
-    <script type="module" is:inline>
-      (async () => {
-        const blocks = Array.from(document.querySelectorAll('.mermaid'));
-        if (!blocks.length) return;
-        const { default: mermaid } = await import('https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs');
-        blocks.forEach((el) => { el.dataset.src = el.textContent || ''; });
-        const themeOf = () =>
-          document.documentElement.getAttribute('data-theme') === 'light' ? 'default' : 'dark';
-        const render = async () => {
-          blocks.forEach((el) => {
-            el.removeAttribute('data-processed');
-            el.innerHTML = el.dataset.src || '';
-          });
-          mermaid.initialize({ startOnLoad: false, theme: themeOf(), securityLevel: 'loose' });
-          await mermaid.run({ nodes: blocks });
-        };
-        try { await render(); } catch (e) { console.error(e); }
-        new MutationObserver((ms) => {
-          for (const m of ms) {
-            if (m.attributeName === 'data-theme') { render().catch(() => {}); break; }
-          }
-        }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-      })();
-    </script>
+    {hasMermaid && mermaidEsm && (
+      <script type="module" is:inline define:vars={{ mermaidEsm }}>
+        (async () => {
+          const blocks = Array.from(document.querySelectorAll('.mermaid'));
+          if (!blocks.length) return;
+          const { default: mermaid } = await import(mermaidEsm);
+          blocks.forEach((el) => { el.dataset.src = el.textContent || ''; });
+          const themeOf = () =>
+            document.documentElement.getAttribute('data-theme') === 'light' ? 'default' : 'dark';
+          const render = async () => {
+            blocks.forEach((el) => {
+              el.removeAttribute('data-processed');
+              el.innerHTML = el.dataset.src || '';
+            });
+            mermaid.initialize({ startOnLoad: false, theme: themeOf(), securityLevel: 'loose' });
+            await mermaid.run({ nodes: blocks });
+          };
+          try { await render(); } catch (e) { console.error(e); }
+          new MutationObserver((ms) => {
+            for (const m of ms) {
+              if (m.attributeName === 'data-theme') { render().catch(() => {}); break; }
+            }
+          }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+        })();
+      </script>
+    )}
   </body>
 </html>

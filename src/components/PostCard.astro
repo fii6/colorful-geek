@@ -1,5 +1,5 @@
 ---
-import { postPath, formatDate, isoDate, stripHtml } from '~/lib/posts.js';
+import { postPath, stripMarkdown } from '~/lib/posts.js';
 import { t } from '~/lib/i18n.js';
 
 export interface Props {
@@ -8,7 +8,7 @@ export interface Props {
 }
 const { post, idx = 0 } = Astro.props;
 const data = post.data;
-const cover = data.cover || data.thumbnail || data.banner;
+const cover = data.cover || data.top_img || data.thumbnail || data.banner;
 const lcp = idx === 0;
 const href = postPath(post);
 
@@ -16,7 +16,7 @@ let excerpt: string = '';
 if (data.description) {
   excerpt = data.description;
 } else if (post.body) {
-  excerpt = stripHtml(post.body).slice(0, 200) + '…';
+  excerpt = stripMarkdown(post.body).slice(0, 200) + '…';
 }
 ---
 <article class={`post-card${cover ? ' has-cover' : ''}`}>

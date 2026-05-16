@@ -7,7 +7,9 @@ const links = themeConfig.friend_links || [];
 
 // Optional intro from src/content/pages/links.md (when frontmatter `layout: links`)
 const pages = await getCollection('pages');
-const linksPage = pages.find((p) => p.data.layout === 'links' || /links/i.test(p.id));
+const linksPage = pages.find(
+  (p) => p.data.layout === 'links' || p.id === 'links' || p.id === 'links.md',
+);
 let IntroContent: any = null;
 let title = '友链';
 if (linksPage) {
@@ -54,3 +56,89 @@ if (linksPage) {
     )}
   </section>
 </BaseLayout>
+
+<style is:global>
+  /* Friend-links page — card grid */
+  .links-page { padding: 0; }
+  .links-header { margin-bottom: 8px; }
+  .links-intro { margin-bottom: 16px; }
+  .link-cards {
+    list-style: none;
+    margin: 16px 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .link-card { margin: 0; }
+  .link-card a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    background: var(--bg-default);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-base);
+    color: var(--fg-default);
+    border-bottom: 1px solid var(--border-default);
+    transition: border-color 200ms ease,
+                transform 200ms ease,
+                box-shadow 200ms ease;
+    min-height: 78px;
+  }
+  .link-card a:hover {
+    border-color: var(--accent-fg);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(0,0,0,0.20);
+  }
+  .link-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid var(--border-default);
+    flex-shrink: 0;
+    object-fit: cover;
+    background: var(--bg-subtle);
+  }
+  .link-avatar-fallback {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent-fg);
+    background: rgba(88,166,255,0.10);
+    border-color: rgba(88,166,255,0.40);
+  }
+  .link-text {
+    min-width: 0;
+    flex: 1;
+  }
+  .link-name {
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--fg-default);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .link-desc {
+    font-size: 12px;
+    color: var(--fg-muted);
+    margin-top: 2px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .link-url {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--fg-subtle);
+    margin-top: 4px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+</style>
+

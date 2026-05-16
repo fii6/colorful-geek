@@ -25,3 +25,107 @@ import { t } from '~/lib/i18n.js';
     </div>
   </div>
 </div>
+
+<style is:global>
+  .search-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(4px);
+    z-index: 1100;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 80px 16px 16px;
+  }
+  .search-overlay[hidden] { display: none; }
+  .search-modal {
+    width: 100%;
+    max-width: 640px;
+    background: var(--bg-default);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-base);
+    box-shadow: var(--shadow-window);
+    overflow: hidden;
+  }
+  .search-modal-header {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border-default);
+    background: var(--bg-subtle);
+    font-size: 13px;
+    color: var(--fg-muted);
+  }
+  .search-modal-header .prompt { color: var(--success-fg); }
+  .search-input {
+    flex: 1;
+    background: transparent;
+    border: 0;
+    color: var(--fg-default);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    outline: none;
+    min-width: 0;
+  }
+  .search-close {
+    font-size: 11px;
+    color: var(--fg-muted);
+    padding: 2px 8px;
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-sm);
+  }
+  .search-results {
+    max-height: 60vh;
+    overflow-y: auto;
+  }
+  .search-results .result {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border-muted);
+    cursor: pointer;
+  }
+  .search-results .result:last-child { border-bottom: 0; }
+  .search-results .result:hover,
+  .search-results .result.is-active {
+    background: var(--bg-muted);
+  }
+  .search-results .result-title {
+    color: var(--fg-default);
+    font-weight: 700;
+    font-size: 14px;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .search-results .result-snippet {
+    color: var(--fg-muted);
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .search-results .result mark {
+    background: rgba(187, 128, 9, 0.4);
+    color: inherit;
+    padding: 0 2px;
+    border-radius: 2px;
+  }
+  .search-results .empty {
+    padding: 20px 14px;
+    color: var(--fg-muted);
+    text-align: center;
+    font-size: 13px;
+  }
+  .search-footer {
+    display: flex;
+    gap: 16px;
+    padding: 8px 14px;
+    border-top: 1px solid var(--border-default);
+    font-size: 11px;
+    color: var(--fg-muted);
+    background: var(--bg-subtle);
+  }
+  .search-footer kbd {
+    font-size: 10px;
+    padding: 1px 5px;
+    margin-right: 4px;
+  }
+</style>

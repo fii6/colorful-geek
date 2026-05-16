@@ -2,7 +2,7 @@
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import PostCard from '~/components/PostCard.astro';
 import Pagination from '~/components/Pagination.astro';
-import { siteConfig } from '~/lib/site-config.js';
+import { siteConfig, themeConfig } from '~/lib/site-config.js';
 import { getPublishedPosts } from '~/lib/posts.js';
 
 const perPage = siteConfig.per_page || 10;
@@ -10,7 +10,6 @@ const all = await getPublishedPosts();
 const firstPage = all.slice(0, perPage);
 const totalPages = Math.max(1, Math.ceil(all.length / perPage));
 
-// Synthesize a `page` object shape compatible with our Pagination component.
 const page = {
   currentPage: 1,
   lastPage: totalPages,
@@ -19,8 +18,30 @@ const page = {
     next: totalPages > 1 ? '/page/2/' : undefined,
   },
 };
+
+const siteOrigin = (Astro.site && Astro.site.toString().replace(/\/$/, '')) || siteConfig.url || '';
+const websiteJsonLd: Record<string, any> = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  url: `${siteOrigin}/`,
+  name: siteConfig.title,
+  description: siteConfig.description,
+  inLanguage: siteConfig.language || 'en',
+  publisher: {
+    '@type': 'Organization',
+    name: siteConfig.title,
+    logo: { '@type': 'ImageObject', url: themeConfig.favicon ? `${siteOrigin}${themeConfig.favicon}` : undefined },
+  },
+};
+if (themeConfig.search?.enable) {
+  websiteJsonLd.potentialAction = {
+    '@type': 'SearchAction',
+    target: { '@type': 'EntryPoint', urlTemplate: `${siteOrigin}/?q={search_term_string}` },
+    'query-input': 'required name=search_term_string',
+  };
+}
 ---
-<BaseLayout pageType="home">
+<BaseLayout pageType="home" jsonLd={websiteJsonLd}>
   <div class="post-list" data-pagefind-ignore>
     {firstPage.map((post: any, idx: number) => (
       <PostCard post={post} idx={idx} />

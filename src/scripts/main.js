@@ -135,7 +135,13 @@
   }
 
   // ─── Fancybox image lightbox ────────────────────────────────────────
-  if (typeof window.Fancybox !== 'undefined') {
+  // Guard against re-binding when this script re-executes (dev HMR, view
+  // transitions): wrapping anchors twice would nest <a> inside <a>, and
+  // Fancybox.bind() registers listeners cumulatively.
+  function setupFancybox() {
+    if (window.__terminalFancyboxBound) return;
+    if (typeof window.Fancybox === 'undefined') return;
+    window.__terminalFancyboxBound = true;
     document.querySelectorAll('.post-body img').forEach(function (img) {
       if (img.closest('a')) return;
       const src = img.getAttribute('src');
@@ -153,28 +159,11 @@
       showClass: 'fancybox-fadeIn',
       hideClass: 'fancybox-fadeOut',
     });
+  }
+  if (typeof window.Fancybox !== 'undefined') {
+    setupFancybox();
   } else {
-    // Fancybox is loaded with defer; bind after it's ready.
-    window.addEventListener('load', function () {
-      if (typeof window.Fancybox === 'undefined') return;
-      document.querySelectorAll('.post-body img').forEach(function (img) {
-        if (img.closest('a')) return;
-        const src = img.getAttribute('src');
-        if (!src) return;
-        const a = document.createElement('a');
-        a.href = src;
-        a.setAttribute('data-fancybox', 'post-gallery');
-        if (img.alt) a.setAttribute('data-caption', img.alt);
-        img.parentNode.insertBefore(a, img);
-        a.appendChild(img);
-      });
-      window.Fancybox.bind('[data-fancybox]', {
-        Hash: false,
-        animated: true,
-        showClass: 'fancybox-fadeIn',
-        hideClass: 'fancybox-fadeOut',
-      });
-    });
+    window.addEventListener('load', setupFancybox);
   }
 
   // ─── TOC scrollspy ──────────────────────────────────────────────────
@@ -209,11 +198,23 @@
   // ─── Search modal open/close ────────────────────────────────────────
   const searchOverlay = document.getElementById('search-overlay');
   const searchInput = document.getElementById('search-input');
+  let searchModulePromise = null;
+
+  function ensureSearchModule() {
+    if (!searchModulePromise) {
+      searchModulePromise = import('./search.js').then(function (mod) {
+        if (mod && typeof mod.initSearch === 'function') mod.initSearch();
+        return mod;
+      });
+    }
+    return searchModulePromise;
+  }
 
   function openSearch() {
     if (!searchOverlay) return;
     searchOverlay.hidden = false;
     document.documentElement.style.overflow = 'hidden';
+    ensureSearchModule();
     setTimeout(function () { searchInput && searchInput.focus(); }, 30);
   }
   function closeSearch() {
@@ -234,7 +235,29 @@
     });
   }
 
+  // ─── Open search from ?q= query string ──────────────────────────────
+  // Backs the schema.org SearchAction on the homepage so a user landing
+  // on `/?q=foo` immediately sees results. The Pagefind module loads on
+  // demand; we just seed the input and let the existing debounce fire.
+  if (searchOverlay && searchInput) {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const q = params.get('q');
+      if (q) {
+        searchInput.value = q;
+        openSearch();
+        setTimeout(function () {
+          searchInput.dispatchEvent(new Event('input', { bubbles: true }));
+        }, 60);
+      }
+    } catch (e) {}
+  }
+
   // ─── Keybindings ────────────────────────────────────────────────────
+  // `gg` (double-tap g within 700ms) jumps to the site root — vim-style,
+  // so a single stray `g` press doesn't accidentally yank the user off
+  // the current page.
+  let lastGAt = 0;
   document.addEventListener('keydown', function (e) {
     const tag = (e.target.tagName || '').toLowerCase();
     const editing = tag === 'input' || tag === 'textarea' || e.target.isContentEditable;
@@ -249,7 +272,13 @@
       e.preventDefault();
       openSearch();
     } else if (e.key === 'g') {
-      window.location.href = (window.SITE_ROOT || '/');
+      const now = Date.now();
+      if (now - lastGAt < 700) {
+        lastGAt = 0;
+        window.location.href = (window.SITE_ROOT || '/');
+      } else {
+        lastGAt = now;
+      }
     }
   });
 
@@ -269,6 +298,97 @@
       card.style.removeProperty('--my');
     });
   });
+
+  // ─── Link prefetch ──────────────────────────────────────────────────
+  // Speeds up navigation by warming the browser cache before the user
+  // clicks. Two triggers:
+  //   1. hover / touchstart on any same-origin <a>
+  //   2. IntersectionObserver on list-context links (cards, timeline,
+  //      pagination, taxonomy lists)
+  // Skip on Data Saver and slow networks so we don't burn metered data.
+  (function () {
+    const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    if (conn) {
+      if (conn.saveData) return;
+      const slow = ['slow-2g', '2g'];
+      if (slow.indexOf(conn.effectiveType) !== -1) return;
+    }
+
+    const supportsPrefetch = (function () {
+      const link = document.createElement('link');
+      const rels = link.relList;
+      return !!(rels && rels.supports && rels.supports('prefetch'));
+    })();
+    if (!supportsPrefetch) return;
+
+    const prefetched = new Set();
+    const origin = location.origin;
+
+    function shouldPrefetch(href) {
+      if (!href) return false;
+      let url;
+      try { url = new URL(href, location.href); }
+      catch (e) { return false; }
+      if (url.origin !== origin) return false;
+      if (url.hash && url.pathname === location.pathname) return false;
+      if (url.href === location.href) return false;
+      if (prefetched.has(url.href)) return false;
+      return true;
+    }
+
+    function prefetch(href) {
+      let url;
+      try { url = new URL(href, location.href); }
+      catch (e) { return; }
+      if (prefetched.has(url.href)) return;
+      prefetched.add(url.href);
+      const link = document.createElement('link');
+      link.rel = 'prefetch';
+      link.href = url.href;
+      link.as = 'document';
+      document.head.appendChild(link);
+    }
+
+    function handleIntent(e) {
+      const a = e.target instanceof Element ? e.target.closest('a[href]') : null;
+      if (!a) return;
+      const href = a.getAttribute('href');
+      if (!shouldPrefetch(href)) return;
+      prefetch(href);
+    }
+
+    document.addEventListener('pointerover', handleIntent, { passive: true, capture: true });
+    document.addEventListener('touchstart', handleIntent, { passive: true, capture: true });
+    document.addEventListener('focusin', handleIntent, { passive: true, capture: true });
+
+    if ('IntersectionObserver' in window) {
+      const VIEWPORT_SELECTOR = [
+        '.post-list a[href]',
+        '.timeline a[href]',
+        '.related-list a[href]',
+        '.pagination a[href]',
+        '.archive-list a[href]',
+        '.fm-list a[href]',
+        '.folder-grid a[href]',
+        '.tag-cloud a[href]',
+        '.tag-label-grid a[href]',
+        '.widget-list a[href]',
+        '.post-nav a[href]',
+      ].join(',');
+      const io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          const a = entry.target;
+          io.unobserve(a);
+          const href = a.getAttribute('href');
+          if (shouldPrefetch(href)) prefetch(href);
+        });
+      }, { rootMargin: '200px' });
+      document.querySelectorAll(VIEWPORT_SELECTOR).forEach(function (a) {
+        io.observe(a);
+      });
+    }
+  })();
 
   window.__terminalCloseSearch = closeSearch;
 })();

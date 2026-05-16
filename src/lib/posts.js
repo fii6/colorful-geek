@@ -40,6 +40,66 @@ export function stripHtml(s) {
   return String(s).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 }
 
+// Strip common markdown syntax for plain-text use cases (description meta,
+// OG / Twitter cards, JSON-LD descriptions). Order matters: remove fenced
+// code blocks before inline code, images before links so the alt/text wins.
+export function stripMarkdown(s) {
+  if (!s) return '';
+  let out = String(s);
+  out = out.replace(/```[\s\S]*?```/g, ' ');     // fenced code
+  out = out.replace(/~~~[\s\S]*?~~~/g, ' ');     // fenced code (~~~)
+  out = out.replace(/`([^`]+)`/g, '$1');         // inline code
+  out = out.replace(/!\[[^\]]*\]\([^)]*\)/g, ' '); // images
+  out = out.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1'); // links → text
+  out = out.replace(/\[\^[^\]]+\]/g, ' ');       // footnote refs
+  out = out.replace(/^\s{0,3}>+\s?/gm, '');      // blockquote markers
+  out = out.replace(/^\s*\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*/gim, ''); // GitHub alerts
+  out = out.replace(/^#{1,6}\s+/gm, '');         // headings
+  out = out.replace(/^\s*[-*+]\s+/gm, '');       // bullet markers
+  out = out.replace(/^\s*\d+\.\s+/gm, '');       // ordered list markers
+  out = out.replace(/^\s*[-*_]{3,}\s*$/gm, ' '); // hr
+  out = out.replace(/\*\*([^*]+)\*\*/g, '$1');   // bold
+  out = out.replace(/__([^_]+)__/g, '$1');       // bold
+  out = out.replace(/(^|[^*])\*([^*\n]+)\*/g, '$1$2'); // italic *
+  out = out.replace(/(^|[^_])_([^_\n]+)_/g, '$1$2');   // italic _
+  out = out.replace(/~~([^~]+)~~/g, '$1');       // strikethrough
+  out = out.replace(/<[^>]+>/g, ' ');            // raw HTML
+  out = out.replace(/\s+/g, ' ').trim();
+  return out;
+}
+
+// Heuristic content checks against raw markdown body, used to skip loading
+// large per-feature assets (KaTeX CSS, Fancybox, Mermaid init) on pages that
+// don't need them.
+
+export function detectMath(body) {
+  if (!body) return false;
+  const src = String(body);
+  // $$ ... $$ display math
+  if (/\$\$[\s\S]+?\$\$/.test(src)) return true;
+  // \[ ... \] display, \( ... \) inline
+  if (/\\\[[\s\S]+?\\\]/.test(src) || /\\\([\s\S]+?\\\)/.test(src)) return true;
+  // Inline $...$ — exclude single $ or currency by requiring non-space on
+  // both edges and at least one non-$ character.
+  if (/(^|[^\\$])\$[^\s$][^$\n]*?[^\s$]\$/.test(src)) return true;
+  return false;
+}
+
+export function detectMermaid(body) {
+  if (!body) return false;
+  return /^\s{0,3}(```|~~~)\s*mermaid\b/m.test(String(body));
+}
+
+export function detectImages(body) {
+  if (!body) return false;
+  const src = String(body);
+  // Markdown image: ![alt](url)
+  if (/!\[[^\]]*\]\([^)]+\)/.test(src)) return true;
+  // Raw HTML <img ...>
+  if (/<img\b/i.test(src)) return true;
+  return false;
+}
+
 export function wordCount(text) {
   if (!text) return 0;
   const cjk = (text.match(/[㐀-龿]/g) || []).length;
@@ -92,16 +152,16 @@ export function relatedPosts(post, all, limit = 5) {
     .map((x) => x.post);
 }
 
-// Translate a Hexo-style category/tag name into a URL slug. Keep CJK as-is;
-// only encode unsafe URL chars.
+// Translate a category/tag name into a URL slug. Keep CJK as-is;
+// Astro encodes unsafe URL chars when generating the final href.
 export function taxonomySlug(name) {
-  return encodeURIComponent(String(name).trim().replace(/\s+/g, '-').toLowerCase());
+  return String(name).trim().replace(/\s+/g, '-').toLowerCase();
 }
 
 export function categoryPath(name) {
-  return `/categories/${taxonomySlug(name)}/`;
+  return `/categories/${encodeURIComponent(taxonomySlug(name))}/`;
 }
 
 export function tagPath(name) {
-  return `/tags/${taxonomySlug(name)}/`;
+  return `/tags/${encodeURIComponent(taxonomySlug(name))}/`;
 }

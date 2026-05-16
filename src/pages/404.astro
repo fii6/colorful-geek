@@ -26,3 +26,53 @@ const t404 = t('error.404');
     </div>
   </section>
 </BaseLayout>
+
+<style is:global>
+  .error-page {
+    text-align: center;
+    padding: 40px 24px;
+  }
+  .error-art pre {
+    display: inline-block;
+    text-align: left;
+    color: var(--danger-fg);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin: 0 0 24px;
+  }
+  .error-line {
+    font-size: 14px;
+    color: var(--fg-default);
+    margin: 8px 0;
+  }
+  .error-line .prompt { color: var(--success-fg); }
+  .error-message {
+    color: var(--danger-fg);
+    font-size: 13px;
+    margin: 8px 0 12px;
+  }
+  .error-hint {
+    color: var(--fg-muted);
+    font-size: 13px;
+    margin-bottom: 24px;
+  }
+  .btn-cmd {
+    display: inline-block;
+    padding: 8px 16px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--accent-fg);
+    border-bottom: 1px solid var(--accent-fg);
+    border-radius: var(--radius-sm);
+    color: var(--accent-fg);
+    font-family: var(--font-mono);
+    font-size: 13px;
+  }
+  .btn-cmd:hover {
+    background: rgba(56,139,253,0.10);
+  }
+  .btn-cmd .prompt { color: var(--success-fg); margin-right: 4px; }
+</style>
+
