@@ -323,7 +323,6 @@
   });
   document.addEventListener('astro:before-preparation', closeSearch);
   document.addEventListener('astro:page-load', initPage);
-  window.addEventListener('load', setupFancybox);
 
   window.__terminalCloseSearch = closeSearch;
   initPage();

@@ -12,11 +12,9 @@ export const siteConfig = {
   date_format: 'YYYY-MM-DD',
   per_page: 6,
   feed: { path: '/atom.xml' },
-  // SEO defaults — used when a page does not provide its own cover.
-  // `og_image` is the absolute or root-relative URL of the fallback social
-  // card image. `twitter_handle` (without leading "@") populates
-  // twitter:site / twitter:creator when set.
-  og_image: '/img/favicon.svg',
+  // SEO defaults. Pages without their own cover image simply omit og:image
+  // rather than show a stretched favicon in social cards. Set `og_image` to
+  // a wide PNG/JPG (e.g. '/img/og-card.png') if you want a fallback card.
   twitter_handle: 'x_ericlee',
 };
 
@@ -104,14 +102,14 @@ export const themeConfig = {
     default_mode: 'light', // 'dark' | 'light'
     toggle: true,
     font_mono: '"JetBrains Mono", "Fira Code", "SFMono-Regular", "Menlo", "Consolas", monospace',
-    font_sans: '"Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+    font_sans: '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", sans-serif',
     title_font_family:
       '-apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "微软雅黑", "PingFang SC", "Hiragino Sans GB", sans-serif',
     accent: '#58a6ff',
     theme_color: '#0d1117',
     title_separator: ' · ',
     article_font_family:
-      '"Noto Sans SC", "Microsoft YaHei", "微软雅黑", "PingFang SC", "Hiragino Sans GB", sans-serif',
+      '-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", sans-serif',
   },
 
   custom_css: [],

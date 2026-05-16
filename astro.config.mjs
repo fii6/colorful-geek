@@ -96,6 +96,32 @@ function buildLastmodMap() {
   return map;
 }
 
+// Strip legacy .woff fallbacks from fontsource-emitted @font-face blocks and
+// drop the matching .woff assets from the bundle. Every modern browser
+// supports woff2; shipping woff doubles the font payload for no benefit.
+function stripWoffPlugin() {
+  return {
+    name: 'strip-woff-fallback',
+    generateBundle(_options, bundle) {
+      for (const [fileName, chunk] of Object.entries(bundle)) {
+        if (chunk.type === 'asset' && fileName.endsWith('.css')) {
+          const src = typeof chunk.source === 'string'
+            ? chunk.source
+            : new TextDecoder().decode(chunk.source);
+          const next = src.replace(
+            /,\s*url\([^)]+\)\s*format\(\s*["']woff["']\s*\)/g,
+            ''
+          );
+          if (next !== src) chunk.source = next;
+        }
+        if (chunk.type === 'asset' && fileName.endsWith('.woff')) {
+          delete bundle[fileName];
+        }
+      }
+    },
+  };
+}
+
 const LASTMOD_MAP = buildLastmodMap();
 const postConfig = themeConfig.post || {};
 const expressiveCodePlugins = [
@@ -126,7 +152,7 @@ export default defineConfig({
   trailingSlash: 'ignore',
   prefetch: {
     prefetchAll: true,
-    defaultStrategy: 'viewport',
+    defaultStrategy: 'hover',
   },
   image: {
     service: { entrypoint: 'astro/assets/services/noop' },
@@ -188,5 +214,8 @@ export default defineConfig({
   markdown: {
     remarkPlugins,
     rehypePlugins,
+  },
+  vite: {
+    plugins: [stripWoffPlugin()],
   },
 });
