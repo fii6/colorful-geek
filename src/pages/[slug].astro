@@ -12,7 +12,13 @@ export async function getStaticPaths() {
 const { page } = Astro.props;
 const { Content } = await render(page);
 ---
-<BaseLayout pageType="page" title={page.data.title} description={page.data.description}>
+<BaseLayout
+  pageType="page"
+  title={page.data.title}
+  description={page.data.description}
+  hasMath={page.data.math === true}
+  hasMermaid={page.data.mermaid === true}
+>
   <article class="page page-single">
     <header class="post-header">
       <h1 class="post-title">{page.data.title}</h1>

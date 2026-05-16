@@ -14,8 +14,6 @@ import {
   stripHtml,
   stripMarkdown,
   normalizeList,
-  detectMath,
-  detectMermaid,
   detectImages,
 } from '~/lib/posts.js';
 
@@ -44,8 +42,8 @@ const showUpdated =
 const bodyText = stripHtml(post.body || '');
 const cleanBody = stripMarkdown(post.body || '');
 const rawBody = post.body || '';
-const hasMath = data.math === true || (data.math !== false && detectMath(rawBody));
-const hasMermaid = data.mermaid === true || (data.mermaid !== false && detectMermaid(rawBody));
+const hasMath = data.math === true;
+const hasMermaid = data.mermaid === true;
 const hasImages = detectImages(rawBody);
 
 const tags = normalizeList(data.tags);
@@ -89,6 +87,28 @@ const blogPostingJsonLd: Record<string, any> = {
 if (cover) blogPostingJsonLd.image = absoluteUrl(cover);
 if (tags.length) blogPostingJsonLd.keywords = tags.join(', ');
 if (categories[0]) blogPostingJsonLd.articleSection = categories[0];
+
+// Breadcrumb structured data
+const breadcrumbJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: siteConfig.title,
+      item: absoluteUrl('/'),
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: data.title,
+      item: canonicalUrl,
+    },
+  ],
+};
+
+const jsonLdArray = [blogPostingJsonLd, breadcrumbJsonLd];
 ---
 <BaseLayout
   pageType="post"
@@ -100,7 +120,7 @@ if (categories[0]) blogPostingJsonLd.articleSection = categories[0];
   hasImages={hasImages}
   hasMermaid={hasMermaid}
   article={articleMeta}
-  jsonLd={blogPostingJsonLd}
+  jsonLd={jsonLdArray}
 >
   <article class="post post-single" itemscope itemtype="https://schema.org/BlogPosting">
     <header class="post-header">
@@ -437,4 +457,3 @@ if (categories[0]) blogPostingJsonLd.articleSection = categories[0];
   }
   .comments-header .prompt { color: var(--success-fg); }
 </style>
-

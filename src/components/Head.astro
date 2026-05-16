@@ -1,4 +1,5 @@
 ---
+import { ClientRouter } from 'astro:transitions';
 import { siteConfig, themeConfig } from '~/lib/site-config.js';
 
 export interface ArticleMeta {
@@ -152,11 +153,16 @@ import '~/styles/astro-overrides.css';
     </>
   ))}
 
+  {cover && pageType === 'post' && (
+    <link rel="preload" as="image" href={absoluteUrl(cover)} fetchpriority="high" />
+  )}
+
   <link
     rel="preload"
     as="style"
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;700&display=swap"
     onload="this.onload=null;this.rel='stylesheet'"
+    fetchpriority="high"
   />
   <noscript>
     <link
@@ -188,7 +194,8 @@ import '~/styles/astro-overrides.css';
 
   {(themeConfig.custom_css || []).map((href: string) => <link rel="stylesheet" href={href} />)}
 
-  {ap.article_font_url && <link rel="stylesheet" href={ap.article_font_url} />}
+  {ap.article_font_url && <link rel="preload" as="style" href={ap.article_font_url} onload="this.onload=null;this.rel='stylesheet'" />}
+  {ap.article_font_url && <noscript><link rel="stylesheet" href={ap.article_font_url} /></noscript>}
 
   {overrides.length > 0 && (
     <style set:html={`:root,[data-theme="dark"],[data-theme="light"]{${overrides.join('')}}`} />
@@ -197,6 +204,8 @@ import '~/styles/astro-overrides.css';
   {jsonLdEntries.map((entry) => (
     <script type="application/ld+json" is:inline set:html={jsonLdSerialize(entry)} />
   ))}
+
+  <ClientRouter />
 
   <script is:inline define:vars={{ defMode: ap.default_mode || 'dark' }}>
     (function () {

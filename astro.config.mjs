@@ -30,7 +30,18 @@ function remarkMermaidBlock() {
       }
     }
   };
-  return (tree) => walk(tree);
+  return (tree, file) => {
+    if (file.data.astro?.frontmatter?.mermaid !== true) return;
+    walk(tree);
+  };
+}
+
+function rehypeKatexFrontmatter(options) {
+  const transform = rehypeKatex(options);
+  return (tree, file) => {
+    if (file.data.astro?.frontmatter?.math !== true) return;
+    return transform(tree, file);
+  };
 }
 
 // Build a Map of URL pathname → lastmod ISO string, scanned from
@@ -108,11 +119,14 @@ if (postConfig.heading_anchors !== false) {
     },
   ]);
 }
-rehypePlugins.push(rehypeKatex);
+rehypePlugins.push(rehypeKatexFrontmatter);
 
 export default defineConfig({
   site: siteConfig.url,
   trailingSlash: 'ignore',
+  image: {
+    service: { entrypoint: 'astro/assets/services/noop' },
+  },
   integrations: [
     expressiveCode({
       themes: ['github-dark-high-contrast', 'github-light-default'],

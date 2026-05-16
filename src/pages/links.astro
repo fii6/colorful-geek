@@ -12,13 +12,17 @@ const linksPage = pages.find(
 );
 let IntroContent: any = null;
 let title = '友链';
+let hasMath = false;
+let hasMermaid = false;
 if (linksPage) {
   title = linksPage.data.title || title;
+  hasMath = linksPage.data.math === true;
+  hasMermaid = linksPage.data.mermaid === true;
   const rendered = await render(linksPage);
   IntroContent = rendered.Content;
 }
 ---
-<BaseLayout pageType="links" title={title}>
+<BaseLayout pageType="links" title={title} hasMath={hasMath} hasMermaid={hasMermaid}>
   <section class="links-page">
     <header class="links-header">
       <h1 class="post-title">{title}</h1>
@@ -141,4 +145,3 @@ if (linksPage) {
     white-space: nowrap;
   }
 </style>
-

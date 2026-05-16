@@ -100,28 +100,42 @@ const mermaidEsm = themeConfig.assets?.mermaid_esm;
 
     {hasMermaid && mermaidEsm && (
       <script type="module" is:inline define:vars={{ mermaidEsm }}>
-        (async () => {
-          const blocks = Array.from(document.querySelectorAll('.mermaid'));
-          if (!blocks.length) return;
-          const { default: mermaid } = await import(mermaidEsm);
-          blocks.forEach((el) => { el.dataset.src = el.textContent || ''; });
-          const themeOf = () =>
-            document.documentElement.getAttribute('data-theme') === 'light' ? 'default' : 'dark';
-          const render = async () => {
-            blocks.forEach((el) => {
-              el.removeAttribute('data-processed');
-              el.innerHTML = el.dataset.src || '';
+        if (!window.__terminalMermaid) {
+          window.__terminalMermaid = (() => {
+            let mermaidPromise;
+            let observer;
+            const themeOf = () =>
+              document.documentElement.getAttribute('data-theme') === 'light' ? 'default' : 'dark';
+            const render = async () => {
+              const blocks = Array.from(document.querySelectorAll('.mermaid'));
+              if (!blocks.length) return;
+              const { default: mermaid } = await (mermaidPromise ||= import(mermaidEsm));
+              blocks.forEach((el) => {
+                if (!el.dataset.src) el.dataset.src = el.textContent || '';
+              });
+              if (observer) observer.disconnect();
+              blocks.forEach((el) => {
+                el.removeAttribute('data-processed');
+                el.innerHTML = el.dataset.src || '';
+              });
+              mermaid.initialize({ startOnLoad: false, theme: themeOf(), securityLevel: 'loose' });
+              await mermaid.run({ nodes: blocks });
+              observer = new MutationObserver((ms) => {
+                for (const m of ms) {
+                  if (m.attributeName === 'data-theme') { render().catch(() => {}); break; }
+                }
+              });
+              observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+            };
+            document.addEventListener('astro:after-swap', () => {
+              if (observer) observer.disconnect();
+              observer = null;
             });
-            mermaid.initialize({ startOnLoad: false, theme: themeOf(), securityLevel: 'loose' });
-            await mermaid.run({ nodes: blocks });
-          };
-          try { await render(); } catch (e) { console.error(e); }
-          new MutationObserver((ms) => {
-            for (const m of ms) {
-              if (m.attributeName === 'data-theme') { render().catch(() => {}); break; }
-            }
-          }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-        })();
+            document.addEventListener('astro:page-load', () => { render().catch(console.error); });
+            return { render };
+          })();
+        }
+        window.__terminalMermaid.render().catch(console.error);
       </script>
     )}
   </body>

@@ -8,51 +8,48 @@
 // This module is now lazy-imported by main.js the first time the user opens
 // the search overlay, so non-searching visitors never pay for it.
 
-let initialized = false;
+let pagefind = null;
+let loading = null;
+let unavailable = false;
 
-export function initSearch() {
-  if (initialized) return;
-  initialized = true;
+async function loadPagefind() {
+  if (pagefind) return pagefind;
+  if (unavailable) return null;
+  if (loading) return loading;
 
-  const input = document.getElementById('search-input');
-  const resultsEl = document.getElementById('search-results');
-  if (!input || !resultsEl) return;
+  if (import.meta.env.DEV) {
+    unavailable = true;
+    return null;
+  }
 
-  let pagefind = null;
-  let loading = null;
-  let unavailable = false;
-  let activeIndex = -1;
-
-  async function loadPagefind() {
-    if (pagefind) return pagefind;
-    if (unavailable) return null;
-    if (loading) return loading;
-
-    if (import.meta.env.DEV) {
-      unavailable = true;
-      return null;
-    }
-
-    const pagefindUrl = new URL('/pagefind/pagefind.js', window.location.origin).href;
-    loading = fetch(pagefindUrl, { method: 'HEAD' })
-      .then(function (res) {
-        if (!res.ok) {
-          unavailable = true;
-          return null;
-        }
-        return import(/* @vite-ignore */ pagefindUrl).then(function (mod) {
-          pagefind = mod;
-          if (mod.options) mod.options({ excerptLength: 30 });
-          if (mod.init) mod.init();
-          return mod;
-        });
-      })
-      .catch(function () {
+  const pagefindUrl = new URL('/pagefind/pagefind.js', window.location.origin).href;
+  loading = fetch(pagefindUrl, { method: 'HEAD' })
+    .then(function (res) {
+      if (!res.ok) {
         unavailable = true;
         return null;
+      }
+      return import(/* @vite-ignore */ pagefindUrl).then(function (mod) {
+        pagefind = mod;
+        if (mod.options) mod.options({ excerptLength: 30 });
+        if (mod.init) mod.init();
+        return mod;
       });
-    return loading;
-  }
+    })
+    .catch(function () {
+      unavailable = true;
+      return null;
+    });
+  return loading;
+}
+
+export function initSearch() {
+  const input = document.getElementById('search-input');
+  const resultsEl = document.getElementById('search-results');
+  if (!input || !resultsEl || input.dataset.searchBound === '1') return;
+  input.dataset.searchBound = '1';
+
+  let activeIndex = -1;
 
   function highlightWrap(html) {
     return html;
@@ -128,7 +125,7 @@ export function initSearch() {
       const target = items[activeIndex];
       if (target) {
         e.preventDefault();
-        window.location.href = target.getAttribute('href');
+        target.click();
       }
     }
   });
@@ -137,4 +134,3 @@ export function initSearch() {
   // the user starts typing.
   loadPagefind();
 }
-

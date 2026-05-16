@@ -32,6 +32,8 @@ const pages = defineCollection({
     date: z.coerce.date().optional(),
     description: z.string().optional(),
     layout: z.string().optional(),
+    math: z.boolean().optional(),
+    mermaid: z.boolean().optional(),
   }),
 });
 

@@ -69,26 +69,7 @@ export function stripMarkdown(s) {
 }
 
 // Heuristic content checks against raw markdown body, used to skip loading
-// large per-feature assets (KaTeX CSS, Fancybox, Mermaid init) on pages that
-// don't need them.
-
-export function detectMath(body) {
-  if (!body) return false;
-  const src = String(body);
-  // $$ ... $$ display math
-  if (/\$\$[\s\S]+?\$\$/.test(src)) return true;
-  // \[ ... \] display, \( ... \) inline
-  if (/\\\[[\s\S]+?\\\]/.test(src) || /\\\([\s\S]+?\\\)/.test(src)) return true;
-  // Inline $...$ — exclude single $ or currency by requiring non-space on
-  // both edges and at least one non-$ character.
-  if (/(^|[^\\$])\$[^\s$][^$\n]*?[^\s$]\$/.test(src)) return true;
-  return false;
-}
-
-export function detectMermaid(body) {
-  if (!body) return false;
-  return /^\s{0,3}(```|~~~)\s*mermaid\b/m.test(String(body));
-}
+// image-only assets on pages that don't need them.
 
 export function detectImages(body) {
   if (!body) return false;
