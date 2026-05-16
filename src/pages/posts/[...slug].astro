@@ -145,13 +145,13 @@ const jsonLdArray = [blogPostingJsonLd, breadcrumbJsonLd];
       {(prev || next) && (
         <nav class="post-nav">
           {prev && (
-            <a class="post-nav-prev" href={postPath(prev)}>
+            <a class="post-nav-prev" href={postPath(prev)} data-astro-prefetch="viewport">
               <div class="post-nav-label">← {t('post.prev')}</div>
               <div class="post-nav-title">{prev.data.title}</div>
             </a>
           )}
           {next && (
-            <a class="post-nav-next" href={postPath(next)}>
+            <a class="post-nav-next" href={postPath(next)} data-astro-prefetch="viewport">
               <div class="post-nav-label">{t('post.next')} →</div>
               <div class="post-nav-title">{next.data.title}</div>
             </a>

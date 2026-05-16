@@ -10,7 +10,6 @@
   const STORAGE_KEY = 'theme-mode';
   const state = {
     tocObserver: null,
-    prefetchObserver: null,
     searchModulePromise: null,
     lastGAt: 0,
   };
@@ -217,79 +216,6 @@
     });
   }
 
-  function setupPrefetchViewport() {
-    if (state.prefetchObserver) {
-      state.prefetchObserver.disconnect();
-      state.prefetchObserver = null;
-    }
-    if (!('IntersectionObserver' in window) || !supportsPrefetch()) return;
-    const selector = [
-      '.post-list a[href]',
-      '.timeline a[href]',
-      '.related-list a[href]',
-      '.pagination a[href]',
-      '.archive-list a[href]',
-      '.fm-list a[href]',
-      '.folder-grid a[href]',
-      '.tag-cloud a[href]',
-      '.tag-label-grid a[href]',
-      '.widget-list a[href]',
-      '.post-nav a[href]',
-    ].join(',');
-    state.prefetchObserver = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        const a = entry.target;
-        state.prefetchObserver.unobserve(a);
-        prefetch(a.getAttribute('href'));
-      });
-    }, { rootMargin: '200px' });
-    document.querySelectorAll(selector).forEach(function (a) {
-      if (shouldPrefetch(a.getAttribute('href'))) state.prefetchObserver.observe(a);
-    });
-  }
-
-  const prefetched = new Set();
-
-  function connectionAllowsPrefetch() {
-    const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-    if (!conn) return true;
-    if (conn.saveData) return false;
-    return ['slow-2g', '2g'].indexOf(conn.effectiveType) === -1;
-  }
-
-  function supportsPrefetch() {
-    if (!connectionAllowsPrefetch()) return false;
-    const link = document.createElement('link');
-    const rels = link.relList;
-    return !!(rels && rels.supports && rels.supports('prefetch'));
-  }
-
-  function shouldPrefetch(href) {
-    if (!href) return false;
-    let url;
-    try { url = new URL(href, location.href); }
-    catch (e) { return false; }
-    if (url.origin !== location.origin) return false;
-    if (url.hash && url.pathname === location.pathname) return false;
-    if (url.href === location.href) return false;
-    if (prefetched.has(url.href)) return false;
-    return true;
-  }
-
-  function prefetch(href) {
-    if (!shouldPrefetch(href)) return;
-    let url;
-    try { url = new URL(href, location.href); }
-    catch (e) { return; }
-    prefetched.add(url.href);
-    const link = document.createElement('link');
-    link.rel = 'prefetch';
-    link.href = url.href;
-    link.as = 'document';
-    document.head.appendChild(link);
-  }
-
   function setupSearchFromQuery() {
     const searchOverlay = document.getElementById('search-overlay');
     const searchInput = document.getElementById('search-input');
@@ -312,7 +238,6 @@
     setupFancybox();
     setupToc();
     setupPostCardGlow();
-    setupPrefetchViewport();
     setupSearchFromQuery();
     updateProgress();
     updateBackTop();
@@ -387,16 +312,6 @@
     }
   });
 
-  function handlePrefetchIntent(e) {
-    if (!supportsPrefetch()) return;
-    const a = e.target instanceof Element ? e.target.closest('a[href]') : null;
-    if (!a) return;
-    prefetch(a.getAttribute('href'));
-  }
-
-  document.addEventListener('pointerover', handlePrefetchIntent, { passive: true, capture: true });
-  document.addEventListener('touchstart', handlePrefetchIntent, { passive: true, capture: true });
-  document.addEventListener('focusin', handlePrefetchIntent, { passive: true, capture: true });
   document.addEventListener('scroll', function () {
     updateProgress();
     updateBackTop();

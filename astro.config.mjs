@@ -124,6 +124,10 @@ rehypePlugins.push(rehypeKatexFrontmatter);
 export default defineConfig({
   site: siteConfig.url,
   trailingSlash: 'ignore',
+  prefetch: {
+    prefetchAll: true,
+    defaultStrategy: 'viewport',
+  },
   image: {
     service: { entrypoint: 'astro/assets/services/noop' },
   },

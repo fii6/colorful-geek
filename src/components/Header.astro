@@ -33,7 +33,7 @@ const titleParts = (() => {
     )}
 
     <div class="title-text">
-      <a href="/" class="title-link">
+      <a href="/" class="title-link" data-astro-prefetch="load">
         <span class="title-host">
           <span class="title-word title-word-1">{titleParts.first}</span>{titleParts.rest && (
             <>
@@ -79,7 +79,7 @@ const titleParts = (() => {
       <ul>
         {Object.entries(themeConfig.menu).map(([name, path]) => (
           <li class={isActive(path as string) ? 'is-active' : ''}>
-            <a href={path}>
+            <a href={path} data-astro-prefetch="load">
               <span class="nav-name">{t('menu.' + name)}</span>
             </a>
           </li>

@@ -106,7 +106,7 @@ export const themeConfig = {
     font_mono: '"JetBrains Mono", "Fira Code", "SFMono-Regular", "Menlo", "Consolas", monospace',
     font_sans: '"Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
     title_font_family:
-      '"LXGW WenKai", "Noto Sans SC", "霞鹜文楷", "Microsoft YaHei", "微软雅黑", "PingFang SC", "Hiragino Sans GB", sans-serif',
+      '-apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "微软雅黑", "PingFang SC", "Hiragino Sans GB", sans-serif',
     accent: '#58a6ff',
     theme_color: '#0d1117',
     title_separator: ' · ',

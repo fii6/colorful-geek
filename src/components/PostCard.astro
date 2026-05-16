@@ -21,7 +21,7 @@ if (data.description) {
 ---
 <article class={`post-card${cover ? ' has-cover' : ''}`}>
   {cover && (
-    <a class="post-card-cover" href={href} aria-hidden="true" tabindex="-1">
+    <a class="post-card-cover" href={href} aria-hidden="true" tabindex="-1" data-astro-prefetch="viewport">
       <img
         src={cover}
         alt=""
@@ -35,7 +35,7 @@ if (data.description) {
   )}
   <header class="post-card-header">
     <h2 class="post-card-title">
-      <a href={href}>{data.title}</a>
+      <a href={href} data-astro-prefetch="viewport">{data.title}</a>
     </h2>
   </header>
 
@@ -44,6 +44,6 @@ if (data.description) {
   </div>
 
   <footer class="post-card-footer">
-    <a class="read-more" href={href}>{t('post.read_more')}</a>
+    <a class="read-more" href={href} data-astro-prefetch="viewport">{t('post.read_more')}</a>
   </footer>
 </article>

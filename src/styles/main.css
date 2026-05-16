@@ -146,7 +146,9 @@
                "Helvetica Neue", Arial, sans-serif;
   --font-article: "Microsoft YaHei", "微软雅黑", "PingFang SC",
                   "Hiragino Sans GB", var(--font-sans);
-  --font-post-title: "LXGW WenKai", "霞鹜文楷", var(--font-article);
+  --font-post-title: -apple-system, BlinkMacSystemFont, "Segoe UI",
+                     "Microsoft YaHei", "微软雅黑", "PingFang SC",
+                     "Hiragino Sans GB", sans-serif;
 
   --radius-window: 10px;
   --radius-base: 6px;
