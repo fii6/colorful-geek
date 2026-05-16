@@ -7,9 +7,9 @@
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
-    "build": "astro build && pagefind --site dist",
+    "build": "astro build && node scripts/run-pagefind.mjs",
     "build:site": "astro build",
-    "index": "pagefind --site dist",
+    "index": "node scripts/run-pagefind.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },

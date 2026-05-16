@@ -71,7 +71,7 @@ export const themeConfig = {
     external_link: true,
     heading_anchors: true,
     callouts: true,
-    lang_badge: true,
+    lang_badge: false,
   },
 
   license: {
