@@ -62,7 +62,7 @@ const mermaidEsm = themeConfig.assets?.mermaid_esm;
   >
     {post.reading_progress && pageType === 'post' && <ReadingProgress />}
 
-    <div class="terminal-window">
+    <div class="terminal-window" transition:name="page-shell" transition:animate="fade">
       <Header />
 
       <main class="terminal-body" id="main">
