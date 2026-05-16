@@ -1,6 +1,18 @@
 ---
 import { ClientRouter } from 'astro:transitions';
 import { siteConfig, themeConfig } from '~/lib/site-config.js';
+import '@fontsource/inter/latin-400.css';
+import '@fontsource/inter/latin-500.css';
+import '@fontsource/inter/latin-700.css';
+import '@fontsource/inter/latin-800.css';
+import '@fontsource/jetbrains-mono/latin-400.css';
+import '@fontsource/jetbrains-mono/latin-500.css';
+import '@fontsource/jetbrains-mono/latin-700.css';
+import '@fontsource/lxgw-wenkai/700.css';
+import '@fontsource/noto-sans-sc/400.css';
+import '@fontsource/noto-sans-sc/500.css';
+import '@fontsource/noto-sans-sc/700.css';
+import '@fontsource/noto-sans-sc/800.css';
 
 export interface ArticleMeta {
   publishedTime?: string;
@@ -56,8 +68,8 @@ const twitterHandle = siteConfig.twitter_handle
   : undefined;
 
 // Resource hints
-const hintOrigins = new Set<string>(['https://fonts.googleapis.com', 'https://fonts.gstatic.com']);
-const crossOriginHosts = new Set<string>(['https://fonts.gstatic.com']);
+const hintOrigins = new Set<string>();
+const crossOriginHosts = new Set<string>();
 const avatar = themeConfig.profile?.avatar;
 if (avatar && /^https?:\/\//.test(avatar)) {
   try { hintOrigins.add(new URL(avatar).origin); } catch (e) {}
@@ -157,20 +169,6 @@ import '~/styles/astro-overrides.css';
     <link rel="preload" as="image" href={absoluteUrl(cover)} fetchpriority="high" />
   )}
 
-  <link
-    rel="preload"
-    as="style"
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;700&display=swap"
-    onload="this.onload=null;this.rel='stylesheet'"
-    fetchpriority="high"
-  />
-  <noscript>
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;700&display=swap"
-    />
-  </noscript>
-
   {fancyboxActive && (
     <>
       <link
@@ -193,9 +191,6 @@ import '~/styles/astro-overrides.css';
   )}
 
   {(themeConfig.custom_css || []).map((href: string) => <link rel="stylesheet" href={href} />)}
-
-  {ap.article_font_url && <link rel="preload" as="style" href={ap.article_font_url} onload="this.onload=null;this.rel='stylesheet'" />}
-  {ap.article_font_url && <noscript><link rel="stylesheet" href={ap.article_font_url} /></noscript>}
 
   {overrides.length > 0 && (
     <style set:html={`:root,[data-theme="dark"],[data-theme="light"]{${overrides.join('')}}`} />
