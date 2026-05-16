@@ -13,7 +13,7 @@ if (page.lastPage <= 1) return null as any;
 ---
 <nav class="pagination" aria-label="pagination">
   {page.url.prev ? (
-    <a class="page-prev" href={page.url.prev} rel="prev" data-astro-prefetch="viewport">← {t('pagination.prev')}</a>
+    <a class="page-prev" href={page.url.prev} rel="prev" data-astro-prefetch="hover">← {t('pagination.prev')}</a>
   ) : (
     <span class="page-prev is-disabled">← {t('pagination.prev')}</span>
   )}
@@ -21,7 +21,7 @@ if (page.lastPage <= 1) return null as any;
   <span class="page-current">{page.currentPage} / {page.lastPage}</span>
 
   {page.url.next ? (
-    <a class="page-next" href={page.url.next} rel="next" data-astro-prefetch="viewport">{t('pagination.next')} →</a>
+    <a class="page-next" href={page.url.next} rel="next" data-astro-prefetch="hover">{t('pagination.next')} →</a>
   ) : (
     <span class="page-next is-disabled">{t('pagination.next')} →</span>
   )}

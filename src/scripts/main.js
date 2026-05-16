@@ -233,12 +233,27 @@
     } catch (e) {}
   }
 
+  function setupNavActive() {
+    const nav = document.querySelector('.terminal-nav');
+    if (!nav) return;
+    const path = location.pathname.replace(/\/+$/, '/') || '/';
+    nav.querySelectorAll('li').forEach(function (li) {
+      const a = li.querySelector('a');
+      if (!a) return;
+      const href = a.getAttribute('href') || '/';
+      const p = href === '/' ? '/' : (href.endsWith('/') ? href : href + '/');
+      const active = p === '/' ? path === '/' : (path === p || path.startsWith(p));
+      li.classList.toggle('is-active', active);
+    });
+  }
+
   function initPage() {
     setupExternalLinks();
     setupFancybox();
     setupToc();
     setupPostCardGlow();
     setupSearchFromQuery();
+    setupNavActive();
     updateProgress();
     updateBackTop();
   }

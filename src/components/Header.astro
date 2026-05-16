@@ -24,7 +24,7 @@ const titleParts = (() => {
   return { first: t, rest: '' };
 })();
 ---
-<header class="terminal-header">
+<header class="terminal-header" transition:persist="header">
   <div class="title-bar">
     {brand.window_controls !== false && (
       <div class="terminal-logo" aria-hidden="true">

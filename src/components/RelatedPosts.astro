@@ -21,7 +21,7 @@ if (!related.length) return null as any;
   <ul class="related-list">
     {related.map((p) => (
       <li>
-        <a href={postPath(p)} data-astro-prefetch="viewport">
+        <a href={postPath(p)} data-astro-prefetch="hover">
           <span class="related-title">{p.data.title}</span>
           <time datetime={isoDate(p.data.date)}>{formatDate(p.data.date)}</time>
         </a>
