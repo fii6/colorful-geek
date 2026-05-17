@@ -152,7 +152,7 @@ export default defineConfig({
   trailingSlash: 'ignore',
   prefetch: {
     prefetchAll: true,
-    defaultStrategy: 'hover',
+    defaultStrategy: 'viewport',
   },
   image: {
     service: { entrypoint: 'astro/assets/services/noop' },
