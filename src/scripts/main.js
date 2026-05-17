@@ -33,14 +33,6 @@
     } catch (e) {}
   }
 
-  function savedTheme() {
-    try {
-      return localStorage.getItem(STORAGE_KEY) || root.getAttribute('data-theme') || 'dark';
-    } catch (e) {
-      return root.getAttribute('data-theme') || 'dark';
-    }
-  }
-
   function updateProgress() {
     const progress = document.querySelector('#reading-progress .reading-progress-bar');
     if (!progress) return;
@@ -69,20 +61,8 @@
     const text = (codeLines.length
       ? codeLines.map((el) => (el.textContent === '\n' ? '' : el.textContent)).join('\n')
       : codeEle.innerText).replace(/\n$/, '');
-    const writePromise = (navigator.clipboard && navigator.clipboard.writeText)
-      ? navigator.clipboard.writeText(text)
-      : new Promise(function (resolve) {
-          const ta = document.createElement('textarea');
-          ta.value = text;
-          ta.style.position = 'fixed';
-          ta.style.opacity = '0';
-          document.body.appendChild(ta);
-          ta.select();
-          try { document.execCommand('copy'); } catch (_) {}
-          document.body.removeChild(ta);
-          resolve();
-        });
-    writePromise.finally(function () {
+    if (!navigator.clipboard || typeof navigator.clipboard.writeText !== 'function') return;
+    navigator.clipboard.writeText(text).then(function () {
       const prev = target.getAttribute('data-timeout-id');
       if (prev) clearTimeout(parseInt(prev, 10));
       target.classList.add('success');
@@ -90,7 +70,7 @@
         target.classList.remove('success');
       }, 1200);
       target.setAttribute('data-timeout-id', String(tid));
-    });
+    }).catch(function () {});
   }
 
   function ensureSearchModule() {
@@ -209,22 +189,37 @@
     headingMap.forEach(function (_, heading) { state.tocObserver.observe(heading); });
   }
 
+  // Cursor-tracking glow on .post-card. Delegated on document so we don't
+  // pay one listener per card. Uses rAF to avoid setting CSS vars more than
+  // once per frame regardless of pointermove rate.
+  let glowCard = null;
+  let glowEvent = null;
+  let glowTicking = false;
   function setupPostCardGlow() {
-    document.querySelectorAll('.post-card').forEach(function (card) {
-      if (card.dataset.cursorGlowBound === '1') return;
-      card.dataset.cursorGlowBound = '1';
-      card.addEventListener('pointermove', function (e) {
-        const rect = card.getBoundingClientRect();
-        const x = ((e.clientX - rect.left) / rect.width) * 100;
-        const y = ((e.clientY - rect.top) / rect.height) * 100;
-        card.style.setProperty('--mx', x + '%');
-        card.style.setProperty('--my', y + '%');
+    document.addEventListener('pointermove', function (e) {
+      const card = e.target && e.target.closest ? e.target.closest('.post-card') : null;
+      if (!card) {
+        if (glowCard) {
+          glowCard.style.removeProperty('--mx');
+          glowCard.style.removeProperty('--my');
+          glowCard = null;
+        }
+        return;
+      }
+      glowCard = card;
+      glowEvent = e;
+      if (glowTicking) return;
+      glowTicking = true;
+      requestAnimationFrame(function () {
+        glowTicking = false;
+        if (!glowCard || !glowEvent) return;
+        const rect = glowCard.getBoundingClientRect();
+        const x = ((glowEvent.clientX - rect.left) / rect.width) * 100;
+        const y = ((glowEvent.clientY - rect.top) / rect.height) * 100;
+        glowCard.style.setProperty('--mx', x + '%');
+        glowCard.style.setProperty('--my', y + '%');
       });
-      card.addEventListener('pointerleave', function () {
-        card.style.removeProperty('--mx');
-        card.style.removeProperty('--my');
-      });
-    });
+    }, { passive: true });
   }
 
   function setupSearchFromQuery() {
@@ -244,27 +239,12 @@
     } catch (e) {}
   }
 
-  function setupNavActive() {
-    const nav = document.querySelector('.terminal-nav');
-    if (!nav) return;
-    const path = location.pathname.replace(/\/+$/, '/') || '/';
-    nav.querySelectorAll('li').forEach(function (li) {
-      const a = li.querySelector('a');
-      if (!a) return;
-      const href = a.getAttribute('href') || '/';
-      const p = href === '/' ? '/' : (href.endsWith('/') ? href : href + '/');
-      const active = p === '/' ? path === '/' : (path === p || path.startsWith(p));
-      li.classList.toggle('is-active', active);
-    });
-  }
-
   function initPage() {
     setupExternalLinks();
     setupFancybox();
     setupToc();
     setupPostCardGlow();
     setupSearchFromQuery();
-    setupNavActive();
     updateProgress();
     updateBackTop();
   }
@@ -348,16 +328,22 @@
       const now = Date.now();
       if (now - state.lastGAt < 700) {
         state.lastGAt = 0;
-        window.location.href = (window.SITE_ROOT || '/');
+        window.location.href = '/';
       } else {
         state.lastGAt = now;
       }
     }
   });
 
+  let scrollTicking = false;
   document.addEventListener('scroll', function () {
-    updateProgress();
-    updateBackTop();
+    if (scrollTicking) return;
+    scrollTicking = true;
+    requestAnimationFrame(function () {
+      updateProgress();
+      updateBackTop();
+      scrollTicking = false;
+    });
   }, { passive: true });
 
   window.__terminalCloseSearch = closeSearch;

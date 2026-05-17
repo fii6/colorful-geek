@@ -1,6 +1,6 @@
 import { defineConfig } from 'astro/config';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, relative } from 'node:path';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import expressiveCode from 'astro-expressive-code';
@@ -67,15 +67,19 @@ function buildLastmodMap() {
     }
     return v.trim() || null;
   };
-  const scan = (dir, toPath) => {
+  const scan = (dir, toPath, base = dir) => {
     let entries;
     try { entries = readdirSync(dir, { withFileTypes: true }); }
     catch (e) { return; }
     for (const ent of entries) {
+      const full = join(dir, ent.name);
+      if (ent.isDirectory()) {
+        scan(full, toPath, base);
+        continue;
+      }
       if (!ent.isFile()) continue;
       if (!/\.(md|mdx)$/.test(ent.name)) continue;
-      const full = join(dir, ent.name);
-      const slug = ent.name.replace(/\.(md|mdx)$/, '');
+      const slug = relative(base, full).replace(/\\/g, '/').replace(/\.(md|mdx)$/, '');
       const text = readFileSync(full, 'utf8');
       const fmMatch = text.match(/^---\n([\s\S]*?)\n---/);
       const front = fmMatch ? fmMatch[1] : '';
@@ -151,7 +155,6 @@ export default defineConfig({
   site: siteConfig.url,
   trailingSlash: 'ignore',
   prefetch: {
-    prefetchAll: true,
     defaultStrategy: 'tap',
   },
   image: {

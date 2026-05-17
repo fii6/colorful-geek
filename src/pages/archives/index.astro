@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '~/layouts/BaseLayout.astro';
-import { getPublishedPosts, postPath, formatDate, isoDate } from '~/lib/posts.js';
+import { getPublishedPosts, postPath, isoDate } from '~/lib/posts.js';
 import { t } from '~/lib/i18n.js';
 
 const posts = await getPublishedPosts();
@@ -135,4 +135,3 @@ for (const post of posts) {
   }
   .timeline-link:hover { color: var(--accent-fg); }
 </style>
-

@@ -7,7 +7,6 @@ import { definePlugin } from "@expressive-code/core";
 export function pluginLanguageBadge() {
   return definePlugin({
     name: "Language Badge",
-    // @ts-expect-error -- baseStyles signature varies across EC versions
     baseStyles: () => `
       [data-language]::before {
         position: absolute;

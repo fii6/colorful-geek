@@ -55,7 +55,7 @@ const tocHtml = renderList(root.children);
 <aside class="post-toc" aria-label="table of contents">
   <div class="toc-header">
     <span class="prompt">$</span>
-    <span>cat toc</span>
+    <span>{t('post.toc')}</span>
   </div>
   <div class="toc" set:html={tocHtml} />
 </aside>

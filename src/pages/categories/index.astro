@@ -5,7 +5,7 @@ import { t } from '~/lib/i18n.js';
 
 const posts = await getPublishedPosts();
 const categories = buildTaxonomy(posts, 'categories').map((cat) => {
-  const latest = cat.posts.reduce((acc, p) => {
+  const latest = cat.posts.reduce((acc: number, p: any) => {
     const d = +new Date(p.data.date);
     return d > acc ? d : acc;
   }, 0);
@@ -420,4 +420,3 @@ const categories = buildTaxonomy(posts, 'categories').map((cat) => {
     .fm-counter { display: none; }
   }
 </style>
-

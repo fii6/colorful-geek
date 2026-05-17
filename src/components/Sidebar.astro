@@ -48,7 +48,8 @@ const tags = showTags ? buildTaxonomy(posts, 'tags') : [];
                 {Object.entries(profile.social).map(([name, url]) => {
                   const icon = socialIcon(name);
                   const label = icon ? icon.label : name;
-                  const key = (SOCIAL_ALIASES[name.toLowerCase()] || name.toLowerCase());
+                  const rawKey = name.toLowerCase();
+                  const key = (SOCIAL_ALIASES[rawKey as keyof typeof SOCIAL_ALIASES] || rawKey);
                   return (
                     <li>
                       <a

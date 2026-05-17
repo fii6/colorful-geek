@@ -1,9 +1,10 @@
 ---
+import type { CollectionEntry } from 'astro:content';
 import { postPath, stripMarkdown } from '~/lib/posts.js';
 import { t } from '~/lib/i18n.js';
 
 export interface Props {
-  post: any;
+  post: CollectionEntry<'posts'>;
   idx?: number;
 }
 const { post, idx = 0 } = Astro.props;

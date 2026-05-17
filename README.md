@@ -65,7 +65,7 @@ Static pages live under `src/content/pages/*.md`.
 
 - GitHub-dark terminal shell, light/dark toggle, persisted in `localStorage`
 - Sidebar widgets: profile, categories, tags
-- Per-post TOC with scrollspy, reading-progress bar, related posts, prev/next nav
+- Per-post TOC and related posts are wired through theme config, with reading-progress and prev/next nav enabled
 - GitHub-style `> [!NOTE/TIP/IMPORTANT/WARNING/CAUTION]` callouts
 - Heading anchors, copy-code buttons, language badge on code blocks
 - Pagefind full-site search (`/` to open the overlay)

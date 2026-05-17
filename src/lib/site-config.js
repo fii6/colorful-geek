@@ -5,13 +5,14 @@ export const siteConfig = {
   url: 'https://ericlee.pages.dev',
   title: 'Colorful Geek',
   subtitle: 'A terminal-style blog',
-  description: 'GitHub Dark terminal-style Astro blog theme',
-  keywords: 'astro, terminal, github-dark, blog',
+  description: 'Eric Lee 的技术博客，记录 Termux、Linux、Cloudflare、OpenClaw 与自动化实践。',
+  keywords: 'Termux, Linux, Cloudflare, OpenClaw, Android, 自动化, 技术博客',
   author: 'Eric Lee',
   language: 'zh-CN',
   date_format: 'YYYY-MM-DD',
   per_page: 6,
-  feed: { path: '/atom.xml' },
+  feed: { path: '/rss.xml' },
+  og_image: undefined,
   // SEO defaults. Pages without their own cover image simply omit og:image
   // rather than show a stretched favicon in social cards. Set `og_image` to
   // a wide PNG/JPG (e.g. '/img/og-card.png') if you want a fallback card.
@@ -63,7 +64,7 @@ export const themeConfig = {
     reading_time: false,
     word_count: false,
     copy_code: true,
-    related_posts: 5,
+    related_posts: 0,
     show_updated: true,
     fancybox: true,
     external_link: true,
@@ -76,7 +77,7 @@ export const themeConfig = {
     enable: true,
     type: 'by-nc-sa', // by | by-sa | by-nc | by-nc-sa | by-nd | by-nc-nd | zero
     version: '4.0',
-    // url: ''  // optional override
+    url: undefined, // optional override
   },
 
   reward: {

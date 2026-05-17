@@ -1,5 +1,6 @@
 ---
 import { siteConfig, themeConfig } from '~/lib/site-config.js';
+import { absoluteUrl as toAbsoluteUrl, jsonLdSerialize } from '~/lib/posts.js';
 import '@fontsource/inter/latin-400.css';
 import '@fontsource/inter/latin-700.css';
 import jetbrainsMono400Url from '@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2?url';
@@ -22,6 +23,7 @@ export interface Props {
   canonical?: string;
   prevUrl?: string;
   nextUrl?: string;
+  noindex?: boolean;
   hasMath?: boolean;
   hasImages?: boolean;
   article?: ArticleMeta;
@@ -37,6 +39,7 @@ const {
   canonical,
   prevUrl,
   nextUrl,
+  noindex = false,
   hasMath = false,
   hasImages = false,
   article,
@@ -47,15 +50,9 @@ const sep = themeConfig.appearance.title_separator || ' · ';
 const pageTitle = title ? `${title}${sep}${siteConfig.title}` : siteConfig.title;
 const pageDescription = description || siteConfig.description || '';
 const pageKeywords = keywords || siteConfig.keywords || '';
-const siteOrigin = (Astro.site && Astro.site.toString().replace(/\/$/, '')) || siteConfig.url || '';
 const canonicalUrl = canonical || new URL(Astro.url.pathname, Astro.site || siteConfig.url).toString();
 
-function absoluteUrl(value: string | undefined): string | undefined {
-  if (!value) return undefined;
-  if (/^https?:\/\//i.test(value)) return value;
-  if (!siteOrigin) return value;
-  return value.startsWith('/') ? `${siteOrigin}${value}` : `${siteOrigin}/${value}`;
-}
+const absoluteUrl = (value: string | undefined) => toAbsoluteUrl(value, Astro.site);
 
 const ogImage = absoluteUrl(cover || siteConfig.og_image);
 const twitterHandle = siteConfig.twitter_handle
@@ -97,15 +94,6 @@ const jsonLdEntries: Array<Record<string, any>> = jsonLd
   ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd])
   : [];
 
-// Serialize JSON-LD so a stray `</script>` (or U+2028/U+2029) in any field
-// cannot break out of the inline <script> block.
-function jsonLdSerialize(entry: Record<string, any>): string {
-  return JSON.stringify(entry)
-    .replace(/</g, '\\u003c')
-    .replace(/\u2028/g, '\\u2028')
-    .replace(/\u2029/g, '\\u2029');
-}
-
 import '~/styles/main.css';
 import '~/styles/astro-overrides.css';
 ---
@@ -119,6 +107,7 @@ import '~/styles/astro-overrides.css';
   <meta name="description" content={pageDescription} />
   <meta name="keywords" content={pageKeywords} />
   <meta name="author" content={siteConfig.author} />
+  {noindex && <meta name="robots" content="noindex, follow" />}
 
   <meta property="og:title" content={pageTitle} />
   <meta property="og:description" content={pageDescription} />
@@ -184,21 +173,8 @@ import '~/styles/astro-overrides.css';
     </>
   )}
 
-  {fancyboxActive && (
-    <>
-      <link
-        rel="preload"
-        as="style"
-        href={themeConfig.assets?.fancybox_css}
-        onload="this.onload=null;this.rel='stylesheet'"
-      />
-      <noscript>
-        <link
-          rel="stylesheet"
-          href={themeConfig.assets?.fancybox_css}
-        />
-      </noscript>
-    </>
+  {fancyboxActive && themeConfig.assets?.fancybox_css && (
+    <link rel="stylesheet" href={themeConfig.assets.fancybox_css} />
   )}
 
   {hasMath && themeConfig.assets?.katex_css && (

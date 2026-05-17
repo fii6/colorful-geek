@@ -3,6 +3,28 @@
 import { getCollection } from 'astro:content';
 import { siteConfig } from './site-config.js';
 
+export function siteOrigin(site) {
+  return (site && site.toString().replace(/\/$/, '')) || siteConfig.url || '';
+}
+
+export function absoluteUrl(value, site) {
+  if (!value) return undefined;
+  if (/^https?:\/\//i.test(value)) return value;
+  const origin = siteOrigin(site);
+  if (!origin) return value;
+  return value.startsWith('/') ? `${origin}${value}` : `${origin}/${value}`;
+}
+
+// Serialize JSON-LD so a stray `</script>` (or U+2028/U+2029) in any field
+// cannot break out of the inline <script> block.
+export function jsonLdSerialize(entry) {
+  return JSON.stringify(entry).replace(/[<\u2028\u2029]/g, (c) => {
+    if (c === '<') return '\\u003c';
+    if (c === '\u2028') return '\\u2028';
+    return '\\u2029';
+  });
+}
+
 export function normalizeList(v) {
   if (v == null) return [];
   return Array.isArray(v) ? v : [v];

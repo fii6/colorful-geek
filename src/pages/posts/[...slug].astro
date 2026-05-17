@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '~/layouts/BaseLayout.astro';
+import Toc from '~/components/Toc.astro';
+import RelatedPosts from '~/components/RelatedPosts.astro';
 import License from '~/components/License.astro';
 import Reward from '~/components/Reward.astro';
 import { render } from 'astro:content';
@@ -17,6 +19,7 @@ import {
   stripMarkdown,
   normalizeList,
   detectImages,
+  absoluteUrl as toAbsoluteUrl,
 } from '~/lib/posts.js';
 
 export async function getStaticPaths() {
@@ -32,7 +35,7 @@ export async function getStaticPaths() {
 }
 
 const { post, prev, next } = Astro.props;
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
 
 const data = post.data;
 const cover = data.cover || data.top_img || data.thumbnail || data.banner;
@@ -54,13 +57,7 @@ const author = data.author || siteConfig.author;
 const postDescription = data.description || cleanBody.slice(0, 160) || bodyText.slice(0, 160);
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site || siteConfig.url).toString();
 
-function absoluteUrl(value: string | undefined): string | undefined {
-  if (!value) return undefined;
-  if (/^https?:\/\//i.test(value)) return value;
-  const origin = (Astro.site && Astro.site.toString().replace(/\/$/, '')) || siteConfig.url || '';
-  if (!origin) return value;
-  return value.startsWith('/') ? `${origin}${value}` : `${origin}/${value}`;
-}
+const absoluteUrl = (value: string | undefined) => toAbsoluteUrl(value, Astro.site);
 
 const articleMeta = {
   publishedTime: isoDate(data.date),
@@ -117,7 +114,6 @@ const jsonLdArray = [blogPostingJsonLd, breadcrumbJsonLd];
   title={data.title}
   description={postDescription}
   cover={cover}
-  keywords={tags.join(',')}
   hasMath={hasMath}
   hasImages={hasImages}
   hasMermaid={hasMermaid}
@@ -138,6 +134,8 @@ const jsonLdArray = [blogPostingJsonLd, breadcrumbJsonLd];
         )}
       </div>
     </header>
+
+    <Toc headings={headings} post={post} />
 
     <div class="post-body" itemprop="articleBody">
       <Content />
@@ -162,6 +160,7 @@ const jsonLdArray = [blogPostingJsonLd, breadcrumbJsonLd];
       )}
     </footer>
 
+    <RelatedPosts post={post} />
     <License post={post} />
     <Reward post={post} />
   </article>

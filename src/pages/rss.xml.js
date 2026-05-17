@@ -1,6 +1,6 @@
 import rss from '@astrojs/rss';
 import { siteConfig } from '~/lib/site-config.js';
-import { getPublishedPosts, postPath, stripHtml } from '~/lib/posts.js';
+import { getPublishedPosts, postPath, stripMarkdown } from '~/lib/posts.js';
 
 export async function GET(context) {
   const posts = await getPublishedPosts();
@@ -11,7 +11,7 @@ export async function GET(context) {
     items: posts.slice(0, 20).map((post) => ({
       title: post.data.title,
       pubDate: new Date(post.data.date),
-      description: post.data.description || stripHtml(post.body || '').slice(0, 200),
+      description: post.data.description || stripMarkdown(post.body || '').slice(0, 200),
       link: postPath(post),
     })),
   });

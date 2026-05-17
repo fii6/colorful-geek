@@ -3,7 +3,7 @@ import BaseLayout from '~/layouts/BaseLayout.astro';
 import PostCard from '~/components/PostCard.astro';
 import Pagination from '~/components/Pagination.astro';
 import { siteConfig, themeConfig } from '~/lib/site-config.js';
-import { getPublishedPosts } from '~/lib/posts.js';
+import { getPublishedPosts, absoluteUrl, siteOrigin } from '~/lib/posts.js';
 
 const perPage = siteConfig.per_page || 10;
 const all = await getPublishedPosts();
@@ -19,24 +19,25 @@ const page = {
   },
 };
 
-const siteOrigin = (Astro.site && Astro.site.toString().replace(/\/$/, '')) || siteConfig.url || '';
+const origin = siteOrigin(Astro.site);
+const logoUrl = absoluteUrl(themeConfig.favicon, Astro.site);
 const websiteJsonLd: Record<string, any> = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
-  url: `${siteOrigin}/`,
+  url: `${origin}/`,
   name: siteConfig.title,
   description: siteConfig.description,
   inLanguage: siteConfig.language || 'en',
   publisher: {
     '@type': 'Organization',
     name: siteConfig.title,
-    logo: { '@type': 'ImageObject', url: themeConfig.favicon ? `${siteOrigin}${themeConfig.favicon}` : undefined },
+    logo: { '@type': 'ImageObject', url: logoUrl },
   },
 };
 if (themeConfig.search?.enable) {
   websiteJsonLd.potentialAction = {
     '@type': 'SearchAction',
-    target: { '@type': 'EntryPoint', urlTemplate: `${siteOrigin}/?q={search_term_string}` },
+    target: { '@type': 'EntryPoint', urlTemplate: `${origin}/?q={search_term_string}` },
     'query-input': 'required name=search_term_string',
   };
 }
