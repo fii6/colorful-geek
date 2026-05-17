@@ -364,8 +364,28 @@
       e.newDocument.documentElement.setAttribute('data-theme', savedTheme());
     }
   });
-  document.addEventListener('astro:before-preparation', closeSearch);
-  document.addEventListener('astro:page-load', initPage);
+  document.addEventListener('astro:before-preparation', function () {
+    closeSearch();
+    // fuwari swup-style fade: arm the transition, then on the next frame push
+    // the .transition-swup-fade target to its faded state.
+    const html = document.documentElement;
+    html.classList.add('is-changing');
+    requestAnimationFrame(function () {
+      html.classList.add('is-animating');
+    });
+  });
+  document.addEventListener('astro:after-swap', function () {
+    // New DOM is in place but the html class is still .is-animating, so the
+    // .transition-swup-fade target starts faded. Remove on the next frame
+    // to fade it back in.
+    requestAnimationFrame(function () {
+      document.documentElement.classList.remove('is-animating');
+    });
+  });
+  document.addEventListener('astro:page-load', function () {
+    document.documentElement.classList.remove('is-changing');
+    initPage();
+  });
 
   window.__terminalCloseSearch = closeSearch;
   initPage();

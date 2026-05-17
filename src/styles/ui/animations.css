@@ -13,6 +13,22 @@
   100% { transform: translateY(0);    opacity: 1; }
 }
 
+/* ─── Page transition fade (fuwari swup-style) ──────────────────────── */
+/* `is-changing` is set on <html> when an Astro ClientRouter navigation
+   starts and cleared on `astro:page-load` — this is the window where the
+   transition property is active. `is-animating` is briefly added during
+   the swap to push the element to the faded state; removing it animates
+   the new content back in. */
+html.is-changing .transition-swup-fade {
+  transition:
+    opacity var(--transition-duration) var(--transition-timing),
+    transform var(--transition-duration) var(--transition-timing);
+}
+html.is-animating .transition-swup-fade {
+  opacity: 0;
+  transform: translateY(1rem);
+}
+
 /* ─── Onload entrance (fuwari) ───────────────────────────────────────── */
 .terminal-header,
 .sidebar,
