@@ -1,5 +1,4 @@
 ---
-import { ClientRouter } from 'astro:transitions';
 import { siteConfig, themeConfig } from '~/lib/site-config.js';
 import '@fontsource/inter/latin-400.css';
 import '@fontsource/inter/latin-700.css';
@@ -215,8 +214,6 @@ import '~/styles/astro-overrides.css';
   {jsonLdEntries.map((entry) => (
     <script type="application/ld+json" is:inline set:html={jsonLdSerialize(entry)} />
   ))}
-
-  <ClientRouter />
 
   <script is:inline define:vars={{ defMode: ap.default_mode || 'dark' }}>
     (function () {

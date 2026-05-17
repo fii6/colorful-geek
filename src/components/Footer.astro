@@ -4,7 +4,7 @@ import { t } from '~/lib/i18n.js';
 
 const footer = themeConfig.footer || {};
 ---
-<footer class="terminal-footer" transition:persist="footer">
+<footer class="terminal-footer">
   <div class="footer-copyright" set:html={footer.copyright || siteConfig.title} />
   <div class="footer-meta">
     {footer.show_powered_by !== false && (
