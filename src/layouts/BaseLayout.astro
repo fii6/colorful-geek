@@ -15,6 +15,8 @@ export interface Props {
   keywords?: string;
   cover?: string;
   canonical?: string;
+  prevUrl?: string;
+  nextUrl?: string;
   hasMath?: boolean;
   hasImages?: boolean;
   hasMermaid?: boolean;
@@ -29,6 +31,8 @@ const {
   keywords,
   cover,
   canonical,
+  prevUrl,
+  nextUrl,
   hasMath = false,
   hasImages = false,
   hasMermaid = false,
@@ -50,7 +54,7 @@ const mermaidEsm = themeConfig.assets?.mermaid_esm;
 ---
 <!DOCTYPE html>
 <html lang={siteConfig.language || 'en'} data-theme={themeConfig.appearance?.default_mode || 'dark'}>
-  <Head title={title} description={description} pageType={pageType} keywords={keywords} cover={cover} canonical={canonical} hasMath={hasMath} hasImages={hasImages} article={article} jsonLd={jsonLd} />
+  <Head title={title} description={description} pageType={pageType} keywords={keywords} cover={cover} canonical={canonical} prevUrl={prevUrl} nextUrl={nextUrl} hasMath={hasMath} hasImages={hasImages} article={article} jsonLd={jsonLd} />
   <body
     data-copy-code={post.copy_code !== false ? '1' : '0'}
     data-external-link={post.external_link ? '1' : '0'}
@@ -58,8 +62,10 @@ const mermaidEsm = themeConfig.assets?.mermaid_esm;
     data-lang-badge={post.lang_badge !== false ? '1' : '0'}
     data-back-top-threshold={String(backThreshold)}
     data-back-top-enable={backEnable ? '1' : '0'}
+    data-fancybox-enable={fancyboxActive ? '1' : '0'}
     data-page-type={pageType}
   >
+    <a class="skip-link" href="#main">{'Skip to content'}</a>
     {post.reading_progress && pageType === 'post' && <ReadingProgress />}
 
     <div class="terminal-window" transition:name="page-shell" transition:animate="fade">
@@ -81,7 +87,7 @@ const mermaidEsm = themeConfig.assets?.mermaid_esm;
     {search.enable && <SearchOverlay />}
 
     {backEnable && (
-      <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top" transition:persist="back-top">
+      <button class="back-to-top" id="back-to-top" type="button" tabindex="-1" aria-label="Back to top" transition:persist="back-top">
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="4 10 8 6 12 10" />
         </svg>

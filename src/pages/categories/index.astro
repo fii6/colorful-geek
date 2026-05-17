@@ -83,7 +83,7 @@ const categories = buildTaxonomy(posts, 'categories').map((cat) => {
   </section>
 </BaseLayout>
 
-<style is:global>
+<style>
   /* Categories index — GitHub-style folder list */
   .folder-grid {
     list-style: none;
@@ -300,7 +300,7 @@ const categories = buildTaxonomy(posts, 'categories').map((cat) => {
     padding: 10px 18px;
     color: var(--fg-default);
     border-bottom: none;
-    transition: background 200ms ease, color 200ms ease, padding-left 200ms ease;
+    transition: var(--transition), padding-left var(--transition-duration) var(--transition-timing);
     position: relative;
   }
   .fm-row a::before {
@@ -311,7 +311,7 @@ const categories = buildTaxonomy(posts, 'categories').map((cat) => {
     background: var(--folder-icon-fg);
     transform: scaleY(0);
     transform-origin: center;
-    transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+    transition: var(--transition);
   }
   .fm-row a:hover {
     background: color-mix(in srgb, var(--folder-icon-fg) 10%, var(--bg-default));

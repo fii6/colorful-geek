@@ -20,7 +20,9 @@
 .terminal-footer,
 .post-list .post-card,
 .archive .archive-item,
-.taxonomy .archive-item {
+.taxonomy .archive-item,
+.timeline .timeline-item,
+.tag-label-grid > li {
   opacity: 0;
   animation: 300ms fade-in-up;
   animation-fill-mode: forwards;
@@ -34,22 +36,34 @@
 /* Post / archive item stagger after --content-delay (fuwari curve) */
 .post-list .post-card:nth-child(1),
 .archive .archive-item:nth-child(1),
-.taxonomy .archive-item:nth-child(1) { animation-delay: calc(var(--content-delay, 150ms) + 0ms); }
+.taxonomy .archive-item:nth-child(1),
+.timeline .timeline-item:nth-child(1),
+.tag-label-grid > li:nth-child(1) { animation-delay: calc(var(--content-delay, 150ms) + 0ms); }
 .post-list .post-card:nth-child(2),
 .archive .archive-item:nth-child(2),
-.taxonomy .archive-item:nth-child(2) { animation-delay: calc(var(--content-delay, 150ms) + 50ms); }
+.taxonomy .archive-item:nth-child(2),
+.timeline .timeline-item:nth-child(2),
+.tag-label-grid > li:nth-child(2) { animation-delay: calc(var(--content-delay, 150ms) + 50ms); }
 .post-list .post-card:nth-child(3),
 .archive .archive-item:nth-child(3),
-.taxonomy .archive-item:nth-child(3) { animation-delay: calc(var(--content-delay, 150ms) + 100ms); }
+.taxonomy .archive-item:nth-child(3),
+.timeline .timeline-item:nth-child(3),
+.tag-label-grid > li:nth-child(3) { animation-delay: calc(var(--content-delay, 150ms) + 100ms); }
 .post-list .post-card:nth-child(4),
 .archive .archive-item:nth-child(4),
-.taxonomy .archive-item:nth-child(4) { animation-delay: calc(var(--content-delay, 150ms) + 175ms); }
+.taxonomy .archive-item:nth-child(4),
+.timeline .timeline-item:nth-child(4),
+.tag-label-grid > li:nth-child(4) { animation-delay: calc(var(--content-delay, 150ms) + 175ms); }
 .post-list .post-card:nth-child(5),
 .archive .archive-item:nth-child(5),
-.taxonomy .archive-item:nth-child(5) { animation-delay: calc(var(--content-delay, 150ms) + 250ms); }
+.taxonomy .archive-item:nth-child(5),
+.timeline .timeline-item:nth-child(5),
+.tag-label-grid > li:nth-child(5) { animation-delay: calc(var(--content-delay, 150ms) + 250ms); }
 .post-list .post-card:nth-child(n+6),
 .archive .archive-item:nth-child(n+6),
-.taxonomy .archive-item:nth-child(n+6) { animation-delay: calc(var(--content-delay, 150ms) + 325ms); }
+.taxonomy .archive-item:nth-child(n+6),
+.timeline .timeline-item:nth-child(n+6),
+.tag-label-grid > li:nth-child(n+6) { animation-delay: calc(var(--content-delay, 150ms) + 325ms); }
 
 /* ─── Cursor blinks (kept) ───────────────────────────────────────────── */
 .terminal-mark {
@@ -88,19 +102,33 @@
 .pagination a.page-prev:hover { transform: translateX(-3px); }
 .pagination a.page-next:hover { transform: translateX(3px); }
 
-.widget-tags a,
 .widget-folders a,
 .widget-taglabels a,
-.tag-cloud a,
 .tag-label-grid a,
 .profile-social a {
   transition: var(--transition);
 }
-.widget-tags a:hover,
 .widget-folders a:hover,
 .widget-taglabels a:hover,
-.tag-cloud a:hover,
 .tag-label-grid a:hover,
 .profile-social a:hover {
   transform: translateY(-1px);
+}
+
+/* ─── Reduced motion ──────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0ms !important;
+  }
+  /* Keep the cursor blink — it's a low-amplitude opacity tick (not motion) */
+  .terminal-mark::after,
+  .footer-copyright::after {
+    animation-duration: 1.1s !important;
+    animation-iteration-count: infinite !important;
+  }
+  html { scroll-behavior: auto; }
 }

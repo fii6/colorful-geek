@@ -28,7 +28,7 @@ const page = {
   },
 };
 ---
-<BaseLayout pageType="home" title={`Page ${current}`}>
+<BaseLayout pageType="home" title={`Page ${current}`} prevUrl={page.url.prev} nextUrl={page.url.next}>
   <div class="post-list" data-pagefind-ignore>
     {posts.map((post: any, idx: number) => (
       <PostCard post={post} idx={idx} />

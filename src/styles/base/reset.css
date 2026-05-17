@@ -47,3 +47,25 @@ button {
 button:hover { background: var(--bg-muted); }
 
 ::selection { background: rgba(88,166,255,0.35); }
+
+/* Skip-to-content link — visually hidden until focused (a11y) */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 12px;
+  z-index: 2000;
+  padding: 8px 12px;
+  background: var(--bg-default);
+  color: var(--accent-fg);
+  border: 1px solid var(--accent-fg);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  text-decoration: none;
+  transition: top var(--transition-duration) var(--transition-timing);
+}
+.skip-link:focus {
+  top: 12px;
+  outline: 2px solid var(--accent-fg);
+  outline-offset: 2px;
+}

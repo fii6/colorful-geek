@@ -41,7 +41,7 @@ if (themeConfig.search?.enable) {
   };
 }
 ---
-<BaseLayout pageType="home" jsonLd={websiteJsonLd}>
+<BaseLayout pageType="home" jsonLd={websiteJsonLd} nextUrl={page.url.next}>
   <div class="post-list" data-pagefind-ignore>
     {firstPage.map((post: any, idx: number) => (
       <PostCard post={post} idx={idx} />

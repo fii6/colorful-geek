@@ -1,7 +1,14 @@
 ---
 import { t } from '~/lib/i18n.js';
 ---
-<div class="search-overlay" id="search-overlay" hidden>
+<div
+  class="search-overlay"
+  id="search-overlay"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Search"
+  hidden
+>
   <div class="search-modal">
     <div class="search-modal-header">
       <span class="prompt">$</span>

@@ -22,6 +22,7 @@
       langBadge: cfg.langBadge !== '0',
       backTopEnable: cfg.backTopEnable !== '0',
       backTopThreshold: parseInt(cfg.backTopThreshold || '320', 10) || 320,
+      fancyboxEnable: cfg.fancyboxEnable === '1',
     };
   }
 
@@ -53,8 +54,11 @@
     const backTop = document.getElementById('back-to-top');
     const opts = currentOptions();
     if (!backTop || !opts.backTopEnable) return;
-    if (window.scrollY > opts.backTopThreshold) backTop.classList.add('is-visible');
-    else backTop.classList.remove('is-visible');
+    const visible = window.scrollY > opts.backTopThreshold;
+    backTop.classList.toggle('is-visible', visible);
+    // Remove from focus / a11y tree when offscreen.
+    if (visible) backTop.removeAttribute('tabindex');
+    else backTop.setAttribute('tabindex', '-1');
   }
 
   function copyCode(target) {
@@ -138,10 +142,17 @@
   }
 
   function setupFancybox() {
+    const opts = currentOptions();
+    // Always set lazy-load attrs on post images — cheap and helpful.
     document.querySelectorAll('.post-body img').forEach(function (img) {
       if (!img.hasAttribute('loading')) img.loading = 'lazy';
       if (!img.hasAttribute('decoding')) img.decoding = 'async';
+    });
 
+    // Only wrap images in fancybox anchors when the feature is enabled.
+    if (!opts.fancyboxEnable) return;
+
+    document.querySelectorAll('.post-body img').forEach(function (img) {
       if (img.closest('a')) return;
       const src = img.getAttribute('src');
       if (!src) return;
@@ -266,10 +277,6 @@
     if (themeBtn) {
       const cur = root.getAttribute('data-theme') || 'dark';
       setTheme(cur === 'dark' ? 'light' : 'dark');
-      themeBtn.classList.remove('is-switching');
-      void themeBtn.offsetWidth;
-      themeBtn.classList.add('is-switching');
-      setTimeout(function () { themeBtn.classList.remove('is-switching'); }, 600);
       try { themeBtn.blur(); } catch (err) {}
       return;
     }
@@ -306,11 +313,32 @@
     const tag = target && target.tagName ? target.tagName.toLowerCase() : '';
     const editing = tag === 'input' || tag === 'textarea' || (target && target.isContentEditable);
     const searchOverlay = document.getElementById('search-overlay');
+    const searchOpen = searchOverlay && !searchOverlay.hidden;
 
-    if (e.key === 'Escape' && searchOverlay && !searchOverlay.hidden) {
+    if (e.key === 'Escape' && searchOpen) {
       closeSearch();
       return;
     }
+
+    // Focus trap inside the search modal
+    if (searchOpen && e.key === 'Tab') {
+      const focusable = searchOverlay.querySelectorAll(
+        'input, button, a[href], [tabindex]:not([tabindex="-1"])'
+      );
+      if (focusable.length) {
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+      return;
+    }
+
     if (editing) return;
 
     if (e.key === '/' && searchOverlay) {

@@ -34,12 +34,12 @@ function renderList(nodes: Node[]): string {
   return `<ol>${nodes
     .map(
       (n) =>
-        `<li class="toc-item toc-level-${n.item.depth - 1}"><a class="toc-link" href="#${escapeAttr(n.item.slug)}">${escape(n.item.text)}</a>${renderList(n.children)}</li>`,
+        `<li class="toc-item toc-level-${n.item.depth - 1}"><a class="toc-link" href="#${escapeAttr(n.item.slug)}">${escapeHtml(n.item.text)}</a>${renderList(n.children)}</li>`,
     )
     .join('')}</ol>`;
 }
 
-function escape(s: string) {
+function escapeHtml(s: string) {
   return String(s)
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
@@ -47,7 +47,7 @@ function escape(s: string) {
 }
 
 function escapeAttr(s: string) {
-  return escape(s).replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  return escapeHtml(s).replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 
 const tocHtml = renderList(root.children);

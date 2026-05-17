@@ -40,41 +40,6 @@
   font-size: 11px;
   margin-top: 2px;
 }
-.widget-tags {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  padding: 12px 14px;
-  margin: 0;
-}
-.widget-tags li {
-  border: none;
-  padding: 0;
-}
-.widget-tags a {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 2px 12px;
-  border: 1px solid var(--border-default);
-  border-radius: 999px;
-  font-size: 12px;
-  color: var(--fg-muted);
-  border-bottom: 1px solid var(--border-default);
-  transition: var(--transition);
-}
-.widget-tags a:hover {
-  color: var(--accent-fg);
-  border-color: var(--accent-fg);
-  background: rgba(56,139,253,0.10);
-  transform: translateY(-2px) scale(1.04);
-  box-shadow: 0 4px 12px color-mix(in srgb, var(--accent-fg) 22%, transparent);
-}
-.widget-tags .count {
-  color: var(--fg-subtle);
-  font-size: 11px;
-}
 
 /* Sidebar widget — folder buttons (categories): mini file-manager list */
 .widget-folders {
@@ -107,7 +72,7 @@
   font-size: 13px;
   color: var(--fg-default);
   background: transparent;
-  transition: var(--transition);
+  transition: var(--transition), padding-left var(--transition-duration) var(--transition-timing);
 }
 .widget-folders a::before {
   content: "";

@@ -61,7 +61,7 @@ if (linksPage) {
   </section>
 </BaseLayout>
 
-<style is:global>
+<style>
   /* Friend-links page — card grid */
   .links-page { padding: 0; }
   .links-header { margin-bottom: 8px; }
@@ -85,9 +85,7 @@ if (linksPage) {
     border-radius: var(--radius-base);
     color: var(--fg-default);
     border-bottom: 1px solid var(--border-default);
-    transition: border-color 200ms ease,
-                transform 200ms ease,
-                box-shadow 200ms ease;
+    transition: var(--transition);
     min-height: 78px;
   }
   .link-card a:hover {

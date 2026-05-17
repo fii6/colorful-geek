@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import { getCollection, render } from 'astro:content';
+import { siteConfig } from '~/lib/site-config.js';
 
 export async function getStaticPaths() {
   const pages = await getCollection('pages');
@@ -11,6 +12,23 @@ export async function getStaticPaths() {
 
 const { page } = Astro.props;
 const { Content } = await render(page);
+
+const siteOrigin = (Astro.site && Astro.site.toString().replace(/\/$/, '')) || siteConfig.url || '';
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site || siteConfig.url).toString();
+const webPageJsonLd: Record<string, any> = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  '@id': canonicalUrl,
+  url: canonicalUrl,
+  name: page.data.title,
+  description: page.data.description,
+  inLanguage: siteConfig.language || 'en',
+  isPartOf: {
+    '@type': 'WebSite',
+    name: siteConfig.title,
+    url: `${siteOrigin}/`,
+  },
+};
 ---
 <BaseLayout
   pageType="page"
@@ -18,6 +36,7 @@ const { Content } = await render(page);
   description={page.data.description}
   hasMath={page.data.math === true}
   hasMermaid={page.data.mermaid === true}
+  jsonLd={webPageJsonLd}
 >
   <article class="page page-single">
     <header class="post-header">

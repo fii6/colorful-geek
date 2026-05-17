@@ -3,6 +3,8 @@ import { ClientRouter } from 'astro:transitions';
 import { siteConfig, themeConfig } from '~/lib/site-config.js';
 import '@fontsource/inter/latin-400.css';
 import '@fontsource/inter/latin-700.css';
+import jetbrainsMono400Url from '@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2?url';
+import jetbrainsMono700Url from '@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2?url';
 
 export interface ArticleMeta {
   publishedTime?: string;
@@ -19,6 +21,8 @@ export interface Props {
   keywords?: string;
   cover?: string;
   canonical?: string;
+  prevUrl?: string;
+  nextUrl?: string;
   hasMath?: boolean;
   hasImages?: boolean;
   article?: ArticleMeta;
@@ -32,6 +36,8 @@ const {
   keywords,
   cover,
   canonical,
+  prevUrl,
+  nextUrl,
   hasMath = false,
   hasImages = false,
   article,
@@ -141,7 +147,20 @@ import '~/styles/astro-overrides.css';
   {twitterHandle && <meta name="twitter:creator" content={twitterHandle} />}
 
   <link rel="canonical" href={canonicalUrl} />
-  {themeConfig.favicon && <link rel="icon" href={themeConfig.favicon} />}
+  {prevUrl && <link rel="prev" href={prevUrl} />}
+  {nextUrl && <link rel="next" href={nextUrl} />}
+  {themeConfig.favicon && (
+    <link
+      rel="icon"
+      href={themeConfig.favicon}
+      type={
+        /\.svg$/i.test(themeConfig.favicon) ? 'image/svg+xml'
+        : /\.png$/i.test(themeConfig.favicon) ? 'image/png'
+        : /\.ico$/i.test(themeConfig.favicon) ? 'image/x-icon'
+        : undefined
+      }
+    />
+  )}
 
   {siteConfig.feed?.path && (
     <link rel="alternate" type="application/rss+xml" title={siteConfig.title} href={siteConfig.feed.path} />
@@ -157,6 +176,13 @@ import '~/styles/astro-overrides.css';
 
   {cover && pageType === 'post' && (
     <link rel="preload" as="image" href={absoluteUrl(cover)} fetchpriority="high" />
+  )}
+
+  {pageType === 'post' && (
+    <>
+      <link rel="preload" as="font" type="font/woff2" href={jetbrainsMono400Url} crossorigin />
+      <link rel="preload" as="font" type="font/woff2" href={jetbrainsMono700Url} crossorigin />
+    </>
   )}
 
   {fancyboxActive && (
