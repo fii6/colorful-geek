@@ -281,15 +281,16 @@ const categories = buildTaxonomy(posts, 'categories').map((cat) => {
   .fm-row {
     margin: 0;
     border-bottom: 1px solid var(--border-muted);
-    animation: boot-fade 360ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    opacity: 0;
+    animation: 300ms fade-in-up;
+    animation-fill-mode: forwards;
   }
-  .fm-row:nth-child(1)     { animation-delay:  40ms; }
-  .fm-row:nth-child(2)     { animation-delay:  80ms; }
-  .fm-row:nth-child(3)     { animation-delay: 120ms; }
-  .fm-row:nth-child(4)     { animation-delay: 160ms; }
-  .fm-row:nth-child(5)     { animation-delay: 200ms; }
-  .fm-row:nth-child(6)     { animation-delay: 240ms; }
-  .fm-row:nth-child(n+7)   { animation-delay: 280ms; }
+  .fm-row:nth-child(1)   { animation-delay: calc(var(--content-delay, 150ms) + 0ms); }
+  .fm-row:nth-child(2)   { animation-delay: calc(var(--content-delay, 150ms) + 50ms); }
+  .fm-row:nth-child(3)   { animation-delay: calc(var(--content-delay, 150ms) + 100ms); }
+  .fm-row:nth-child(4)   { animation-delay: calc(var(--content-delay, 150ms) + 175ms); }
+  .fm-row:nth-child(5)   { animation-delay: calc(var(--content-delay, 150ms) + 250ms); }
+  .fm-row:nth-child(n+6) { animation-delay: calc(var(--content-delay, 150ms) + 325ms); }
   .fm-row:last-child { border-bottom: 0; }
   .fm-row a {
     display: grid;

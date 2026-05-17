@@ -1,0 +1,49 @@
+/* ─── Reset ───────────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 16px 8px;
+  min-height: 100vh;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--fg-default);
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(1200px 600px at 100% 0%, rgba(88,166,255,0.06), transparent 60%),
+    radial-gradient(800px 600px at 0% 100%, rgba(163,113,247,0.06), transparent 60%);
+}
+
+a {
+  color: var(--accent-fg);
+  text-decoration: none;
+  border-bottom: 1px dotted transparent;
+  transition: var(--transition);
+}
+a:hover { border-bottom-color: currentColor; }
+
+img, svg, video { max-width: 100%; height: auto; vertical-align: middle; }
+
+button {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  padding: 4px 8px;
+  cursor: pointer;
+}
+button:hover { background: var(--bg-muted); }
+
+::selection { background: rgba(88,166,255,0.35); }

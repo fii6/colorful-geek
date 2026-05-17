@@ -1,0 +1,9 @@
+/* ─── Print ───────────────────────────────────────────────────────────── */
+@media print {
+  body { background: white; padding: 0; color: black; }
+  .terminal-window { box-shadow: none; border: 0; }
+  .terminal-header, .sidebar, .pagination, .reading-progress, .back-to-top,
+  .search-overlay, .post-nav, .related-posts, .comments, .post-reward,
+  .terminal-footer { display: none !important; }
+  .post-body a { color: black; text-decoration: underline; }
+}

@@ -1,0 +1,42 @@
+/* ─── Terminal window shell ──────────────────────────────────────────── */
+.terminal-window {
+  width: 100%;
+  max-width: none;
+  margin: 0 auto;
+  background: var(--bg-default);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-window);
+  box-shadow: var(--shadow-window);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 32px);
+}
+.terminal-window > .terminal-body { flex: 1 0 auto; }
+.terminal-window > .terminal-footer { flex-shrink: 0; }
+
+/* ─── Body / container ───────────────────────────────────────────────── */
+.terminal-body {
+  padding: 24px 20px 32px;
+  background: var(--bg-default);
+}
+
+.container {
+  display: grid;
+  gap: 28px;
+}
+.container.has-sidebar {
+  grid-template-columns: 1fr;
+}
+@media (min-width: 960px) {
+  .container.has-sidebar.sidebar-right {
+    grid-template-columns: 1fr 280px;
+  }
+  .container.has-sidebar.sidebar-left {
+    grid-template-columns: 280px 1fr;
+  }
+  .container.has-sidebar.sidebar-left .content { order: 2; }
+  .container.has-sidebar.sidebar-left .sidebar { order: 1; }
+}
+
+.content { min-width: 0; }

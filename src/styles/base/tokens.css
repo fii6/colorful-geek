@@ -1,0 +1,135 @@
+/* ─── Tokens ──────────────────────────────────────────────────────────── */
+:root,
+[data-theme="dark"] {
+  /* GitHub Dark palette */
+  --bg-canvas:        #010409;
+  --bg-default:       #0d1117;
+  --bg-subtle:        #161b22;
+  --bg-muted:         #21262d;
+  --bg-overlay:       rgba(13, 17, 23, 0.92);
+
+  --border-default:   #30363d;
+  --border-muted:     #21262d;
+  --border-subtle:    rgba(240, 246, 252, 0.1);
+
+  --fg-default:       #c9d1d9;
+  --fg-muted:         #8b949e;
+  --fg-subtle:        #6e7681;
+  --fg-on-emphasis:   #ffffff;
+
+  --accent-fg:        #58a6ff;
+  --accent-emphasis:  #1f6feb;
+  --success-fg:       #3fb950;
+  --danger-fg:        #f85149;
+  --warning-fg:       #d29922;
+  --done-fg:          #a371f7;
+
+  /* Brand title accents — "Colorful" magenta, "Geek" GitHub blue */
+  --brand-magenta:    #ff7eb6;
+  --brand-blue:       #58a6ff;
+  --folder-icon-fg:   #58a6ff;
+
+  /* Syntax (GitHub Dark High Contrast) */
+  --code-bg:          #0a0c10;
+  --code-fg:          #f0f3f6;
+  --code-border:      #3d444d;
+  --code-gutter-bg:   #151b23;
+  --code-gutter-fg:   #bdc4cc;
+  --codeblock-bg:     #0a0c10;
+  --codeblock-topbar-bg: #151b23;
+  --codeblock-selection: rgba(88, 166, 255, 0.28);
+  --inline-code-bg:   rgba(110, 118, 129, 0.25);
+  --inline-code-color: #f0f3f6;
+  --syn-comment:      #bdc4cc;
+  --syn-keyword:      #ff9492;
+  --syn-string:       #addcff;
+  --syn-number:       #91cbff;
+  --syn-function:     #dbb7ff;
+  --syn-variable:     #ffa657;
+  --syn-constant:     #91cbff;
+  --syn-class:        #ffa657;
+  --syn-tag:          #72f088;
+
+  /* Multicolor tag tokens (resolved with --tag-hue per element) */
+  --tag-text-s:        70%;
+  --tag-text-l:        70%;
+  --tag-text-hover-s:  85%;
+  --tag-text-hover-l:  80%;
+  --tag-border-s:      60%;
+  --tag-border-l:      55%;
+  --tag-border-a:      0.45;
+  --tag-border-hover-s: 70%;
+  --tag-border-hover-l: 62%;
+  --tag-bg-s:          70%;
+  --tag-bg-l:          50%;
+  --tag-bg-a:          0.10;
+  --tag-bg-hover-a:    0.20;
+
+  --shadow-window:    0 16px 48px rgba(0,0,0,0.6), 0 4px 12px rgba(0,0,0,0.4);
+}
+
+[data-theme="light"] {
+  --bg-canvas:        #f6f8fa;
+  --bg-default:       #ffffff;
+  --bg-subtle:        #f6f8fa;
+  --bg-muted:         #eaeef2;
+  --bg-overlay:       rgba(255, 255, 255, 0.92);
+
+  --border-default:   #d0d7de;
+  --border-muted:     #d8dee4;
+  --border-subtle:    rgba(31, 35, 40, 0.08);
+
+  --fg-default:       #1f2328;
+  --fg-muted:         #656d76;
+  --fg-subtle:        #818b98;
+  --fg-on-emphasis:   #ffffff;
+
+  --accent-fg:        #0969da;
+  --accent-emphasis:  #0550ae;
+  --success-fg:       #1a7f37;
+  --danger-fg:        #cf222e;
+  --warning-fg:       #9a6700;
+  --done-fg:          #8250df;
+
+  /* Brand title accents — light mode keeps the same vivid palette */
+  --brand-magenta:    #d63384;
+  --brand-blue:       #218bff;
+  --folder-icon-fg:   #218bff;
+
+  --code-bg:          #ffffff;
+  --code-fg:          #1f2328;
+  --code-border:      #d0d7de;
+  --code-gutter-bg:   #f6f8fa;
+  --code-gutter-fg:   #6e7781;
+  --codeblock-bg:     #f6f8fa;
+  --codeblock-topbar-bg: #eaeef2;
+  --codeblock-selection: rgba(9, 105, 218, 0.18);
+  --inline-code-bg:   rgba(175, 184, 193, 0.2);
+  --inline-code-color: #1f2328;
+  --syn-comment:      #6e7781;
+  --syn-keyword:      #cf222e;
+  --syn-string:       #0a3069;
+  --syn-number:       #0550ae;
+  --syn-function:     #8250df;
+  --syn-variable:     #953800;
+  --syn-constant:     #0550ae;
+  --syn-class:        #953800;
+  --syn-tag:          #116329;
+
+  /* Multicolor tag tokens for light mode (resolved with --tag-hue per element) */
+  --tag-text-s:        55%;
+  --tag-text-l:        38%;
+  --tag-text-hover-s:  60%;
+  --tag-text-hover-l:  32%;
+  --tag-border-s:      50%;
+  --tag-border-l:      45%;
+  --tag-border-a:      0.40;
+  --tag-border-hover-s: 55%;
+  --tag-border-hover-l: 42%;
+  --tag-bg-s:          60%;
+  --tag-bg-l:          50%;
+  --tag-bg-a:          0.10;
+  --tag-bg-hover-a:    0.18;
+
+  --shadow-window:    0 16px 48px rgba(140,149,159,0.2), 0 4px 12px rgba(140,149,159,0.15);
+}

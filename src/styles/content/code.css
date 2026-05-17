@@ -1,0 +1,157 @@
+/* ─── Inline code & code blocks ───────────────────────────────────────── */
+.post-body code,
+.post-body kbd,
+.widget code,
+kbd {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+.post-body :not(pre) > code {
+  padding: 2px 6px;
+  background: var(--bg-default);
+  border: 1px solid var(--border-muted);
+  border-radius: var(--radius-sm);
+  color: var(--syn-string);
+}
+
+kbd {
+  display: inline-block;
+  padding: 1px 6px;
+  background: var(--bg-muted);
+  border: 1px solid var(--border-default);
+  border-bottom-width: 2px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  color: var(--fg-default);
+}
+
+.post-body pre:not(.expressive-code pre):not([data-language]),
+figure.highlight {
+  position: relative;
+  margin: 1em 0;
+  padding: 0;
+  background: var(--code-bg);
+  border: 1px solid var(--code-border);
+  border-radius: var(--radius-base);
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Highlight figure layout */
+figure.highlight pre {
+  margin: 0;
+  padding: 12px 14px;
+  border: 0;
+  background: transparent;
+  overflow-x: auto;
+}
+figure.highlight > table {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-collapse: collapse;
+  font-size: 13px;
+  margin: 0;
+  overflow-x: auto;
+}
+figure.highlight > table > tbody {
+  display: table;
+  width: 100%;
+}
+figure.highlight td { padding: 0; border: 0; }
+figure.highlight .gutter {
+  width: 1%;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-user-select: none;
+  background: var(--code-gutter-bg);
+  border-right: 1px solid var(--code-border);
+  color: var(--code-gutter-fg);
+  text-align: right;
+  position: sticky;
+  left: 0;
+  z-index: 1;
+}
+figure.highlight .gutter pre {
+  padding: 12px 8px;
+  color: var(--code-gutter-fg);
+  overflow: visible;
+}
+figure.highlight .code { width: 100%; }
+figure.highlight .code pre {
+  padding: 12px 14px;
+  white-space: pre;
+  word-wrap: normal;
+  overflow: visible;
+}
+figure.highlight figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 12px;
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border-muted);
+  font-size: 12px;
+  color: var(--fg-muted);
+}
+figure.highlight figcaption a {
+  color: var(--accent-fg);
+  border-bottom: none;
+}
+
+.post-body pre:not(.expressive-code pre):not([data-language]) {
+  padding: 12px 14px;
+  overflow-x: auto;
+  white-space: pre;
+  word-wrap: normal;
+}
+.post-body pre:not(.expressive-code pre):not([data-language]) code {
+  background: transparent;
+  border: 0;
+  color: var(--code-fg);
+  padding: 0;
+}
+
+/* copy button styles for Expressive Code blocks live in astro-overrides.css.
+   The selectors below target only the legacy figure.highlight
+   markup so the new SVG copy button can coexist if it ever appears in
+   imported content. */
+figure.highlight .copy-btn {
+  position: absolute;
+  top: 6px; right: 6px;
+  font-size: 11px;
+  color: var(--code-gutter-fg);
+  background: var(--code-gutter-bg);
+  border: 1px solid var(--code-border);
+  border-radius: var(--radius-sm);
+  padding: 2px 8px;
+  opacity: 0;
+  transition: var(--transition);
+  z-index: 2;
+}
+figure.highlight:hover .copy-btn { opacity: 1; }
+figure.highlight .copy-btn:hover { color: var(--code-fg); }
+figure.highlight .copy-btn.is-copied { color: var(--success-fg); border-color: var(--success-fg); }
+
+/* ─── Syntax highlighting (highlight.js + legacy figure) ─────────────── */
+.hljs { background: transparent; color: var(--code-fg); }
+.hljs-comment, .hljs-quote, .comment, .quote { color: var(--syn-comment); font-style: italic; }
+.hljs-keyword, .hljs-selector-tag, .hljs-literal, .hljs-doctag,
+.keyword, .selector-tag { color: var(--syn-keyword); }
+.hljs-string, .hljs-meta-string, .hljs-regexp,
+.string, .regexp { color: var(--syn-string); }
+.hljs-number, .hljs-symbol, .number { color: var(--syn-number); }
+.hljs-name, .hljs-selector-class, .hljs-selector-id { color: var(--syn-tag); }
+.hljs-title, .hljs-title.function_, .title.function_ { color: var(--syn-function); }
+.hljs-attr, .hljs-attribute, .attr, .attribute { color: var(--syn-constant); }
+.hljs-variable, .hljs-template-variable, .variable { color: var(--syn-variable); }
+.hljs-built_in, .built_in { color: var(--syn-class); }
+.hljs-meta, .meta { color: var(--syn-comment); }
+.hljs-tag, .tag { color: var(--syn-keyword); }
+.hljs-deletion, .deletion { background: rgba(248,81,73,0.15); color: var(--danger-fg); }
+.hljs-addition, .addition { background: rgba(63,185,80,0.15); color: var(--success-fg); }
+.hljs-emphasis { font-style: italic; }
+.hljs-strong { font-weight: 700; }

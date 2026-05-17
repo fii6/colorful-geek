@@ -1,0 +1,106 @@
+/* ─── Animations ──────────────────────────────────────────────────────── */
+/* Migrated to fuwari's onload entrance pattern (fade-in-up + staggered
+   delays). Only the terminal cursor blink is kept from the original
+   theme; all other keyframe animations have been replaced. */
+
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@keyframes fade-in-up {
+  0%   { transform: translateY(2rem); opacity: 0; }
+  100% { transform: translateY(0);    opacity: 1; }
+}
+
+/* ─── Onload entrance (fuwari) ───────────────────────────────────────── */
+.terminal-header,
+.sidebar,
+.content,
+.terminal-footer,
+.post-list .post-card,
+.archive .archive-item,
+.taxonomy .archive-item {
+  opacity: 0;
+  animation: 300ms fade-in-up;
+  animation-fill-mode: forwards;
+}
+
+.terminal-header { animation-delay: 0ms; }
+.sidebar         { animation-delay: 100ms; }
+.content         { animation-delay: var(--content-delay, 150ms); }
+.terminal-footer { animation-delay: 250ms; }
+
+/* Post / archive item stagger after --content-delay (fuwari curve) */
+.post-list .post-card:nth-child(1),
+.archive .archive-item:nth-child(1),
+.taxonomy .archive-item:nth-child(1) { animation-delay: calc(var(--content-delay, 150ms) + 0ms); }
+.post-list .post-card:nth-child(2),
+.archive .archive-item:nth-child(2),
+.taxonomy .archive-item:nth-child(2) { animation-delay: calc(var(--content-delay, 150ms) + 50ms); }
+.post-list .post-card:nth-child(3),
+.archive .archive-item:nth-child(3),
+.taxonomy .archive-item:nth-child(3) { animation-delay: calc(var(--content-delay, 150ms) + 100ms); }
+.post-list .post-card:nth-child(4),
+.archive .archive-item:nth-child(4),
+.taxonomy .archive-item:nth-child(4) { animation-delay: calc(var(--content-delay, 150ms) + 175ms); }
+.post-list .post-card:nth-child(5),
+.archive .archive-item:nth-child(5),
+.taxonomy .archive-item:nth-child(5) { animation-delay: calc(var(--content-delay, 150ms) + 250ms); }
+.post-list .post-card:nth-child(n+6),
+.archive .archive-item:nth-child(n+6),
+.taxonomy .archive-item:nth-child(n+6) { animation-delay: calc(var(--content-delay, 150ms) + 325ms); }
+
+/* ─── Cursor blinks (kept) ───────────────────────────────────────────── */
+.terminal-mark {
+  position: relative;
+}
+.terminal-mark::after {
+  content: "";
+  display: inline-block;
+  width: 3px;
+  height: 9px;
+  margin-left: 2px;
+  background: var(--accent-fg);
+  vertical-align: -1px;
+  animation: blink 1.1s step-end infinite;
+}
+.footer-copyright::after {
+  content: "_";
+  margin-left: 4px;
+  color: var(--accent-fg);
+  animation: blink 1.1s step-end infinite;
+}
+
+/* ─── Hover transitions (not entrance animations, kept) ──────────────── */
+.post-body pre,
+.post-body figure.highlight {
+  transition: var(--transition);
+}
+.post-body pre:hover,
+.post-body figure.highlight:hover {
+  border-color: var(--accent-fg);
+  box-shadow: 0 0 0 1px rgba(88,166,255,0.18);
+}
+
+.pagination a.page-prev,
+.pagination a.page-next { transition: var(--transition); }
+.pagination a.page-prev:hover { transform: translateX(-3px); }
+.pagination a.page-next:hover { transform: translateX(3px); }
+
+.widget-tags a,
+.widget-folders a,
+.widget-taglabels a,
+.tag-cloud a,
+.tag-label-grid a,
+.profile-social a {
+  transition: var(--transition);
+}
+.widget-tags a:hover,
+.widget-folders a:hover,
+.widget-taglabels a:hover,
+.tag-cloud a:hover,
+.tag-label-grid a:hover,
+.profile-social a:hover {
+  transform: translateY(-1px);
+}

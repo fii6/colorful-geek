@@ -1,0 +1,313 @@
+/* ─── Sidebar ─────────────────────────────────────────────────────────── */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.widget {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-base);
+  overflow: hidden;
+}
+.widget-label {
+  padding: 8px 14px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+  background: var(--bg-muted);
+  border-bottom: 1px solid var(--border-default);
+}
+.widget-body { padding: 12px 14px; }
+.widget-body.widget-folders { padding: 0; }
+.widget-list {
+  list-style: none;
+  margin: 0; padding: 0;
+}
+.widget-list li {
+  padding: 6px 0;
+  border-bottom: 1px dashed var(--border-subtle);
+  font-size: 13px;
+}
+.widget-list li:last-child { border-bottom: 0; }
+.widget-list a { color: var(--fg-default); border-bottom: none; }
+.widget-list a:hover { color: var(--accent-fg); }
+.widget-list time {
+  display: block;
+  color: var(--fg-subtle);
+  font-size: 11px;
+  margin-top: 2px;
+}
+.widget-tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 12px 14px;
+  margin: 0;
+}
+.widget-tags li {
+  border: none;
+  padding: 0;
+}
+.widget-tags a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 12px;
+  border: 1px solid var(--border-default);
+  border-radius: 999px;
+  font-size: 12px;
+  color: var(--fg-muted);
+  border-bottom: 1px solid var(--border-default);
+  transition: var(--transition);
+}
+.widget-tags a:hover {
+  color: var(--accent-fg);
+  border-color: var(--accent-fg);
+  background: rgba(56,139,253,0.10);
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--accent-fg) 22%, transparent);
+}
+.widget-tags .count {
+  color: var(--fg-subtle);
+  font-size: 11px;
+}
+
+/* Sidebar widget — folder buttons (categories): mini file-manager list */
+.widget-folders {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+  margin: 0;
+  background: var(--bg-default);
+}
+.widget-folders li {
+  border: none;
+  padding: 0;
+  border-bottom: 1px solid var(--border-muted);
+}
+.widget-folders li:last-child { border-bottom: 0; }
+.widget-folders a {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 14px;
+  border: none;
+  border-bottom: none;
+  border-radius: 0;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--fg-default);
+  background: transparent;
+  transition: var(--transition);
+}
+.widget-folders a::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: var(--folder-icon-fg);
+  transform: scaleY(0);
+  transform-origin: center;
+  transition: var(--transition);
+}
+.widget-folders a:hover {
+  color: var(--folder-icon-fg);
+  background: color-mix(in srgb, var(--folder-icon-fg) 9%, var(--bg-default));
+  padding-left: 18px;
+  transform: none;
+  border-color: transparent;
+}
+.widget-folders a:hover::before { transform: scaleY(1); }
+
+.widget-folders .folder-mini-icon {
+  position: relative;
+  display: inline-block;
+  width: 18px;
+  height: 15px;
+  flex-shrink: 0;
+  color: var(--folder-icon-fg);
+  transition: var(--transition);
+}
+.widget-folders .folder-mini-icon .fm-icon-back,
+.widget-folders .folder-mini-icon .fm-icon-front {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  transition: var(--transition);
+}
+.widget-folders .folder-mini-icon .fm-icon-back {
+  color: color-mix(in srgb, var(--folder-icon-fg) 65%, transparent);
+  transform: translateY(-1px);
+}
+.widget-folders .folder-mini-icon .fm-icon-front {
+  color: var(--folder-icon-fg);
+  transform: translateY(1px);
+}
+.widget-folders a:hover .fm-icon-back {
+  transform: translate(-2px, -2px) rotate(-4deg);
+}
+.widget-folders a:hover .fm-icon-front {
+  transform: translate(2px, 2px) rotate(4deg);
+}
+.widget-folders .folder-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+}
+.widget-folders .count {
+  color: var(--fg-subtle);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--bg-muted);
+  transition: var(--transition);
+}
+.widget-folders a:hover .count {
+  color: var(--folder-icon-fg);
+  background: color-mix(in srgb, var(--folder-icon-fg) 14%, var(--bg-default));
+}
+
+/* Sidebar widget — tag-label buttons (tags) */
+.widget-taglabels {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 12px 14px;
+  margin: 0;
+}
+.widget-taglabels li {
+  border: none;
+  padding: 0;
+}
+.widget-taglabels a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 12px;
+  border: 1px solid hsla(var(--tag-hue, 210), var(--tag-border-s, 60%), var(--tag-border-l, 55%), var(--tag-border-a, 0.45));
+  border-radius: 999px;
+  font-size: 12px;
+  color: hsl(var(--tag-hue, 210), var(--tag-text-s, 70%), var(--tag-text-l, 65%));
+  background: hsla(var(--tag-hue, 210), var(--tag-bg-s, 70%), var(--tag-bg-l, 50%), var(--tag-bg-a, 0.10));
+  transition: var(--transition);
+}
+.widget-taglabels a:hover {
+  color: hsl(var(--tag-hue, 210), var(--tag-text-hover-s, 80%), var(--tag-text-hover-l, 75%));
+  border-color: hsl(var(--tag-hue, 210), var(--tag-border-hover-s, 70%), var(--tag-border-hover-l, 60%));
+  background: hsla(var(--tag-hue, 210), var(--tag-bg-s, 70%), var(--tag-bg-l, 50%), var(--tag-bg-hover-a, 0.20));
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 4px 12px hsla(var(--tag-hue, 210), var(--tag-bg-s, 70%), var(--tag-bg-l, 50%), 0.25);
+}
+.widget-taglabels .tag-mini-icon {
+  flex-shrink: 0;
+  color: inherit;
+  transition: var(--transition);
+}
+.widget-taglabels a:hover .tag-mini-icon {
+  color: inherit;
+}
+.widget-taglabels .count {
+  color: hsla(var(--tag-hue, 210), var(--tag-text-s, 70%), var(--tag-text-l, 65%), 0.7);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* profile widget */
+.widget-profile .widget-body {
+  text-align: center;
+}
+.profile-avatar {
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  border: 1px solid var(--border-default);
+  margin-bottom: 8px;
+}
+.profile-name {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--fg-default);
+}
+.profile-bio {
+  font-size: 12px;
+  color: var(--fg-muted);
+  margin: 6px 0 12px;
+}
+.profile-social {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.profile-social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  color: var(--fg-muted);
+  background: var(--bg-default);
+  border: 1px solid var(--border-default);
+  border-radius: 50%;
+  transition: var(--transition);
+}
+.profile-social a:hover {
+  color: var(--accent-fg);
+  border-color: var(--accent-fg);
+  background: color-mix(in srgb, var(--accent-fg) 10%, var(--bg-default));
+  transform: translateY(-1px);
+}
+
+/* Brand colors for profile social icons */
+.profile-social a[data-social="telegram"] {
+  color: #229ED9;
+}
+.profile-social a[data-social="telegram"]:hover {
+  color: #229ED9;
+  border-color: #229ED9;
+  background: color-mix(in srgb, #229ED9 15%, var(--bg-default));
+  box-shadow: 0 6px 16px color-mix(in srgb, #229ED9 22%, transparent);
+}
+.profile-social a[data-social="email"]:hover {
+  border-color: #EA4335;
+  background: color-mix(in srgb, #EA4335 12%, var(--bg-default));
+  box-shadow: 0 6px 16px color-mix(in srgb, #EA4335 22%, transparent);
+}
+/* Keep the gradient fill on email even when the link gets a color override */
+.profile-social a[data-social="email"] .social-svg-email path {
+  fill: url(#gmail-grad);
+}
+.profile-social svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+.profile-social .social-text {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: lowercase;
+}
+.profile-social a.is-text-only {
+  width: auto;
+  height: auto;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
