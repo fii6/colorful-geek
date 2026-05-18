@@ -61,8 +61,6 @@ export const themeConfig = {
     toc: false,
     toc_max_depth: 3,
     reading_progress: true,
-    reading_time: false,
-    word_count: false,
     copy_code: true,
     related_posts: 0,
     show_updated: true,

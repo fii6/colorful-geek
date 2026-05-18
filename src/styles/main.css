@@ -1,8 +1,33 @@
 /* =========================================================================
    colorful-geek — GitHub Dark terminal-style theme for Astro
+
+   Load order:
+     base      → reset + design tokens + fonts
+     layout    → page shell (terminal-window, container, terminal-body)
+     components/* → individual UI components
+     pages/*   → page-specific styles
+     animations → entrance + reduced-motion (after components so they layer over)
+     responsive → mobile + print (last so media queries override)
    ========================================================================= */
 
 @import './base.css';
 @import './layout.css';
-@import './content.css';
-@import './ui.css';
+
+@import './components/header.css';
+@import './components/nav.css';
+@import './components/sidebar.css';
+@import './components/footer.css';
+@import './components/button.css';
+@import './components/card.css';
+@import './components/pagination.css';
+@import './components/callout.css';
+@import './components/code.css';
+@import './components/reading-progress.css';
+@import './components/search.css';
+
+@import './pages/home.css';
+@import './pages/post.css';
+@import './pages/archive.css';
+
+@import './components/animations.css';
+@import './responsive.css';

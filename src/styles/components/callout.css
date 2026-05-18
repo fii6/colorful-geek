@@ -1,0 +1,72 @@
+/* =========================================================================
+   Callouts — GitHub-style alerts (> [!NOTE/TIP/IMPORTANT/WARNING/CAUTION])
+   ========================================================================= */
+
+/* Legacy callout (rendered by older plugins) */
+.post-body blockquote.callout {
+  margin: 1.4em 0;
+  padding: 14px 18px;
+  border-left: 3px solid var(--callout-color, var(--accent-fg));
+  background: color-mix(in srgb, var(--callout-color, var(--accent-fg)) 8%, var(--bg-default));
+  border-radius: 0 var(--radius-base) var(--radius-base) 0;
+  color: var(--fg-default);
+}
+.post-body blockquote.callout p { margin: 0.4em 0; }
+.post-body blockquote.callout > :last-child { margin-bottom: 0; }
+.callout-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  color: var(--callout-color, var(--accent-fg));
+  text-transform: capitalize;
+}
+.callout-icon { display: inline-flex; }
+.callout-label { line-height: 1; }
+.callout-note      { --callout-color: var(--accent-fg); }
+.callout-tip       { --callout-color: var(--success-fg); }
+.callout-important { --callout-color: var(--done-fg); }
+.callout-warning   { --callout-color: var(--warning-fg); }
+.callout-caution   { --callout-color: var(--danger-fg); }
+
+/* Modern callout (remark-github-blockquote-alert) */
+.post-body .markdown-alert {
+  margin: 1.4em 0;
+  padding: 14px 18px;
+  border-left: 3px solid var(--callout-color, var(--accent-fg));
+  background: color-mix(in srgb, var(--callout-color, var(--accent-fg)) 8%, var(--bg-default));
+  border-radius: 0 var(--radius-base) var(--radius-base) 0;
+  color: var(--fg-default);
+}
+.post-body .markdown-alert p {
+  margin: 0.4em 0;
+}
+.post-body .markdown-alert > :first-child {
+  margin-top: 0;
+}
+.post-body .markdown-alert > :last-child {
+  margin-bottom: 0;
+}
+.post-body .markdown-alert-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  color: var(--callout-color, var(--accent-fg));
+  text-transform: capitalize;
+}
+.post-body .markdown-alert-title svg {
+  flex-shrink: 0;
+  fill: currentColor;
+}
+.post-body .markdown-alert-note { --callout-color: var(--accent-fg); }
+.post-body .markdown-alert-tip { --callout-color: var(--success-fg); }
+.post-body .markdown-alert-important { --callout-color: var(--done-fg); }
+.post-body .markdown-alert-warning { --callout-color: var(--warning-fg); }
+.post-body .markdown-alert-caution { --callout-color: var(--danger-fg); }

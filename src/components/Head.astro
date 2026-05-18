@@ -3,6 +3,8 @@ import { siteConfig, themeConfig } from '~/lib/site-config.js';
 import { absoluteUrl as toAbsoluteUrl, jsonLdSerialize } from '~/lib/posts.js';
 import '@fontsource/inter/latin-400.css';
 import '@fontsource/inter/latin-700.css';
+import '@fontsource/jetbrains-mono/latin-400.css';
+import '@fontsource/jetbrains-mono/latin-700.css';
 import jetbrainsMono400Url from '@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2?url';
 import jetbrainsMono700Url from '@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2?url';
 
@@ -95,7 +97,6 @@ const jsonLdEntries: Array<Record<string, any>> = jsonLd
   : [];
 
 import '~/styles/main.css';
-import '~/styles/astro-overrides.css';
 ---
 <head>
   <meta charset="UTF-8" />
@@ -166,12 +167,8 @@ import '~/styles/astro-overrides.css';
     <link rel="preload" as="image" href={absoluteUrl(cover)} fetchpriority="high" />
   )}
 
-  {pageType === 'post' && (
-    <>
-      <link rel="preload" as="font" type="font/woff2" href={jetbrainsMono400Url} crossorigin />
-      <link rel="preload" as="font" type="font/woff2" href={jetbrainsMono700Url} crossorigin />
-    </>
-  )}
+  <link rel="preload" as="font" type="font/woff2" href={jetbrainsMono400Url} crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href={jetbrainsMono700Url} crossorigin />
 
   {fancyboxActive && themeConfig.assets?.fancybox_css && (
     <link rel="stylesheet" href={themeConfig.assets.fancybox_css} />

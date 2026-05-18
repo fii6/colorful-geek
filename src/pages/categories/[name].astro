@@ -1,12 +1,12 @@
 ---
 import BaseLayout from '~/layouts/BaseLayout.astro';
-import { getPublishedPosts, buildTaxonomy, postPath, formatDate, isoDate, taxonomySlug } from '~/lib/posts.js';
+import { getPublishedPosts, buildTaxonomy, postPath, formatDate, isoDate } from '~/lib/posts.js';
 
 export async function getStaticPaths() {
   const posts = await getPublishedPosts();
   const categories = buildTaxonomy(posts, 'categories');
   return categories.map((cat) => ({
-    params: { name: taxonomySlug(cat.name) },
+    params: { name: cat.slug },
     props: { category: cat },
   }));
 }

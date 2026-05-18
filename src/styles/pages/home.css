@@ -1,0 +1,15 @@
+/* =========================================================================
+   Home — post list (homepage grid)
+   ========================================================================= */
+
+.post-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+@media (min-width: 720px) {
+  .post-list {
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+}

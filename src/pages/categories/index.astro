@@ -47,7 +47,7 @@ const categories = buildTaxonomy(posts, 'categories').map((cat) => {
     <ul class="fm-list">
       {categories.map((cat) => (
         <li class="fm-row">
-          <a href={categoryPath(cat.name)}>
+          <a href={categoryPath(cat)}>
             <span class="fm-cell fm-cell-name">
               <span class="fm-icon" aria-hidden="true">
                 <svg class="fm-icon-back" viewBox="0 0 16 16" width="18" height="18" fill="currentColor">

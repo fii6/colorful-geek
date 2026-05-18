@@ -3,7 +3,11 @@
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
 
-# Static files copied from public/. These filenames should be changed when
+# favicon is a stable filename, so keep it refreshable after deploys.
+/img/favicon.svg
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+# Static files copied from public/. Other filenames should be changed when
 # their content changes.
 /img/*
   Cache-Control: public, max-age=31536000, immutable

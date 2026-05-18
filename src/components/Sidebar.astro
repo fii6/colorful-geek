@@ -100,7 +100,7 @@ const tags = showTags ? buildTaxonomy(posts, 'tags') : [];
           <ul class="widget-body widget-folders">
             {categories.map((cat) => (
               <li>
-                <a href={categoryPath(cat.name)}>
+                <a href={categoryPath(cat)}>
                   <span class="folder-mini-icon" aria-hidden="true">
                     <svg class="fm-icon-back" viewBox="0 0 16 16" width="15" height="15" fill="currentColor">
                       <path d="M1.75 2.5A1.75 1.75 0 0 0 0 4.25v8.5C0 13.716.784 14.5 1.75 14.5h12.5A1.75 1.75 0 0 0 16 12.75v-7A1.75 1.75 0 0 0 14.25 4H7.5a.25.25 0 0 1-.2-.1l-.9-1.2C6.07 2.26 5.55 2 5 2H1.75Z"/>
@@ -126,7 +126,7 @@ const tags = showTags ? buildTaxonomy(posts, 'tags') : [];
           <ul class="widget-body widget-taglabels">
             {tags.map((tag) => (
               <li>
-                <a href={tagPath(tag.name)} style={`--tag-hue: ${tagHue(tag.name)}`}>
+                <a href={tagPath(tag)} style={`--tag-hue: ${tagHue(tag.name)}`}>
                   <svg class="tag-mini-icon" viewBox="0 0 16 16" width="13" height="13" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                     <path d="M1 7.775V2.75A1.75 1.75 0 0 1 2.75 1h5.025a1.75 1.75 0 0 1 1.238.513l6.25 6.25a1.75 1.75 0 0 1 0 2.474l-5.026 5.026a1.75 1.75 0 0 1-2.474 0l-6.25-6.25A1.75 1.75 0 0 1 1 7.775Zm1.5 0c0 .066.026.13.073.177l6.25 6.25a.25.25 0 0 0 .354 0l5.025-5.025a.25.25 0 0 0 0-.354l-6.25-6.25a.25.25 0 0 0-.177-.073H2.75a.25.25 0 0 0-.25.25Z" fill="currentColor" />
                     <circle cx="5" cy="5" r="1" fill="currentColor" />

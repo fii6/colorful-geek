@@ -13,8 +13,6 @@ const strings = {
     },
     post: {
       read_more: '阅读全文',
-      reading_time: '分钟阅读',
-      word_count: '字',
       updated: '更新于',
       posted: '发布于',
       toc: '目录',
@@ -61,8 +59,6 @@ const strings = {
     },
     post: {
       read_more: 'read more',
-      reading_time: 'min read',
-      word_count: 'words',
       updated: 'updated',
       posted: 'posted',
       toc: 'table of contents',

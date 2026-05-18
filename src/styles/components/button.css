@@ -1,0 +1,238 @@
+/* =========================================================================
+   Buttons — icon-btn, theme toggle, back-to-top, copy buttons
+   ========================================================================= */
+
+/* ─── Header icon buttons ─────────────────────────────────────────────── */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px; height: 28px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  color: var(--fg-muted);
+  transition: var(--transition);
+}
+.icon-btn:hover {
+  color: var(--accent-fg);
+  background: var(--bg-muted);
+  border-color: var(--border-default);
+  transform: rotate(8deg) scale(1.08);
+}
+.icon-btn:active {
+  transform: rotate(0deg) scale(0.95);
+}
+
+/* Theme toggle — circular "lamp switch" with animated sun/moon */
+.icon-btn.js-toggle-theme {
+  position: relative;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  overflow: visible;
+}
+.icon-btn.js-toggle-theme::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--lamp-glow, transparent) 0%, transparent 65%);
+  opacity: 0;
+  pointer-events: none;
+  transition: var(--transition);
+  z-index: 0;
+}
+[data-theme="light"] .icon-btn.js-toggle-theme {
+  --lamp-glow: rgba(255, 196, 88, 0.55);
+}
+[data-theme="dark"] .icon-btn.js-toggle-theme {
+  --lamp-glow: rgba(120, 160, 255, 0.40);
+}
+.icon-btn.js-toggle-theme:hover {
+  transform: rotate(-12deg) scale(1.08);
+  border-radius: 50%;
+  border-color: var(--accent-fg);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent-fg) 18%, transparent);
+}
+.icon-btn.js-toggle-theme:hover::before { opacity: 1; }
+.icon-btn.js-toggle-theme:active {
+  transform: rotate(0deg) scale(0.92);
+}
+/* Don't keep the hover/focus look after the click — only show a focus
+   ring for true keyboard navigation. */
+.icon-btn.js-toggle-theme:focus { outline: none; }
+.icon-btn.js-toggle-theme:focus:not(:focus-visible) {
+  transform: none;
+  border-color: transparent;
+  box-shadow: none;
+}
+.icon-btn.js-toggle-theme:focus:not(:focus-visible)::before { opacity: 0; }
+.icon-btn.js-toggle-theme:focus-visible {
+  outline: 2px solid var(--accent-fg);
+  outline-offset: 2px;
+}
+/* On touch-only devices, suppress sticky :hover after a tap. */
+@media (hover: none) {
+  .icon-btn.js-toggle-theme:hover {
+    transform: none;
+    border-color: transparent;
+    box-shadow: none;
+  }
+  .icon-btn.js-toggle-theme:hover::before { opacity: 0; }
+}
+.icon-btn.js-toggle-theme svg {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  transition: var(--transition);
+  z-index: 1;
+}
+[data-theme="dark"] .icon-btn.js-toggle-theme .icon-dark {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+[data-theme="dark"] .icon-btn.js-toggle-theme .icon-light {
+  opacity: 0;
+  transform: rotate(-180deg) scale(0.3);
+  pointer-events: none;
+}
+[data-theme="light"] .icon-btn.js-toggle-theme .icon-light {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+  color: #f0a500;
+}
+[data-theme="light"] .icon-btn.js-toggle-theme .icon-dark {
+  opacity: 0;
+  transform: rotate(180deg) scale(0.3);
+  pointer-events: none;
+}
+[data-theme="dark"] .icon-light { display: none; }
+[data-theme="light"] .icon-dark { display: none; }
+.icon-btn.js-toggle-theme .icon-dark,
+.icon-btn.js-toggle-theme .icon-light { display: inline-block; }
+
+/* ─── Back to top ─────────────────────────────────────────────────────── */
+.back-to-top {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 42px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-default);
+  color: var(--fg-muted);
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: var(--transition);
+  z-index: 900;
+  padding: 0;
+}
+.back-to-top.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.back-to-top:hover {
+  color: var(--accent-fg);
+  border-color: var(--accent-fg);
+  background: var(--bg-muted);
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 8px 22px color-mix(in srgb, var(--accent-fg) 30%, transparent);
+}
+.back-to-top:active {
+  transform: translateY(0) scale(0.95);
+}
+
+/* ─── Copy button (Expressive Code) ───────────────────────────────────── */
+/* Floats over the code with a translucent backdrop so the code stays
+   readable underneath. */
+.post-body .copy-btn {
+  all: initial;
+  position: absolute;
+  top: 0.4rem;
+  right: 0.4rem;
+  width: 1.85rem;
+  height: 1.85rem;
+  border-radius: 0.45rem;
+  background: color-mix(in srgb, var(--codeblock-bg) 35%, transparent);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border: 1px solid color-mix(in srgb, var(--code-border) 55%, transparent);
+  color: var(--code-fg);
+  cursor: pointer;
+  z-index: 20;
+  opacity: 0.35;
+  transition: var(--transition);
+}
+.post-body .copy-btn:hover {
+  opacity: 1;
+  background: color-mix(in srgb, var(--codeblock-bg) 88%, transparent);
+  border-color: var(--accent-fg);
+}
+.post-body .copy-btn:active {
+  transform: scale(0.92);
+}
+.post-body .frame:hover .copy-btn,
+.post-body .expressive-code:focus-within .copy-btn {
+  opacity: 0.85;
+}
+.post-body .frame:hover .copy-btn:hover {
+  opacity: 1;
+}
+@media (hover: none) {
+  .post-body .copy-btn { opacity: 0.7; }
+}
+
+.post-body .copy-btn-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 1rem;
+  height: 1rem;
+  pointer-events: none;
+  transition: var(--transition);
+}
+.post-body .copy-btn .copy-icon {
+  opacity: 1;
+  fill: var(--code-fg);
+}
+.post-body .copy-btn .success-icon {
+  opacity: 0;
+  fill: var(--success-fg);
+}
+.post-body .copy-btn.success .copy-icon {
+  opacity: 0;
+}
+.post-body .copy-btn.success .success-icon {
+  opacity: 1;
+}
+.post-body .copy-btn.success {
+  border-color: var(--success-fg);
+}
+
+/* ─── Copy button (legacy figure.highlight) ───────────────────────────── */
+figure.highlight .copy-btn {
+  position: absolute;
+  top: 6px; right: 6px;
+  font-size: 11px;
+  color: var(--code-gutter-fg);
+  background: var(--code-gutter-bg);
+  border: 1px solid var(--code-border);
+  border-radius: var(--radius-sm);
+  padding: 2px 8px;
+  opacity: 0;
+  transition: var(--transition);
+  z-index: 2;
+}
+figure.highlight:hover .copy-btn { opacity: 1; }
+figure.highlight .copy-btn:hover { color: var(--code-fg); }
+figure.highlight .copy-btn.is-copied { color: var(--success-fg); border-color: var(--success-fg); }

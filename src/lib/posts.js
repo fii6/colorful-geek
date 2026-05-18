@@ -103,29 +103,36 @@ export function detectImages(body) {
   return false;
 }
 
-export function wordCount(text) {
-  if (!text) return 0;
-  const cjk = (text.match(/[㐀-龿]/g) || []).length;
-  const words = text.replace(/[㐀-龿]/g, ' ').trim().split(/\s+/).filter(Boolean).length;
-  return cjk + words;
-}
-
-export function readingTime(text) {
-  // 300 cn chars/min, 200 en words/min — average it cheaply
-  return Math.max(1, Math.ceil(wordCount(text) / 250));
-}
-
 export function buildTaxonomy(posts, field) {
   const map = new Map();
   for (const post of posts) {
-    for (const name of normalizeList(post.data[field])) {
+    for (const rawName of normalizeList(post.data[field])) {
+      const name = String(rawName).trim();
       if (!name) continue;
       if (!map.has(name)) map.set(name, []);
       map.get(name).push(post);
     }
   }
-  return Array.from(map.entries())
-    .map(([name, items]) => ({ name, posts: items, length: items.length }))
+  const items = Array.from(map.entries())
+    .map(([name, items]) => ({ name, posts: items, length: items.length }));
+  const baseCounts = new Map();
+  for (const item of items) {
+    const base = taxonomySlug(item.name) || 'untitled';
+    baseCounts.set(base, (baseCounts.get(base) || 0) + 1);
+  }
+  const used = new Set();
+  return items
+    .map((item) => {
+      const base = taxonomySlug(item.name) || 'untitled';
+      const hash = shortHash(item.name);
+      let slug = baseCounts.get(base) > 1 ? `${base}-${hash}` : base;
+      let suffix = 2;
+      while (used.has(slug)) {
+        slug = `${base}-${hash}-${suffix++}`;
+      }
+      used.add(slug);
+      return { ...item, slug };
+    })
     .sort((a, b) => b.length - a.length);
 }
 
@@ -135,6 +142,15 @@ export function tagHue(name) {
     h = (Math.imul(h, 31) + name.charCodeAt(i)) | 0;
   }
   return ((h % 360) + 360) % 360;
+}
+
+function shortHash(value) {
+  let h = 5381;
+  const s = String(value);
+  for (let i = 0; i < s.length; i++) {
+    h = (Math.imul(h, 33) ^ s.charCodeAt(i)) >>> 0;
+  }
+  return h.toString(36).slice(0, 6);
 }
 
 export function relatedPosts(post, all, limit = 5) {
@@ -161,10 +177,15 @@ export function taxonomySlug(name) {
   return String(name).trim().replace(/\s+/g, '-').toLowerCase();
 }
 
-export function categoryPath(name) {
-  return `/categories/${encodeURIComponent(taxonomySlug(name))}/`;
+function taxonomyPath(type, value) {
+  const raw = value && typeof value === 'object' ? (value.slug || value.name) : value;
+  return `/${type}/${encodeURIComponent(taxonomySlug(raw))}/`;
 }
 
-export function tagPath(name) {
-  return `/tags/${encodeURIComponent(taxonomySlug(name))}/`;
+export function categoryPath(category) {
+  return taxonomyPath('categories', category);
+}
+
+export function tagPath(tag) {
+  return taxonomyPath('tags', tag);
 }
