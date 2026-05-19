@@ -11,7 +11,7 @@ export interface Props {
 const { post, idx = 0 } = Astro.props;
 const data = post.data;
 const cover = data.cover || data.top_img || data.thumbnail || data.banner;
-const lcp = idx === 0;
+const aboveFold = idx < 2;
 const href = postPath(post);
 const tags = normalizeList(data.tags);
 const categories = normalizeList(data.categories);
@@ -35,9 +35,9 @@ if (data.description) {
           alt=""
           width={800}
           height={450}
-          loading={lcp ? 'eager' : 'lazy'}
+          loading={aboveFold ? 'eager' : 'lazy'}
           decoding="async"
-          {...(lcp ? { fetchpriority: 'high' as const } : {})}
+          {...(aboveFold ? { fetchpriority: 'high' as const } : {})}
         />
       </span>
     )}

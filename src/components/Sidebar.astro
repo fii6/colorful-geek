@@ -40,7 +40,7 @@ const tags = showTags ? buildTaxonomy(posts, 'tags') : [];
                 width={64}
                 height={64}
                 decoding="async"
-                loading="eager"
+                loading="lazy"
               />
             )}
             <div class="profile-name">{profile.username || siteConfig.author}</div>
