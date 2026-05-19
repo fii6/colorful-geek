@@ -64,10 +64,6 @@ const twitterHandle = siteConfig.twitter_handle
 // Resource hints
 const hintOrigins = new Set<string>();
 const crossOriginHosts = new Set<string>();
-const avatar = themeConfig.profile?.avatar;
-if (avatar && /^https?:\/\//.test(avatar)) {
-  try { hintOrigins.add(new URL(avatar).origin); } catch (e) {}
-}
 if (cover && /^https?:\/\//.test(cover)) {
   try { hintOrigins.add(new URL(cover).origin); } catch (e) {}
 }
