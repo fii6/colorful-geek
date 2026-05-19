@@ -6,138 +6,145 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  min-height: 180px;
-  background: var(--bg-subtle);
+  min-width: 0;
+  background: var(--bg-default);
   border: 1px solid var(--border-default);
   border-radius: var(--radius-base);
-  padding: 22px 24px;
   overflow: hidden;
-  transition: var(--transition);
-}
-.post-card::before {
-  content: "";
-  position: absolute;
-  left: 0; top: 50%;
-  width: 3px;
-  height: 0;
-  background: linear-gradient(to bottom, var(--brand-magenta), var(--accent-fg));
-  transform: translateY(-50%);
-  transition: height var(--transition-duration) var(--transition-timing);
-  border-radius: 0 2px 2px 0;
-}
-.post-card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    600px circle at var(--mx, 50%) var(--my, 50%),
-    color-mix(in srgb, var(--accent-fg) 10%, transparent),
-    transparent 40%
-  );
-  opacity: 0;
-  pointer-events: none;
-  transition: var(--transition);
+  transition:
+    background-color var(--transition-duration) var(--transition-timing),
+    border-color var(--transition-duration) var(--transition-timing),
+    box-shadow var(--transition-duration) var(--transition-timing),
+    opacity var(--transition-duration) var(--transition-timing),
+    transform var(--transition-duration) var(--transition-timing);
 }
 .post-card:hover {
-  border-color: var(--accent-fg);
-  transform: translateY(-4px);
-  box-shadow: 0 16px 32px rgba(0,0,0,0.30),
-              0 0 0 1px color-mix(in srgb, var(--accent-fg) 25%, transparent);
+  background: color-mix(in srgb, var(--bg-default) 88%, var(--accent-fg));
+  border-color: color-mix(in srgb, var(--border-default) 72%, var(--accent-fg));
+  box-shadow: 0 10px 24px rgba(0,0,0,0.16);
+  opacity: 0.98;
+  transform: translateY(-2px);
 }
-.post-card:hover::before { height: 70%; }
-.post-card:hover::after { opacity: 1; }
 
-/* Cover image (optional, opt-in via post.cover / post.thumbnail / post.banner) */
-.post-card.has-cover { padding: 0; }
-.post-card.has-cover .post-card-header,
-.post-card.has-cover .post-card-excerpt,
-.post-card.has-cover .post-card-footer {
-  padding-left: 22px;
-  padding-right: 22px;
+.post-card-link {
+  display: flex;
+  flex-direction: column;
+  min-height: 222px;
+  height: 100%;
+  color: inherit;
+  border-bottom: none;
 }
-.post-card.has-cover .post-card-header { padding-top: 18px; }
-.post-card.has-cover .post-card-footer { padding-bottom: 18px; }
+.post-card-link:hover {
+  border-bottom: none;
+}
 .post-card-cover {
   display: block;
-  margin: 0 0 14px;
-  border: none;
+  width: 100%;
+  aspect-ratio: 16 / 9;
   border-bottom: 1px solid var(--border-default);
   background: var(--bg-muted);
-  aspect-ratio: 16 / 9;
   overflow: hidden;
 }
 .post-card-cover img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  display: block;
-  transition: var(--transition);
+  transition: transform 400ms ease-in-out;
 }
-.post-card:hover .post-card-cover img { transform: scale(1.03); }
+@media (hover: hover) and (pointer: fine) {
+  .post-card:hover .post-card-cover img { transform: scale(1.05); }
+}
 
-.post-card-header { flex-shrink: 0; }
+.post-card-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 14px 16px 16px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+}
+.post-card.has-cover .post-card-body {
+  min-height: 163px;
+}
+.post-card:not(.has-cover) .post-card-body {
+  padding: 18px 18px 16px;
+}
+.post-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
 
 .post-card-title {
-  margin: 0 0 12px;
-  font-size: 19px;
-  line-height: 1.35;
+  margin: 0;
+  color: var(--fg-default);
   font-family: var(--font-post-title);
+  font-size: 16px;
   font-weight: 700;
+  line-height: 1.45;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
   text-overflow: ellipsis;
+  transition: color var(--transition-duration) var(--transition-timing);
 }
-.post-card-title a {
-  color: var(--fg-default);
-  border-bottom: none;
-  background-image: linear-gradient(90deg, var(--accent-fg), var(--accent-fg));
-  background-repeat: no-repeat;
-  background-size: 0% 2px;
-  background-position: 0 100%;
-  transition:
-    color var(--transition-duration) var(--transition-timing),
-    background-size var(--transition-duration) var(--transition-timing);
-}
-.post-card-title a:hover {
+.post-card:hover .post-card-title {
   color: var(--accent-fg);
-  background-size: 100% 2px;
 }
 
 .post-card-excerpt {
-  flex: 1 1 auto;
-  font-family: var(--font-sans);
+  margin: 0;
   color: var(--fg-muted);
-  font-size: 14px;
-  line-height: 1.65;
+  line-height: 1.55;
+  word-break: break-word;
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.post-card-excerpt p { margin: 0; }
-.post-card-excerpt p + p { display: none; }
 
-.post-card-footer {
-  margin-top: 16px;
-  flex-shrink: 0;
+.post-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  margin-top: auto;
+  color: var(--fg-subtle);
+  font-size: 13px;
+  line-height: 1.4;
+  overflow: hidden;
+  white-space: nowrap;
 }
-.read-more {
+.post-card-meta time,
+.post-card-meta > span {
+  flex: 0 0 auto;
+}
+.post-card-tag {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--success-fg);
-  border-bottom: none;
-  transition: var(--transition);
+  gap: 3px;
+  max-width: 62%;
+  height: 20px;
+  padding: 1px 8px;
+  border: 1px solid hsla(var(--tag-hue, 210), var(--tag-border-s, 60%), var(--tag-border-l, 55%), var(--tag-border-a, 0.4));
+  border-radius: 999px;
+  background: hsla(var(--tag-hue, 210), var(--tag-bg-s, 70%), var(--tag-bg-l, 50%), var(--tag-bg-a, 0.10));
+  color: hsl(var(--tag-hue, 210), var(--tag-text-s, 70%), var(--tag-text-l, 65%));
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
-.read-more::after {
-  content: " →";
-  display: inline-block;
-  transition: var(--transition);
+.post-card-tag span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
-.read-more:hover { color: var(--accent-fg); }
-.read-more:hover::after { transform: translateX(5px); }
+.post-card-tag-icon {
+  flex: 0 0 auto;
+}

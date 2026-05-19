@@ -1,6 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { postPath, stripMarkdown } from '~/lib/posts.js';
+import { formatDate, isoDate, normalizeList, postPath, stripMarkdown, tagHue } from '~/lib/posts';
 import { t } from '~/lib/i18n.js';
 
 export interface Props {
@@ -12,39 +12,54 @@ const data = post.data;
 const cover = data.cover || data.top_img || data.thumbnail || data.banner;
 const lcp = idx === 0;
 const href = postPath(post);
+const tags = normalizeList(data.tags);
+const categories = normalizeList(data.categories);
+const primaryTag = tags[0] || categories[0];
+const plainBody = post.body ? stripMarkdown(post.body) : '';
+const readingMinutes = Math.max(1, Math.ceil(plainBody.length / 500));
 
 let excerpt: string = '';
 if (data.description) {
   excerpt = data.description;
-} else if (post.body) {
-  excerpt = stripMarkdown(post.body).slice(0, 200) + '…';
+} else if (plainBody) {
+  excerpt = plainBody.slice(0, 200);
 }
 ---
 <article class={`post-card${cover ? ' has-cover' : ''}`}>
-  {cover && (
-    <a class="post-card-cover" href={href} aria-hidden="true" tabindex="-1" data-astro-prefetch="hover">
-      <img
-        src={cover}
-        alt=""
-        width="800"
-        height="450"
-        loading={lcp ? 'eager' : 'lazy'}
-        decoding="async"
-        fetchpriority={lcp ? 'high' : 'auto'}
-      />
-    </a>
-  )}
-  <header class="post-card-header">
-    <h2 class="post-card-title">
-      <a href={href} data-astro-prefetch="hover">{data.title}</a>
-    </h2>
-  </header>
+  <a class="post-card-link" href={href} data-astro-prefetch="hover" aria-label={data.title}>
+    {cover && (
+      <span class="post-card-cover" aria-hidden="true">
+        <img
+          src={cover}
+          alt=""
+          width="800"
+          height="450"
+          loading={lcp ? 'eager' : 'lazy'}
+          decoding="async"
+          fetchpriority={lcp ? 'high' : 'auto'}
+        />
+      </span>
+    )}
 
-  <div class="post-card-excerpt">
-    <p>{excerpt}</p>
-  </div>
+    <div class="post-card-body">
+      <div class="post-card-content">
+        <h2 class="post-card-title">{data.title}</h2>
+        {excerpt && <p class="post-card-excerpt">{excerpt}</p>}
+      </div>
 
-  <footer class="post-card-footer">
-    <a class="read-more" href={href} data-astro-prefetch="hover">{t('post.read_more')}</a>
-  </footer>
+      <footer class="post-card-meta">
+        {primaryTag && (
+          <span class="post-card-tag" style={`--tag-hue: ${tagHue(primaryTag)}`}>
+            <svg class="post-card-tag-icon" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
+              <path d="M1 7.775V2.75A1.75 1.75 0 0 1 2.75 1h5.025a1.75 1.75 0 0 1 1.238.513l6.25 6.25a1.75 1.75 0 0 1 0 2.474l-5.026 5.026a1.75 1.75 0 0 1-2.474 0l-6.25-6.25A1.75 1.75 0 0 1 1 7.775Zm1.5 0c0 .066.026.13.073.177l6.25 6.25a.25.25 0 0 0 .354 0l5.025-5.025a.25.25 0 0 0 0-.354l-6.25-6.25a.25.25 0 0 0-.177-.073H2.75a.25.25 0 0 0-.25.25Z" fill="currentColor" />
+              <circle cx="5" cy="5" r="1" fill="currentColor" />
+            </svg>
+            <span>{primaryTag}</span>
+          </span>
+        )}
+        <time datetime={isoDate(data.date)}>{formatDate(data.date)}</time>
+        <span>{readingMinutes} {t('post.min')}</span>
+      </footer>
+    </div>
+  </a>
 </article>

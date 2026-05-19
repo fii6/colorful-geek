@@ -1,6 +1,6 @@
 import rss from '@astrojs/rss';
 import { siteConfig } from '~/lib/site-config.js';
-import { getPublishedPosts, postPath, stripMarkdown } from '~/lib/posts.js';
+import { getPublishedPosts, postPath, stripMarkdown } from '~/lib/posts';
 
 export async function GET(context) {
   const posts = await getPublishedPosts();

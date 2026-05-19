@@ -54,6 +54,7 @@ const search = themeConfig.search || {};
 const fancyboxActive = !!(post.fancybox && pageType === 'post' && hasImages);
 const mermaidEsm = themeConfig.assets?.mermaid_esm;
 const jsString = (value: string) => JSON.stringify(value).replace(/</g, '\\u003c');
+const logMermaidErrors = import.meta.env.DEV;
 const mermaidScript = mermaidEsm ? `
 if (!window.__terminalMermaid) {
   window.__terminalMermaid = (() => {
@@ -85,7 +86,10 @@ if (!window.__terminalMermaid) {
     return { render };
   })();
 }
-window.__terminalMermaid.render().catch(console.error);
+const logMermaidErrors = ${JSON.stringify(logMermaidErrors)};
+window.__terminalMermaid.render().catch((error) => {
+  if (logMermaidErrors) console.error(error);
+});
 ` : '';
 ---
 <!DOCTYPE html>

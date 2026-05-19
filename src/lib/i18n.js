@@ -21,6 +21,7 @@ const strings = {
       next: '下一篇',
       copy: '复制',
       copied: '已复制',
+      min: '分钟',
     },
     search: {
       placeholder: '输入关键词搜索...',
@@ -67,6 +68,7 @@ const strings = {
       next: 'next',
       copy: 'copy',
       copied: 'copied',
+      min: 'min',
     },
     search: {
       placeholder: 'type to search...',

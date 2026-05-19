@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '~/layouts/BaseLayout.astro';
-import { getPublishedPosts, postPath, isoDate } from '~/lib/posts.js';
+import { getPublishedPosts, postPath, isoDate } from '~/lib/posts';
 import { t } from '~/lib/i18n.js';
 
 const posts = await getPublishedPosts();

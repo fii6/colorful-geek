@@ -4,7 +4,7 @@ import BaseLayout from '~/layouts/BaseLayout.astro';
 import PostCard from '~/components/PostCard.astro';
 import Pagination from '~/components/Pagination.astro';
 import { siteConfig } from '~/lib/site-config.js';
-import { getPublishedPosts } from '~/lib/posts.js';
+import { getPublishedPosts } from '~/lib/posts';
 
 export const getStaticPaths: GetStaticPaths = async () => {
   const posts = await getPublishedPosts();

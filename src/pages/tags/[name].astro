@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '~/layouts/BaseLayout.astro';
-import { getPublishedPosts, buildTaxonomy, postPath, formatDate, isoDate } from '~/lib/posts.js';
+import { getPublishedPosts, buildTaxonomy, postPath, formatDate, isoDate } from '~/lib/posts';
 
 export async function getStaticPaths() {
   const posts = await getPublishedPosts();

@@ -18,7 +18,7 @@ import {
   normalizeList,
   detectImages,
   absoluteUrl as toAbsoluteUrl,
-} from '~/lib/posts.js';
+} from '~/lib/posts';
 
 export async function getStaticPaths() {
   const posts = await getPublishedPosts();

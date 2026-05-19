@@ -26,11 +26,45 @@
     };
   }
 
-  function setTheme(mode) {
-    root.setAttribute('data-theme', mode);
-    try {
-      localStorage.setItem(STORAGE_KEY, mode);
-    } catch (e) {}
+  function setTheme(mode, source) {
+    const applyTheme = function () {
+      root.setAttribute('data-theme', mode);
+      try {
+        localStorage.setItem(STORAGE_KEY, mode);
+      } catch (e) {}
+    };
+
+    const canTransition = typeof document.startViewTransition === 'function' &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!canTransition || !source || typeof source.getBoundingClientRect !== 'function') {
+      applyTheme();
+      return;
+    }
+
+    const rect = source.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    const endRadius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y)
+    );
+
+    const transition = document.startViewTransition(applyTheme);
+    transition.ready.then(function () {
+      root.animate(
+        {
+          clipPath: [
+            `circle(0px at ${x}px ${y}px)`,
+            `circle(${endRadius}px at ${x}px ${y}px)`,
+          ],
+        },
+        {
+          duration: 300,
+          easing: 'ease-in',
+          pseudoElement: '::view-transition-new(root)',
+        }
+      );
+    }).catch(function () {});
   }
 
   function updateProgress() {
@@ -92,6 +126,18 @@
     const ready = ensureSearchModule();
     setTimeout(function () { searchInput && searchInput.focus(); }, 30);
     return ready;
+  }
+
+  function preloadSearchWhenIdle() {
+    if (!document.getElementById('search-overlay')) return;
+    const preload = function () {
+      ensureSearchModule().catch(function () {});
+    };
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(preload, { timeout: 3000 });
+    } else {
+      setTimeout(preload, 2500);
+    }
   }
 
   function closeSearch() {
@@ -189,39 +235,6 @@
     headingMap.forEach(function (_, heading) { state.tocObserver.observe(heading); });
   }
 
-  // Cursor-tracking glow on .post-card. Delegated on document so we don't
-  // pay one listener per card. Uses rAF to avoid setting CSS vars more than
-  // once per frame regardless of pointermove rate.
-  let glowCard = null;
-  let glowEvent = null;
-  let glowTicking = false;
-  function setupPostCardGlow() {
-    document.addEventListener('pointermove', function (e) {
-      const card = e.target && e.target.closest ? e.target.closest('.post-card') : null;
-      if (!card) {
-        if (glowCard) {
-          glowCard.style.removeProperty('--mx');
-          glowCard.style.removeProperty('--my');
-          glowCard = null;
-        }
-        return;
-      }
-      glowCard = card;
-      glowEvent = e;
-      if (glowTicking) return;
-      glowTicking = true;
-      requestAnimationFrame(function () {
-        glowTicking = false;
-        if (!glowCard || !glowEvent) return;
-        const rect = glowCard.getBoundingClientRect();
-        const x = ((glowEvent.clientX - rect.left) / rect.width) * 100;
-        const y = ((glowEvent.clientY - rect.top) / rect.height) * 100;
-        glowCard.style.setProperty('--mx', x + '%');
-        glowCard.style.setProperty('--my', y + '%');
-      });
-    }, { passive: true });
-  }
-
   function setupSearchFromQuery() {
     const searchOverlay = document.getElementById('search-overlay');
     const searchInput = document.getElementById('search-input');
@@ -243,8 +256,8 @@
     setupExternalLinks();
     setupFancybox();
     setupToc();
-    setupPostCardGlow();
     setupSearchFromQuery();
+    preloadSearchWhenIdle();
     updateProgress();
     updateBackTop();
   }
@@ -256,7 +269,7 @@
     const themeBtn = target.closest('.js-toggle-theme');
     if (themeBtn) {
       const cur = root.getAttribute('data-theme') || 'dark';
-      setTheme(cur === 'dark' ? 'light' : 'dark');
+      setTheme(cur === 'dark' ? 'light' : 'dark', themeBtn);
       try { themeBtn.blur(); } catch (err) {}
       return;
     }

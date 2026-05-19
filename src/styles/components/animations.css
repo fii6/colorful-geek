@@ -2,21 +2,44 @@
    Animations — entrance, blink, reduced-motion, hover transitions
    ========================================================================= */
 
-/* Migrated to fuwari's onload entrance pattern (fade-in-up + staggered
-   delays). Only the terminal cursor blink is kept from the original
-   theme; all other keyframe animations have been replaced. */
-
 @keyframes blink {
   0%, 49% { opacity: 1; }
   50%, 100% { opacity: 0; }
 }
 
-@keyframes fade-in-up {
-  0%   { transform: translateY(2rem); opacity: 0; }
-  100% { transform: translateY(0);    opacity: 1; }
+@keyframes xlog-fade-in {
+  0%   { transform: translateY(20%); opacity: 0.00001; }
+  100% { transform: translateY(0);   opacity: 1; }
 }
 
-/* ─── Onload entrance (fuwari) ───────────────────────────────────────── */
+@keyframes buzz-out {
+  10%  { transform: translateX(3px) rotate(2deg); }
+  20%  { transform: translateX(-3px) rotate(-2deg); }
+  30%  { transform: translateX(3px) rotate(2deg); }
+  40%  { transform: translateX(-3px) rotate(-2deg); }
+  50%  { transform: translateX(2px) rotate(1deg); }
+  60%  { transform: translateX(-2px) rotate(-1deg); }
+  70%  { transform: translateX(2px) rotate(1deg); }
+  80%  { transform: translateX(-2px) rotate(-1deg); }
+  90%  { transform: translateX(1px) rotate(0); }
+  100% { transform: translateX(-1px) rotate(0); }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+[data-theme="dark"]::view-transition-old(root) {
+  z-index: 9999;
+}
+
+[data-theme="dark"]::view-transition-new(root) {
+  z-index: 1;
+}
+
+/* ─── Onload entrance (xLog-style fade-in) ───────────────────────────── */
 .terminal-header,
 .sidebar,
 .content,
@@ -27,7 +50,7 @@
 .timeline .timeline-item,
 .tag-label-grid > li {
   opacity: 0;
-  animation: 300ms fade-in-up;
+  animation: 800ms xlog-fade-in ease-in-out;
   animation-fill-mode: forwards;
 }
 
@@ -36,7 +59,7 @@
 .content         { animation-delay: var(--content-delay, 150ms); }
 .terminal-footer { animation-delay: 250ms; }
 
-/* Post / archive item stagger after --content-delay (fuwari curve) */
+/* Post / archive item stagger after --content-delay */
 .post-list .post-card:nth-child(1),
 .archive .archive-item:nth-child(1),
 .taxonomy .archive-item:nth-child(1),
@@ -90,6 +113,14 @@
 .tag-label-grid a:hover,
 .profile-social a:hover {
   transform: translateY(-1px);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .icon-btn:hover svg,
+  .profile-social a:hover svg,
+  .post-card-tag:hover .post-card-tag-icon {
+    animation: buzz-out 750ms linear 1;
+  }
 }
 
 /* ─── Reduced motion ──────────────────────────────────────────────────── */

@@ -3,7 +3,7 @@ import BaseLayout from '~/layouts/BaseLayout.astro';
 import PostCard from '~/components/PostCard.astro';
 import Pagination from '~/components/Pagination.astro';
 import { siteConfig, themeConfig } from '~/lib/site-config.js';
-import { getPublishedPosts, absoluteUrl, siteOrigin } from '~/lib/posts.js';
+import { getPublishedPosts, absoluteUrl, siteOrigin } from '~/lib/posts';
 
 const perPage = siteConfig.per_page || 10;
 const all = await getPublishedPosts();

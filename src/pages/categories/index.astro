@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '~/layouts/BaseLayout.astro';
-import { getPublishedPosts, buildTaxonomy, categoryPath, formatDate } from '~/lib/posts.js';
+import { getPublishedPosts, buildTaxonomy, categoryPath, formatDate } from '~/lib/posts';
 import { t } from '~/lib/i18n.js';
 
 const posts = await getPublishedPosts();
@@ -282,7 +282,7 @@ const categories = buildTaxonomy(posts, 'categories').map((cat) => {
     margin: 0;
     border-bottom: 1px solid var(--border-muted);
     opacity: 0;
-    animation: 300ms fade-in-up;
+    animation: 800ms xlog-fade-in ease-in-out;
     animation-fill-mode: forwards;
   }
   .fm-row:nth-child(1)   { animation-delay: calc(var(--content-delay, 150ms) + 0ms); }

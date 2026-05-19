@@ -5,11 +5,17 @@
 .post-list {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 20px;
+  gap: 12px;
 }
 @media (min-width: 720px) {
   .post-list {
     grid-template-columns: 1fr 1fr;
     gap: 18px;
+  }
+}
+@media (min-width: 1120px) {
+  .post-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
   }
 }
