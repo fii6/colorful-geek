@@ -129,7 +129,8 @@
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  max-width: 62%;
+  flex: 0 1 auto;
+  min-width: 0;
   height: 20px;
   padding: 1px 8px;
   border: 1px solid hsla(var(--tag-hue, 210), var(--tag-border-s, 60%), var(--tag-border-l, 55%), var(--tag-border-a, 0.4));
