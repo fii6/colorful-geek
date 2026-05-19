@@ -157,9 +157,6 @@ export default defineConfig({
   prefetch: {
     defaultStrategy: 'tap',
   },
-  image: {
-    service: { entrypoint: 'astro/assets/services/noop' },
-  },
   integrations: [
     expressiveCode({
       themes: ['github-dark-high-contrast', 'github-light-default'],

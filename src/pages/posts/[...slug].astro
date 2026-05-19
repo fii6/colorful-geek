@@ -37,6 +37,7 @@ const { Content, headings } = await render(post);
 
 const data = post.data;
 const cover = data.cover || data.top_img || data.thumbnail || data.banner;
+const coverUrl = cover?.src;
 const showUpdated =
   themeConfig.post?.show_updated &&
   data.updated &&
@@ -81,7 +82,7 @@ const blogPostingJsonLd: Record<string, any> = {
   },
   url: canonicalUrl,
 };
-if (cover) blogPostingJsonLd.image = absoluteUrl(cover);
+if (cover) blogPostingJsonLd.image = absoluteUrl(coverUrl);
 if (tags.length) blogPostingJsonLd.keywords = tags.join(', ');
 if (categories[0]) blogPostingJsonLd.articleSection = categories[0];
 
@@ -111,7 +112,7 @@ const jsonLdArray = [blogPostingJsonLd, breadcrumbJsonLd];
   pageType="post"
   title={data.title}
   description={postDescription}
-  cover={cover}
+  cover={coverUrl}
   hasMath={hasMath}
   hasImages={hasImages}
   hasMermaid={hasMermaid}

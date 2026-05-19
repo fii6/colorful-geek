@@ -7,8 +7,8 @@ tags:
   - Hexo
   - Cloudflare Pages
   - 博客
-top_img: https://myimgbed.pages.dev/file/1734948100739_index.jpg
-cover: https://myimgbed.pages.dev/file/1734948100739_index.jpg
+top_img: ./cover.jpg
+cover: ./cover.jpg
 ---
 
 [Hexo](https://hexo.io/) 是一款生成静态站点的博客框架，写作端用 Markdown，构建后是纯 HTML/CSS/JS。Cloudflare Pages 提供免费的全球边缘分发与无限请求额度，把 Hexo 与之结合可以零成本上线一个表现优秀、HTTPS 自动签发的个人博客。本教程以 Butterfly 主题为例，覆盖从本地初始化到自动部署的完整链路。
@@ -90,7 +90,7 @@ git push -u origin main
 
 登录 Cloudflare 控制台，左侧 **Workers & Pages → Create → Pages → Connect to Git**：
 
-![Pages 入口](https://myimgbed.pages.dev/file/1734948361844_My_Photor_1734947697018.jpg.png)
+![Pages 入口](./fig-1.png)
 
 选刚才的仓库与 `main` 分支。**Build settings** 按下面填：
 
@@ -103,7 +103,7 @@ git push -u origin main
 
 `package.json` 的 `scripts` 默认有 `build` 字段（值为 `hexo generate`），无需额外脚本文件。
 
-![Build 配置](https://myimgbed.pages.dev/file/1734948535770_My_Photor_1734947743577.jpg.png)
+![Build 配置](./fig-2.png)
 
 ## 第六步：环境变量与 Node 版本
 
@@ -115,11 +115,11 @@ Cloudflare Pages 默认 Node 版本可能与本地不一致，编译会失败。
 
 或者在仓库根目录提交一个 `.nvmrc` 文件，内容只有一行 `22`，Pages 会自动识别——这样本地 nvm 也能复用。
 
-![NODE_VERSION 设置](https://myimgbed.pages.dev/file/1734948614394_My_Photor_1734947718261.jpg.png)
+![NODE_VERSION 设置](./fig-3.png)
 
 保存后回到 **Deployments**，触发一次重建（**Retry deployment** 或推一次 commit）：
 
-![部署成功](https://myimgbed.pages.dev/file/1734948693167_My_Photor_1734947759696.jpg.png)
+![部署成功](./fig-4.png)
 
 ## 第七步：自定义域名
 

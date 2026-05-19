@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
 import { formatDate, isoDate, normalizeList, postPath, stripMarkdown, tagHue } from '~/lib/posts';
 import { t } from '~/lib/i18n.js';
 
@@ -29,14 +30,14 @@ if (data.description) {
   <a class="post-card-link" href={href} data-astro-prefetch="hover" aria-label={data.title}>
     {cover && (
       <span class="post-card-cover" aria-hidden="true">
-        <img
+        <Image
           src={cover}
           alt=""
-          width="800"
-          height="450"
+          width={800}
+          height={450}
           loading={lcp ? 'eager' : 'lazy'}
           decoding="async"
-          fetchpriority={lcp ? 'high' : 'auto'}
+          {...(lcp ? { fetchpriority: 'high' as const } : {})}
         />
       </span>
     )}

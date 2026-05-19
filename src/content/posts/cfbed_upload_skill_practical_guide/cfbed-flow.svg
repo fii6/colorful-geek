@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420">
+  <rect width="1200" height="420" fill="#0f172a"/>
+  <text x="40" y="55" fill="#e2e8f0" font-size="32" font-family="Arial">CFBed Upload Skill 工作流（写作到发布）</text>
+
+  <rect x="40" y="110" width="220" height="90" rx="14" fill="#1d4ed8"/>
+  <text x="70" y="160" fill="#fff" font-size="24" font-family="Arial">OpenClaw 写稿</text>
+
+  <rect x="330" y="110" width="240" height="90" rx="14" fill="#2563eb"/>
+  <text x="360" y="160" fill="#fff" font-size="24" font-family="Arial">调用 upload.sh</text>
+
+  <rect x="640" y="110" width="220" height="90" rx="14" fill="#0ea5e9"/>
+  <text x="680" y="160" fill="#fff" font-size="24" font-family="Arial">上传到 CFBed</text>
+
+  <rect x="930" y="110" width="220" height="90" rx="14" fill="#14b8a6"/>
+  <text x="955" y="160" fill="#fff" font-size="24" font-family="Arial">返回图床 URL</text>
+
+  <rect x="330" y="260" width="530" height="95" rx="14" fill="#334155"/>
+  <text x="360" y="314" fill="#e2e8f0" font-size="24" font-family="Arial">写入 front-matter: cover / top_img + 正文插图</text>
+
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#94a3b8" />
+    </marker>
+  </defs>
+  <line x1="265" y1="155" x2="320" y2="155" stroke="#94a3b8" stroke-width="4" marker-end="url(#arrow)"/>
+  <line x1="575" y1="155" x2="630" y2="155" stroke="#94a3b8" stroke-width="4" marker-end="url(#arrow)"/>
+  <line x1="865" y1="155" x2="920" y2="155" stroke="#94a3b8" stroke-width="4" marker-end="url(#arrow)"/>
+  <line x1="1040" y1="210" x2="860" y2="260" stroke="#94a3b8" stroke-width="4" marker-end="url(#arrow)"/>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
+  <rect width="1280" height="640" fill="#0b1220"/>
+  <rect x="36" y="36" width="1208" height="568" rx="14" fill="#0f172a" stroke="#334155"/>
+  <circle cx="68" cy="62" r="8" fill="#ef4444"/>
+  <circle cx="92" cy="62" r="8" fill="#f59e0b"/>
+  <circle cx="116" cy="62" r="8" fill="#22c55e"/>
+  <text x="150" y="68" fill="#9ca3af" font-size="20" font-family="Consolas">termux@android: fixed-session</text>
+
+  <text x="64" y="120" fill="#93c5fd" font-size="24" font-family="Consolas">$ chromium-browser --headless --remote-debugging-port=18801 about:blank</text>
+  <text x="96" y="160" fill="#86efac" font-size="22" font-family="Consolas">DevTools listening on ws://127.0.0.1:18801/devtools/browser/...</text>
+
+  <text x="64" y="220" fill="#93c5fd" font-size="24" font-family="Consolas">$ browser status</text>
+  <text x="96" y="264" fill="#cbd5e1" font-size="22" font-family="Consolas">running: true</text>
+  <text x="96" y="298" fill="#cbd5e1" font-size="22" font-family="Consolas">cdpReady: true</text>
+  <text x="96" y="332" fill="#cbd5e1" font-size="22" font-family="Consolas">detectedBrowser: custom</text>
+  <text x="96" y="366" fill="#cbd5e1" font-size="22" font-family="Consolas">detectedExecutablePath: /data/.../chromium-browser</text>
+
+  <rect x="64" y="430" width="1140" height="132" rx="10" fill="#0f2d24"/>
+  <text x="90" y="480" fill="#f0fdf4" font-size="27" font-family="Arial">修复完成信号：状态、启动、操作链路三项同时通过</text>
+  <text x="90" y="520" fill="#bbf7d0" font-size="22" font-family="Arial">重点不是“命令跑过一次”，而是“后续可稳定复现”</text>
+</svg>

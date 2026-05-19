@@ -7,8 +7,8 @@ tags:
   - 图床
   - 写作流
 description: "从安装、配置到验证，完整打通 CFBed Upload Skill 与 Hexo 写作流。"
-cover: "https://myimgbed.pages.dev/file/1778583179189_2.png"
-top_img: "https://myimgbed.pages.dev/file/1778583179189_2.png"
+cover: "./cover.png"
+top_img: "./cover.png"
 published: true
 ---
 
@@ -22,7 +22,7 @@ published: true
 - 配置统一从 skill 根目录下的 `.env` 读取。
 - 接入后，Hexo 的 `cover` / `top_img` 与正文插图都能稳定复用同一域名链接。
 
-![CFBed 工作流图](https://myimgbed.pages.dev/file/cfbed-flow.svg)
+![CFBed 工作流图](./cfbed-flow.svg)
 
 ## 1) 我为什么要接这个 skill
 
@@ -85,7 +85,7 @@ UPLOAD_FOLDER=
 
 > `.env` 不应提交到仓库，仓库里只留 `.env.example`。
 
-![CFBed 首次配置图](https://myimgbed.pages.dev/file/cfbed-setup.svg)
+![CFBed 首次配置图](./cfbed-setup.svg)
 
 ## 3) 验证链路（上传成功不等于可用）
 
@@ -104,7 +104,7 @@ curl -I https://myimgbed.pages.dev/file/cfbed_upload_test.txt
 - 上传命令返回公开 URL
 - `curl -I` 返回 `HTTP/1.1 200 OK`
 
-![终端验证示例](https://myimgbed.pages.dev/file/cfbed-terminal-verify.svg)
+![终端验证示例](./cfbed-terminal-verify.svg)
 
 
 ## 4) 接入 Hexo 写作流
@@ -125,7 +125,7 @@ top_img: "https://myimgbed.pages.dev/file/top.png"
 ![配置完成截图](https://myimgbed.pages.dev/file/setup.png)
 ```
 
-![Hexo 引用示例](https://myimgbed.pages.dev/file/cfbed-hexo-frontmatter-example.svg)
+![Hexo 引用示例](./cfbed-hexo-frontmatter-example.svg)
 
 这一步的实际收益是：
 
@@ -142,7 +142,7 @@ top_img: "https://myimgbed.pages.dev/file/top.png"
 3. `UPLOAD_CHANNEL` / `CHANNEL_NAME` 是否与服务端一致
 4. 上传返回 URL 后是否 `curl -I` 为 200
 
-![CFBed 排障路径图](https://myimgbed.pages.dev/file/cfbed-debug.svg)
+![CFBed 排障路径图](./cfbed-debug.svg)
 
 ## 6) 这次接入后的变化
 

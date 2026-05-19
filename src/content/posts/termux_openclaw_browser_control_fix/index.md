@@ -8,7 +8,7 @@ tags:
   - termux
   - browser control
 description: "在 Termux 上用 OpenClaw Browser Control 报 'No supported browser found'？别急着重装 Chromium。这篇文章把这个故障拆成一个可复用的诊断模型——三段切分、显式声明、信号验收——让你下次遇到任何 '装好了但没被发现' 的问题都能少走两小时弯路。"
-cover: "https://myimgbed.pages.dev/file/1778672799383_file_0000000051dc722fae8b1af0e3bb37ff.png"
+cover: "./cover.png"
 ---
 
 > 如果你已经 `pkg install chromium` 第三遍了，先停一下——大概率不是浏览器的问题。
@@ -47,7 +47,7 @@ cover: "https://myimgbed.pages.dev/file/1778672799383_file_0000000051dc722fae8b1
 
 这就是为什么反复重装无效——你修的不是出问题的那一层。
 
-![Termux Browser 故障终端现场](https://myimgbed.pages.dev/file/termux-browser-terminal-error.svg)
+![Termux Browser 故障终端现场](./termux-browser-terminal-error.svg)
 
 上图是典型故障现场的几个特征：
 
@@ -78,7 +78,7 @@ cover: "https://myimgbed.pages.dev/file/1778672799383_file_0000000051dc722fae8b1
 
 这次故障落在第三行：**装了，能跑，但上层没看见**。这是一类非常常见但常被忽略的失败模式。
 
-![误判路径与正确路径对比](https://myimgbed.pages.dev/file/termux-browser-before-after.svg)
+![误判路径与正确路径对比](./termux-browser-before-after.svg)
 
 错误的处理路径是看到报错就动手重装，每装一次都要等几分钟，反复三次半天就过去了；正确路径是先做一次三段判断，五分钟内根因到位。
 
@@ -179,7 +179,7 @@ openclaw gateway restart
 
 修完不要靠感觉。看一组明确信号。
 
-![修复后终端验证信号](https://myimgbed.pages.dev/file/termux-browser-terminal-success.svg)
+![修复后终端验证信号](./termux-browser-terminal-success.svg)
 
 最小验收清单：
 

@@ -8,7 +8,7 @@ tags:
   - weather
   - 彩云天气
 description: "围绕 fii6/caiyun-weather-skill，讲清楚它为什么在中国场景下比 OpenClaw 默认 weather skill 更贴近日常使用。"
-cover: "https://myimgbed.pages.dev/file/1778582961907_1.png"
+cover: "./cover.png"
 published: true
 ---
 
@@ -18,7 +18,7 @@ published: true
 - **但在中国场景下，`caiyun-weather-skill` 往往更贴近日常习惯**：中文地点更自然、输出更适合聊天、未来 24 小时概况直接可读。
 - **这篇文章说的是“使用表现”**，不是做严苛的气象精度实验室 benchmark。重点是：当你真的每天在中国查天气时，哪条链路更顺手。
 
-![caiyun-weather-skill 仓库概览](https://myimgbed.pages.dev/file/caiyun-weather-repo-card-20260325.svg)
+![caiyun-weather-skill 仓库概览](./caiyun-weather-repo-card.svg)
 
 仓库地址：
 
@@ -52,7 +52,7 @@ OpenClaw 默认 weather skill 的设计目标很明确：
 
 先看一张对比图：
 
-![默认 weather skill 与 caiyun-weather-skill 输出对比](https://myimgbed.pages.dev/file/caiyun-weather-output-compare-20260325.svg)
+![默认 weather skill 与 caiyun-weather-skill 输出对比](./caiyun-weather-output-compare.svg)
 
 这张图的重点不是“谁字段更多”，而是“谁更像人在中国日常会看的天气信息”。
 
@@ -139,7 +139,7 @@ country: China
 
 这里我不想只说“它用了彩云天气，所以更好”。真正重要的是：它把影响体验的几个细节补齐了。
 
-![功能与体验差异总览](https://myimgbed.pages.dev/file/caiyun-weather-compare-20260325.svg)
+![功能与体验差异总览](./caiyun-weather-compare.svg)
 
 ### 1）地点输入更贴近中文习惯
 
@@ -227,7 +227,7 @@ PLACE_NAME=
 
 ## 四、`CAIYUN_TOKEN` 怎么拿？
 
-![彩云 token 获取与写入流程](https://myimgbed.pages.dev/file/caiyun-weather-token-steps-v2-20260325.svg)
+![彩云 token 获取与写入流程](./caiyun-weather-token-steps.svg)
 
 ### 1）先去彩云开放平台注册 / 登录
 

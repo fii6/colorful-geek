@@ -9,7 +9,7 @@ tags:
   - Hexo
   - 写作流
 description: "这篇文章讲清楚如何让 OpenClaw 从起草、改稿、补 front-matter 到本地预览、SSH 检查和最终推送，推进一篇 Hexo 文章进入可发布状态。"
-cover: "https://myimgbed.pages.dev/file/1778672532760_file_00000000165071f59fd380db5fceb90a.png"
+cover: "./cover.png"
 published: true
 ---
 
@@ -60,7 +60,7 @@ published: true
 
 先看流程图：
 
-![OpenClaw × Hexo 发布流总览](https://myimgbed.pages.dev/file/hexo-skill-flow-20260320.svg)
+![OpenClaw × Hexo 发布流总览](./hexo-skill-flow.svg)
 
 这张图想表达的重点不是“步骤很多”，而是三件更关键的事：
 
@@ -166,7 +166,7 @@ http://localhost:4000
 
 如果你想自己搭一套，最值得先看的不是长篇说明，而是文件职责。
 
-![hexo-blog-publisher 结构与职责](https://myimgbed.pages.dev/file/hexo-skill-structure-20260320.svg)
+![hexo-blog-publisher 结构与职责](./hexo-skill-structure.svg)
 
 对应到仓库，我现在把职责拆成四层。
 
@@ -355,7 +355,7 @@ http://localhost:4000
 
 去看最终页面，而不是只盯着 Markdown 原文。
 
-![本地预览运行结果示意](https://myimgbed.pages.dev/file/hexo-skill-preview-runtime-20260320.svg)
+![本地预览运行结果示意](./hexo-skill-preview-runtime.svg)
 
 这张图最有用的地方在于，它把预览前最烦的三件小事都固化掉了：
 

@@ -8,8 +8,8 @@ tags:
   - ssh
   - vps
   - debian
-top_img: https://myimgbed.pages.dev/file/1734942514895_QmSqM1GTyk6CLujgu3EJfZQLRVHmFigZCw7oTpGsRhABoF.5m2c5z5yk68.jpeg
-cover: https://myimgbed.pages.dev/file/1734942514895_QmSqM1GTyk6CLujgu3EJfZQLRVHmFigZCw7oTpGsRhABoF.5m2c5z5yk68.jpeg
+top_img: ./cover.jpeg
+cover: ./cover.jpeg
 ---
 
 KVM 架构的 VPS 如果服务商不提供自定义 ISO，预装系统可能带各种 agent、脚本与遗留账号，等同于把控制权部分让渡给厂商。用 DD 把磁盘镜像直接覆写为官方系统镜像，可以拿到一份干净的 Debian。本文给出 DD 流程，并补上拿到机器后立刻该做的安全加固。

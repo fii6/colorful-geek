@@ -1,8 +1,10 @@
 ---
+import { Image } from 'astro:assets';
 import { themeConfig, siteConfig } from '~/lib/site-config.js';
 import { t } from '~/lib/i18n.js';
 import { getPublishedPosts, buildTaxonomy, categoryPath, tagPath, tagHue } from '~/lib/posts';
 import { socialIcon, SOCIAL_ALIASES } from '~/lib/social-icons.js';
+import avatarImg from '~/assets/avatar.webp';
 
 export interface Props {
   pageType?: string;
@@ -30,15 +32,15 @@ const tags = showTags ? buildTaxonomy(posts, 'tags') : [];
       return (
         <section class="widget widget-profile">
           <div class="widget-body">
-            {profile.avatar && (
-              <img
+            {profile.avatar !== false && (
+              <Image
                 class="profile-avatar"
-                src={profile.avatar}
+                src={avatarImg}
                 alt="avatar"
-                width="64"
-                height="64"
+                width={64}
+                height={64}
                 decoding="async"
-                fetchpriority="high"
+                loading="eager"
               />
             )}
             <div class="profile-name">{profile.username || siteConfig.author}</div>

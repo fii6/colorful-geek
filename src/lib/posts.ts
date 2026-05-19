@@ -45,7 +45,7 @@ export function normalizeList(v?: string | string[] | null): string[] {
 }
 
 export function postSlug(entry: Pick<PostEntry, 'id'>): string {
-  return entry.id.replace(/\.(md|mdx)$/, '');
+  return entry.id.replace(/\.(md|mdx)$/, '').replace(/\/index$/, '');
 }
 
 export function postPath(entry: Pick<PostEntry, 'id'>): string {

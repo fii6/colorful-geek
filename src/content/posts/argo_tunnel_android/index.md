@@ -10,8 +10,8 @@ tags:
   - termux
   - 内网穿透
   - zerotrust
-top_img: https://myimgbed.pages.dev/file/1734896088791_QmYFQSpcv4ktgS87V1DkCq1Cdt14TxmFT5NjBVSeExoyJf.2f0cqelhod5w.jpeg
-cover: https://myimgbed.pages.dev/file/1734896088791_QmYFQSpcv4ktgS87V1DkCq1Cdt14TxmFT5NjBVSeExoyJf.2f0cqelhod5w.jpeg
+top_img: ./cover.jpeg
+cover: ./cover.jpeg
 ---
 
 Cloudflare Tunnel（早期叫 Argo Tunnel）通过反向连接到 Cloudflare 边缘网络，把本地服务暴露到公网，全程不需要公网 IP，也不需要在路由器上做端口映射。把这一套搬到 Android 设备上，旧手机就能立刻变成自带 HTTPS 与 Zero Trust 访问控制的轻量级内网入口。

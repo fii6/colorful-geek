@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="620" viewBox="0 0 1280 620">
+  <rect width="1280" height="620" fill="#0f172a"/>
+  <text x="36" y="58" fill="#e2e8f0" font-size="36" font-family="Arial">误判路径 vs 正确路径（这次最有价值的收获）</text>
+
+  <rect x="60" y="110" width="550" height="460" rx="16" fill="#3f1d1d" stroke="#7f1d1d"/>
+  <text x="92" y="158" fill="#fecaca" font-size="30" font-family="Arial">误判路径（浪费时间）</text>
+  <text x="92" y="220" fill="#fca5a5" font-size="24" font-family="Arial">1. 看到报错就反复重装 chromium</text>
+  <text x="92" y="270" fill="#fca5a5" font-size="24" font-family="Arial">2. 没验证浏览器本体是否可运行</text>
+  <text x="92" y="320" fill="#fca5a5" font-size="24" font-family="Arial">3. 把“探测失败”当“安装失败”</text>
+  <text x="92" y="370" fill="#fca5a5" font-size="24" font-family="Arial">4. 最终还是回到配置问题</text>
+
+  <rect x="670" y="110" width="550" height="460" rx="16" fill="#052e2b" stroke="#115e59"/>
+  <text x="702" y="158" fill="#99f6e4" font-size="30" font-family="Arial">正确路径（可复用）</text>
+  <text x="702" y="220" fill="#a7f3d0" font-size="24" font-family="Arial">1. browser status 看识别字段</text>
+  <text x="702" y="270" fill="#a7f3d0" font-size="24" font-family="Arial">2. which chromium-browser 看路径</text>
+  <text x="702" y="320" fill="#a7f3d0" font-size="24" font-family="Arial">3. headless 启动看 DevTools</text>
+  <text x="702" y="370" fill="#a7f3d0" font-size="24" font-family="Arial">4. 显式补 executablePath + noSandbox</text>
+
+  <text x="120" y="528" fill="#cbd5e1" font-size="22" font-family="Arial">一句话：先确认“能不能跑”，再处理“怎么被找到”。</text>
+</svg>

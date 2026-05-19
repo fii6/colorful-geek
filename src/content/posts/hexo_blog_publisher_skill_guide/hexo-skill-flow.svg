@@ -1,0 +1,73 @@
+<svg width="1400" height="780" viewBox="0 0 1400 780" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="card1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <linearGradient id="card2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7c3aed"/>
+      <stop offset="100%" stop-color="#6d28d9"/>
+    </linearGradient>
+    <linearGradient id="card3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0891b2"/>
+      <stop offset="100%" stop-color="#0e7490"/>
+    </linearGradient>
+    <linearGradient id="card4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <linearGradient id="card5" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ea580c"/>
+      <stop offset="100%" stop-color="#c2410c"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+
+  <rect width="1400" height="780" rx="28" fill="url(#bg)"/>
+  <text x="80" y="88" fill="#f8fafc" font-size="36" font-family="Arial, PingFang SC, Microsoft YaHei" font-weight="700">OpenClaw × Hexo：最新发布流程（2026-03）</text>
+  <text x="80" y="132" fill="#94a3b8" font-size="20" font-family="Arial, PingFang SC, Microsoft YaHei">核心变化：不再导出 .md 预览，而是启动本地 Hexo 预览站 http://localhost:4000</text>
+
+  <rect x="70" y="190" width="220" height="150" rx="22" fill="url(#card1)"/>
+  <text x="180" y="238" fill="#ffffff" font-size="26" font-family="Arial, PingFang SC, Microsoft YaHei" text-anchor="middle" font-weight="700">1. 写作 / 改稿</text>
+  <text x="180" y="278" fill="#dbeafe" font-size="18" font-family="Arial, PingFang SC, Microsoft YaHei" text-anchor="middle">生成 Markdown</text>
+  <text x="180" y="306" fill="#dbeafe" font-size="18" font-family="Arial, PingFang SC, Microsoft YaHei" text-anchor="middle">调整结构与措辞</text>
+
+  <rect x="330" y="190" width="220" height="150" rx="22" fill="url(#card2)"/>
+  <text x="440" y="238" fill="#ffffff" font-size="26" font-family="Arial, PingFang SC, Microsoft YaHei" text-anchor="middle" font-weight="700">2. 补图 / 元数据</text>
+  <text x="440" y="278" fill="#ede9fe" font-size="18" font-family="Arial, PingFang SC, Microsoft YaHei" text-anchor="middle">front-matter</text>
+  <text x="440" y="306" fill="#ede9fe" font-size="18" font-family="Arial, PingFang SC, Microsoft YaHei" text-anchor="middle">cover / top_img / 正文图</text>
+
+  <rect x="590" y="190" width="260" height="150" rx="22" fill="url(#card3)"/>
+  <text x="720" y="238" fill="#ffffff" font-size="26" font-family="Arial, PingFang SC, Microsoft YaHei" text-anchor="middle" font-weight="700">3. 本地预览</text>
+  <text x="720" y="278" fill="#cffafe" font-size="18" font-family="Arial, PingFang SC, Microsoft YaHei" text-anchor="middle">start_preview.sh</text>
+  <text x="720" y="306" fill="#cffafe" font-size="18" font-family="Arial, PingFang SC, Microsoft YaHei" text-anchor="middle">hexo clean → hexo g → hexo s</text>
+  <text x="720" y="334" fill="#cffafe" font-size="18" font-family="Arial, PingFang SC, Microsoft YaHei" text-anchor="middle">http://localhost:4000</text>
+
+  <rect x="890" y="190" width="220" height="150" rx="22" fill="url(#card4)"/>
+  <text x="1000" y="238" fill="#ffffff" font-size="26" font-family="Arial, PingFang SC, Microsoft YaHei" text-anchor="middle" font-weight="700">4. SSH 检查</text>
+  <text x="1000" y="278" fill="#d1fae5" font-size="18" font-family="Arial, PingFang SC, Microsoft YaHei" text-anchor="middle">check_ssh.sh</text>
+  <text x="1000" y="306" fill="#d1fae5" font-size="18" font-family="Arial, PingFang SC, Microsoft YaHei" text-anchor="middle">先排掉远端问题</text>
+
+  <rect x="1150" y="190" width="180" height="150" rx="22" fill="url(#card5)"/>
+  <text x="1240" y="238" fill="#ffffff" font-size="26" font-family="Arial, PingFang SC, Microsoft YaHei" text-anchor="middle" font-weight="700">5. 推送</text>
+  <text x="1240" y="278" fill="#ffedd5" font-size="18" font-family="Arial, PingFang SC, Microsoft YaHei" text-anchor="middle">当次授权</text>
+  <text x="1240" y="306" fill="#ffedd5" font-size="18" font-family="Arial, PingFang SC, Microsoft YaHei" text-anchor="middle">push_post.sh</text>
+
+  <line x1="290" y1="265" x2="330" y2="265" stroke="#94a3b8" stroke-width="6" marker-end="url(#arrow)"/>
+  <line x1="550" y1="265" x2="590" y2="265" stroke="#94a3b8" stroke-width="6" marker-end="url(#arrow)"/>
+  <line x1="850" y1="265" x2="890" y2="265" stroke="#94a3b8" stroke-width="6" marker-end="url(#arrow)"/>
+  <line x1="1110" y1="265" x2="1150" y2="265" stroke="#94a3b8" stroke-width="6" marker-end="url(#arrow)"/>
+
+  <rect x="70" y="420" width="1260" height="250" rx="24" fill="#0b1220" stroke="#1e293b" stroke-width="2"/>
+  <text x="96" y="474" fill="#f8fafc" font-size="28" font-family="Arial, PingFang SC, Microsoft YaHei" font-weight="700">这次最值得更新到文章里的 4 个点</text>
+  <text x="96" y="526" fill="#cbd5e1" font-size="22" font-family="Arial, PingFang SC, Microsoft YaHei">• 预览方式从“导出 .md 文件”切换为“启动本地站点 + 打开 localhost:4000 查看”</text>
+  <text x="96" y="572" fill="#cbd5e1" font-size="22" font-family="Arial, PingFang SC, Microsoft YaHei">• 配置项从 EXPORT_DIR 调整为 PREVIEW_HOST / PREVIEW_PORT / PREVIEW_LOG_DIR</text>
+  <text x="96" y="618" fill="#cbd5e1" font-size="22" font-family="Arial, PingFang SC, Microsoft YaHei">• 博客仓库路径统一为 ~/project/blog，减少 workspace 与项目目录混放</text>
+  <text x="96" y="664" fill="#cbd5e1" font-size="22" font-family="Arial, PingFang SC, Microsoft YaHei">• 开源仓库与 README 已同步新流程，但 push 仍保留“当次授权”硬门禁</text>
+</svg>

@@ -6,8 +6,8 @@ categories: Linux
 tags:
   - shadowsocks
   - rust
-top_img: https://myimgbed.pages.dev/file/1735030813892_QmfDgzmco4CW8AgwoDaEMHxsWWtvVNdzheLvgHQSQYrCCd.2zwf6m70ggi0.jpeg
-cover: https://myimgbed.pages.dev/file/1735030813892_QmfDgzmco4CW8AgwoDaEMHxsWWtvVNdzheLvgHQSQYrCCd.2zwf6m70ggi0.jpeg
+top_img: ./cover.jpeg
+cover: ./cover.jpeg
 ---
 
 [shadowsocks-rust](https://github.com/shadowsocks/shadowsocks-rust) 是 Shadowsocks 协议的官方 Rust 实现，与 libev 版本功能对齐之外，还借助 Rust 的性能与内存安全特性提供了多服务实例、负载均衡、加密算法热插拔等能力，目前是上游推荐的服务端实现。

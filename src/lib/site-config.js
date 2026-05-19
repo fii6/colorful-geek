@@ -47,7 +47,7 @@ export const themeConfig = {
 
   profile: {
     enable: true,
-    avatar: 'https://myimgbed.pages.dev/file/1746291377487_file-8bwdCTifiX9rZRgLns5P3T.webp',
+    avatar: true,
     username: 'Eric Lee',
     bio: '我是风，自由的风。',
     social: {
@@ -134,8 +134,7 @@ export const themeConfig = {
     {
       name: 'Linux Do 社区',
       url: 'https://linux.do',
-      avatar:
-        'https://linux.do/uploads/default/optimized/3X/9/d/9dd49731091ce8656e94433a26a3ef36062b3994_2_180x180.png',
+      avatar: 'linux-do.png',
       description: '真诚、友善、团结的技术社区',
     },
   ],

@@ -7,8 +7,8 @@ tags:
   - surge
   - snell
   - 代理
-top_img: https://myimgbed.pages.dev/file/1735031010129_QmZdAFiEVKhbY7eV6UXqqFmD48uEU35SJ8T514TdyfmAbG.64qgepv5bb40.jpeg
-cover: https://myimgbed.pages.dev/file/1735031010129_QmZdAFiEVKhbY7eV6UXqqFmD48uEU35SJ8T514TdyfmAbG.64qgepv5bb40.jpeg
+top_img: ./cover.jpeg
+cover: ./cover.jpeg
 ---
 
 [Snell](https://manual.nssurge.com/others/snell.html) 是 Surge 团队开发的轻量加密代理协议，与 Surge 客户端配合最佳，单连接复用、低协议开销、对移动网络友好。源码不再开源，作者只在官方文档页面发布二进制构建。

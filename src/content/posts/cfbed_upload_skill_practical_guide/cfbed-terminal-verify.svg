@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <rect width="1280" height="720" fill="#0b1220"/>
+  <rect x="40" y="36" width="1200" height="648" rx="14" fill="#111827" stroke="#334155"/>
+  <circle cx="74" cy="62" r="8" fill="#ef4444"/>
+  <circle cx="98" cy="62" r="8" fill="#f59e0b"/>
+  <circle cx="122" cy="62" r="8" fill="#22c55e"/>
+  <text x="156" y="68" fill="#9ca3af" font-size="20" font-family="Consolas">termux@android: ~/.openclaw/workspace</text>
+
+  <text x="70" y="118" fill="#93c5fd" font-size="26" font-family="Consolas">$ bash skills/cfbed-upload-skill/scripts/upload.sh exports/cfbed_upload_test.txt</text>
+  <text x="92" y="162" fill="#86efac" font-size="24" font-family="Consolas">Uploading cfbed_upload_test.txt (0KB) ...</text>
+  <text x="92" y="204" fill="#a7f3d0" font-size="24" font-family="Consolas">https://myimgbed.pages.dev/file/cfbed_upload_test.txt</text>
+
+  <text x="70" y="278" fill="#93c5fd" font-size="26" font-family="Consolas">$ curl -I https://myimgbed.pages.dev/file/cfbed_upload_test.txt</text>
+  <text x="92" y="322" fill="#fcd34d" font-size="24" font-family="Consolas">HTTP/1.1 200 OK</text>
+
+  <rect x="70" y="390" width="1130" height="250" rx="10" fill="#0f172a" stroke="#1f2937"/>
+  <text x="96" y="438" fill="#f8fafc" font-size="30" font-family="Arial">验证要点</text>
+  <text x="96" y="484" fill="#cbd5e1" font-size="24" font-family="Arial">1. 上传脚本返回可访问 URL（不是本地路径）。</text>
+  <text x="96" y="524" fill="#cbd5e1" font-size="24" font-family="Arial">2. 用 curl -I 验证 200，确认文件可被外部访问。</text>
+  <text x="96" y="564" fill="#cbd5e1" font-size="24" font-family="Arial">3. 测试后清理临时文件，避免污染工作区。</text>
+</svg>

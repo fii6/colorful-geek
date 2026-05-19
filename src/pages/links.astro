@@ -1,9 +1,21 @@
 ---
 import BaseLayout from '~/layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import { themeConfig } from '~/lib/site-config.js';
 import { getCollection, render } from 'astro:content';
 
 const links = themeConfig.friend_links || [];
+
+const friendAvatars = import.meta.glob<{ default: ImageMetadata }>(
+  '~/assets/friends/*.{png,jpg,jpeg,webp,avif,svg}',
+  { eager: true },
+);
+function resolveAvatar(name: string | undefined | false) {
+  if (!name || typeof name !== 'string') return null;
+  const entry = Object.entries(friendAvatars).find(([path]) => path.endsWith('/' + name));
+  return entry ? entry[1].default : null;
+}
 
 // Optional intro from src/content/pages/links.md (when frontmatter `layout: links`)
 const pages = await getCollection('pages');
@@ -36,24 +48,27 @@ if (linksPage) {
 
     {links.length ? (
       <ul class="link-cards">
-        {links.map((link: any) => (
-          <li class="link-card">
-            <a href={link.url} target="_blank" rel="noopener">
-              {link.avatar ? (
-                <img class="link-avatar" src={link.avatar} alt={link.name} loading="lazy" />
-              ) : (
-                <span class="link-avatar link-avatar-fallback">
-                  {(link.name || '?').slice(0, 1).toUpperCase()}
-                </span>
-              )}
-              <div class="link-text">
-                <div class="link-name">{link.name}</div>
-                {link.description && <div class="link-desc">{link.description}</div>}
-                <div class="link-url">{link.url.replace(/^https?:\/\//, '')}</div>
-              </div>
-            </a>
-          </li>
-        ))}
+        {links.map((link: any) => {
+          const avatar = resolveAvatar(link.avatar);
+          return (
+            <li class="link-card">
+              <a href={link.url} target="_blank" rel="noopener">
+                {avatar ? (
+                  <Image class="link-avatar" src={avatar} alt={link.name} width={48} height={48} loading="lazy" />
+                ) : (
+                  <span class="link-avatar link-avatar-fallback">
+                    {(link.name || '?').slice(0, 1).toUpperCase()}
+                  </span>
+                )}
+                <div class="link-text">
+                  <div class="link-name">{link.name}</div>
+                  {link.description && <div class="link-desc">{link.description}</div>}
+                  <div class="link-url">{link.url.replace(/^https?:\/\//, '')}</div>
+                </div>
+              </a>
+            </li>
+          );
+        })}
       </ul>
     ) : (
       <div class="post-body"><p>暂无友链。</p></div>
