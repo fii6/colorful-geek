@@ -138,100 +138,16 @@
   --shadow-window:    0 16px 48px rgba(140,149,159,0.2), 0 4px 12px rgba(140,149,159,0.15);
 }
 
-/* ─── Fonts ───────────────────────────────────────────────────────────── */
-@font-face {
-  font-family: "SN Pro";
-  font-style: normal;
-  font-weight: 100;
-  font-display: swap;
-  src: url("/fonts/SNPro-Thin.woff2") format("woff2");
-}
-@font-face {
-  font-family: "SN Pro";
-  font-style: italic;
-  font-weight: 100;
-  font-display: swap;
-  src: url("/fonts/SNPro-ThinItalic.woff2") format("woff2");
-}
-@font-face {
-  font-family: "SN Pro";
-  font-style: normal;
-  font-weight: 300;
-  font-display: swap;
-  src: url("/fonts/SNPro-Light.woff2") format("woff2");
-}
-@font-face {
-  font-family: "SN Pro";
-  font-style: italic;
-  font-weight: 300;
-  font-display: swap;
-  src: url("/fonts/SNPro-LightItalic.woff2") format("woff2");
-}
-@font-face {
-  font-family: "SN Pro";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/fonts/SNPro-Regular.woff2") format("woff2");
-}
-@font-face {
-  font-family: "SN Pro";
-  font-style: italic;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/fonts/SNPro-RegularItalic.woff2") format("woff2");
-}
-@font-face {
-  font-family: "SN Pro";
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("/fonts/SNPro-Medium.woff2") format("woff2");
-}
-@font-face {
-  font-family: "SN Pro";
-  font-style: italic;
-  font-weight: 500;
-  font-display: swap;
-  src: url("/fonts/SNPro-MediumItalic.woff2") format("woff2");
-}
-@font-face {
-  font-family: "SN Pro";
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url("/fonts/SNPro-Semibold.woff2") format("woff2");
-}
-@font-face {
-  font-family: "SN Pro";
-  font-style: italic;
-  font-weight: 600;
-  font-display: swap;
-  src: url("/fonts/SNPro-SemiboldItalic.woff2") format("woff2");
-}
-@font-face {
-  font-family: "SN Pro";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("/fonts/SNPro-Bold.woff2") format("woff2");
-}
-@font-face {
-  font-family: "SN Pro";
-  font-style: italic;
-  font-weight: 700;
-  font-display: swap;
-  src: url("/fonts/SNPro-BoldItalic.woff2") format("woff2");
-}
-
 :root {
   --font-mono: "JetBrains Mono", "Fira Code", "SFMono-Regular", "Menlo",
                "Consolas", "Liberation Mono", monospace;
-  --font-sans: "SN Pro", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
-               "Helvetica Neue", Arial, sans-serif;
-  --font-article: "SN Pro", "Microsoft YaHei", "微软雅黑", "PingFang SC",
-                  "Hiragino Sans GB", var(--font-sans);
-  --font-post-title: "SN Pro", -apple-system, BlinkMacSystemFont, "Segoe UI",
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+               "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+               "微软雅黑", "Helvetica Neue", Arial, sans-serif;
+  --font-article: -apple-system, BlinkMacSystemFont, "Segoe UI",
+                  "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+                  "微软雅黑", var(--font-sans);
+  --font-post-title: -apple-system, BlinkMacSystemFont, "Segoe UI",
                      "Microsoft YaHei", "微软雅黑", "PingFang SC",
                      "Hiragino Sans GB", sans-serif;
 

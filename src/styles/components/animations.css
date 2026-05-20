@@ -25,18 +25,46 @@
   100% { transform: translateX(-1px) rotate(0); }
 }
 
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
-}
+@supports (view-transition-name: root) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
 
-[data-theme="dark"]::view-transition-old(root) {
-  z-index: 9999;
-}
+  html[data-theme-anim="to-dark"]::view-transition-old(root) {
+    z-index: 1;
+  }
+  html[data-theme-anim="to-dark"]::view-transition-new(root) {
+    z-index: 2;
+    animation: theme-reveal 520ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
 
-[data-theme="dark"]::view-transition-new(root) {
-  z-index: 1;
+  html[data-theme-anim="to-light"]::view-transition-old(root) {
+    z-index: 2;
+    animation: theme-conceal 520ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+  html[data-theme-anim="to-light"]::view-transition-new(root) {
+    z-index: 1;
+  }
+
+  @keyframes theme-reveal {
+    from {
+      clip-path: circle(0 at var(--theme-x, 50%) var(--theme-y, 50%));
+    }
+    to {
+      clip-path: circle(var(--theme-radius, 150vmax) at var(--theme-x, 50%) var(--theme-y, 50%));
+    }
+  }
+
+  @keyframes theme-conceal {
+    from {
+      clip-path: circle(var(--theme-radius, 150vmax) at var(--theme-x, 50%) var(--theme-y, 50%));
+    }
+    to {
+      clip-path: circle(0 at var(--theme-x, 50%) var(--theme-y, 50%));
+    }
+  }
 }
 
 /* ─── Onload entrance (xLog-style fade-in) ───────────────────────────── */
@@ -58,6 +86,13 @@
 .sidebar         { animation-delay: 100ms; }
 .content         { animation-delay: var(--content-delay, 150ms); }
 .terminal-footer { animation-delay: 250ms; }
+
+/* Keep above-the-fold cards out of whole-card entrance animation so covers
+   can paint immediately on mobile browsers. */
+.post-list .post-card.is-above-fold {
+  opacity: 1;
+  animation: none;
+}
 
 /* Post / archive item stagger after --content-delay */
 .post-list .post-card:nth-child(1),
@@ -131,6 +166,10 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     transition-delay: 0ms !important;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
   }
   /* Keep the cursor blink — it's a low-amplitude opacity tick (not motion) */
   .terminal-mark::after,

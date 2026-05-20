@@ -26,7 +26,7 @@ if (data.description) {
   excerpt = plainBody.slice(0, 200);
 }
 ---
-<article class={`post-card${cover ? ' has-cover' : ''}`}>
+<article class={`post-card${cover ? ' has-cover' : ''}${aboveFold ? ' is-above-fold' : ''}`}>
   <a class="post-card-link" href={href} data-astro-prefetch="hover" aria-label={data.title}>
     {cover && (
       <span class="post-card-cover" aria-hidden="true">

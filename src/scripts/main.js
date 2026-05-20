@@ -26,44 +26,37 @@
     };
   }
 
-  function setTheme(mode, source) {
-    const applyTheme = function () {
+  function setTheme(mode, source, event) {
+    const commitTheme = function () {
       root.setAttribute('data-theme', mode);
       try {
         localStorage.setItem(STORAGE_KEY, mode);
       } catch (e) {}
+      document.dispatchEvent(new CustomEvent('theme-change', { detail: { theme: mode } }));
     };
 
     const canTransition = typeof document.startViewTransition === 'function' &&
       !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!canTransition || !source || typeof source.getBoundingClientRect !== 'function') {
-      applyTheme();
+      commitTheme();
       return;
     }
 
     const rect = source.getBoundingClientRect();
-    const x = rect.left + rect.width / 2;
-    const y = rect.top + rect.height / 2;
+    const x = event && Number.isFinite(event.clientX) ? event.clientX : rect.left + rect.width / 2;
+    const y = event && Number.isFinite(event.clientY) ? event.clientY : rect.top + rect.height / 2;
     const endRadius = Math.hypot(
       Math.max(x, window.innerWidth - x),
       Math.max(y, window.innerHeight - y)
     );
+    root.style.setProperty('--theme-x', x + 'px');
+    root.style.setProperty('--theme-y', y + 'px');
+    root.style.setProperty('--theme-radius', endRadius + 'px');
+    root.dataset.themeAnim = mode === 'dark' ? 'to-dark' : 'to-light';
 
-    const transition = document.startViewTransition(applyTheme);
-    transition.ready.then(function () {
-      root.animate(
-        {
-          clipPath: [
-            `circle(0px at ${x}px ${y}px)`,
-            `circle(${endRadius}px at ${x}px ${y}px)`,
-          ],
-        },
-        {
-          duration: 300,
-          easing: 'ease-in',
-          pseudoElement: '::view-transition-new(root)',
-        }
-      );
+    const transition = document.startViewTransition(commitTheme);
+    transition.finished.finally(function () {
+      delete root.dataset.themeAnim;
     }).catch(function () {});
   }
 
@@ -269,7 +262,7 @@
     const themeBtn = target.closest('.js-toggle-theme');
     if (themeBtn) {
       const cur = root.getAttribute('data-theme') || 'dark';
-      setTheme(cur === 'dark' ? 'light' : 'dark', themeBtn);
+      setTheme(cur === 'dark' ? 'light' : 'dark', themeBtn, e);
       try { themeBtn.blur(); } catch (err) {}
       return;
     }
