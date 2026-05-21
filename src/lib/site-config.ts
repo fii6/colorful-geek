@@ -107,10 +107,7 @@ export const siteConfig: SiteConfig = {
   date_format: 'YYYY-MM-DD',
   per_page: 6,
   feed: { path: '/rss.xml' },
-  og_image: undefined,
-  // SEO defaults. Pages without their own cover image simply omit og:image
-  // rather than show a stretched favicon in social cards. Set `og_image` to
-  // a wide PNG/JPG (e.g. '/img/og-card.png') if you want a fallback card.
+  og_image: '/img/og-default.jpg',
   twitter_handle: 'x_ericlee',
 };
 

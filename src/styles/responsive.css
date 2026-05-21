@@ -1,7 +1,8 @@
 /* =========================================================================
-   Responsive — mobile breakpoints + print
+   Responsive — multi-device breakpoints + print
    ========================================================================= */
 
+/* ─── Mobile (≤720px) — Android optimized, DO NOT CHANGE ─────────────── */
 @media (max-width: 720px) {
   body { padding: 8px 6px; font-size: 13px; }
   .terminal-window { border-radius: 8px; min-height: calc(100vh - 16px); }
@@ -16,6 +17,61 @@
   .back-to-top { right: 14px; bottom: 14px; width: 38px; height: 38px; }
 }
 
+/* ─── Tablet portrait (721px - 959px) ────────────────────────────────── */
+@media (min-width: 721px) and (max-width: 959px) {
+  body { padding: 20px 16px; font-size: 14px; }
+  .terminal-window { max-width: 100%; }
+  .terminal-body { padding: 24px 20px 32px; }
+  .post-single, .page-single, .archive, .taxonomy { padding: 32px 28px; }
+  .post-title { font-size: 28px; }
+  .post-body { font-size: 16px; line-height: 1.75; }
+}
+
+/* ─── Tablet landscape / Small desktop (960px - 1279px) ──────────────── */
+@media (min-width: 960px) and (max-width: 1279px) {
+  body { padding: 24px 20px; }
+  .terminal-window { max-width: 100%; }
+  .terminal-body { padding: 28px 24px 36px; }
+  .post-single, .page-single { padding: 36px 32px; }
+  .post-title { font-size: 32px; }
+  .post-body { font-size: 16px; line-height: 1.8; }
+  .container.has-sidebar { gap: 24px; }
+}
+
+/* ─── Desktop (1280px - 1919px) ──────────────────────────────────────── */
+@media (min-width: 1280px) and (max-width: 1919px) {
+  body { padding: 32px 24px; }
+  .terminal-window { max-width: 1400px; margin: 0 auto; }
+  .terminal-body { padding: 32px 28px 40px; }
+  .post-single, .page-single { padding: 40px 48px; max-width: 900px; margin: 0 auto; }
+  .post-title { font-size: 34px; }
+  .post-body { font-size: 17px; line-height: 1.85; }
+  .post-body h1 { font-size: 30px; }
+  .post-body h2 { font-size: 24px; }
+  .post-body h3 { font-size: 20px; }
+  .container.has-sidebar { gap: 32px; }
+  .container.has-sidebar.sidebar-right { grid-template-columns: 1fr 300px; }
+  .container.has-sidebar.sidebar-left { grid-template-columns: 300px 1fr; }
+}
+
+/* ─── Ultra-wide (≥1920px) ───────────────────────────────────────────── */
+@media (min-width: 1920px) {
+  body { padding: 40px 32px; }
+  .terminal-window { max-width: 1600px; margin: 0 auto; }
+  .terminal-body { padding: 40px 48px 48px; }
+  .post-single, .page-single { padding: 48px 64px; max-width: 1000px; margin: 0 auto; }
+  .post-title { font-size: 36px; }
+  .post-body { font-size: 18px; line-height: 1.9; }
+  .post-body h1 { font-size: 32px; }
+  .post-body h2 { font-size: 26px; }
+  .post-body h3 { font-size: 22px; }
+  .container.has-sidebar { gap: 40px; }
+  .container.has-sidebar.sidebar-right { grid-template-columns: 1fr 320px; }
+  .container.has-sidebar.sidebar-left { grid-template-columns: 320px 1fr; }
+  .terminal-nav ul { gap: clamp(80px, 12vw, 160px); }
+}
+
+/* ─── Print ──────────────────────────────────────────────────────────── */
 @media print {
   body { background: white; padding: 0; color: black; }
   .terminal-window { box-shadow: none; border: 0; }

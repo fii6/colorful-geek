@@ -72,6 +72,17 @@
 .post-card:not(.has-cover) .post-card-body {
   padding: 18px 18px 16px;
 }
+
+/* Responsive padding for larger screens */
+@media (min-width: 1280px) {
+  .post-card-body {
+    padding: 16px 18px 18px;
+  }
+  .post-card:not(.has-cover) .post-card-body {
+    padding: 20px 20px 18px;
+  }
+}
+
 .post-card-content {
   display: flex;
   flex-direction: column;
