@@ -6,16 +6,16 @@ layout: page
 
 ```text
 $ whoami
-anon
-
-$ uname -a
-astro colorful-geek-theme 0.1.0 #1 SMP x86_64 GNU/Linux
+Eric Lee
 
 $ cat .profile
-- writes mostly about systems and tooling
-- prefers monospaced things
-- can be reached at hello@example.com
+- 折腾 Termux / Linux / Cloudflare / OpenClaw
+- 喜欢用自动化把重复劳动消灭掉
+- 偏爱命令行与等宽字体
+
+$ contact --list
+- email   ericlee@outlook.be
+- twitter @x_ericlee
 ```
 
-This site runs on [Astro](https://astro.build) with a custom colorful-geek theme.
-The theme source lives in this repository.
+本站基于 [Astro](https://astro.build) 和自制 colorful-geek 主题构建,记录技术折腾过程中的笔记与思考。

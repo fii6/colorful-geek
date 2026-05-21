@@ -1,8 +1,9 @@
 import rss from '@astrojs/rss';
+import type { APIContext } from 'astro';
 import { siteConfig } from '~/lib/site-config.js';
 import { getPublishedPosts, postPath, stripMarkdown } from '~/lib/posts';
 
-export async function GET(context) {
+export async function GET(context: APIContext) {
   const posts = await getPublishedPosts();
   return rss({
     title: siteConfig.title,

@@ -5,14 +5,30 @@
 // During `astro dev` Pagefind has not yet indexed anything, so the search
 // input will load the runtime lazily on first input and report no results.
 //
-// This module is now lazy-imported by main.js the first time the user opens
+// This module is now lazy-imported by main.ts the first time the user opens
 // the search overlay, so non-searching visitors never pay for it.
 
-let pagefind = null;
-let loading = null;
+interface PagefindResultData {
+  url: string;
+  excerpt: string;
+  meta?: { title?: string } & Record<string, unknown>;
+}
+
+interface PagefindResult {
+  data: () => Promise<PagefindResultData>;
+}
+
+interface PagefindModule {
+  options?: (opts: { excerptLength: number }) => void;
+  init?: () => void;
+  search: (query: string) => Promise<{ results: PagefindResult[] } | null>;
+}
+
+let pagefind: PagefindModule | null = null;
+let loading: Promise<PagefindModule | null> | null = null;
 let unavailable = false;
 
-async function loadPagefind() {
+async function loadPagefind(): Promise<PagefindModule | null> {
   if (pagefind) return pagefind;
   if (unavailable) return null;
   if (loading) return loading;
@@ -23,18 +39,12 @@ async function loadPagefind() {
   }
 
   const pagefindUrl = new URL('/pagefind/pagefind.js', window.location.origin).href;
-  loading = fetch(pagefindUrl, { method: 'HEAD' })
-    .then(function (res) {
-      if (!res.ok) {
-        unavailable = true;
-        return null;
-      }
-      return import(/* @vite-ignore */ pagefindUrl).then(function (mod) {
-        pagefind = mod;
-        if (mod.options) mod.options({ excerptLength: 30 });
-        if (mod.init) mod.init();
-        return mod;
-      });
+  loading = import(/* @vite-ignore */ pagefindUrl)
+    .then(function (mod: PagefindModule) {
+      pagefind = mod;
+      if (mod.options) mod.options({ excerptLength: 30 });
+      if (mod.init) mod.init();
+      return mod;
     })
     .catch(function () {
       unavailable = true;
@@ -43,38 +53,39 @@ async function loadPagefind() {
   return loading;
 }
 
-export function initSearch() {
-  const input = document.getElementById('search-input');
+export function initSearch(): void {
+  const input = document.getElementById('search-input') as HTMLInputElement | null;
   const resultsEl = document.getElementById('search-results');
   if (!input || !resultsEl || input.dataset.searchBound === '1') return;
   input.dataset.searchBound = '1';
 
   let activeIndex = -1;
 
-  function highlightWrap(html) {
+  function highlightWrap(html: string): string {
     return html;
   }
 
-  async function render(query) {
+  async function render(query: string): Promise<void> {
     const q = query.trim();
     if (!q) {
-      resultsEl.innerHTML = '';
+      resultsEl!.innerHTML = '';
       return;
     }
     const pf = await loadPagefind();
     if (!pf) {
-      resultsEl.innerHTML = '';
+      resultsEl!.innerHTML = '';
       return;
     }
     const search = await pf.search(q);
     if (!search || !search.results || !search.results.length) {
-      resultsEl.innerHTML = '<div class="empty">no matches</div>';
+      const emptyText = resultsEl!.dataset.emptyText || 'no matches';
+      resultsEl!.innerHTML = '<div class="empty">' + escapeHtml(emptyText) + '</div>';
       activeIndex = -1;
       return;
     }
     const top = search.results.slice(0, 20);
     const datas = await Promise.all(top.map(function (r) { return r.data(); }));
-    resultsEl.innerHTML = datas
+    resultsEl!.innerHTML = datas
       .map(function (d, i) {
         const title = (d.meta && d.meta.title) || d.url;
         return (
@@ -89,28 +100,28 @@ export function initSearch() {
     setActive(0);
   }
 
-  function escapeHtml(s) {
+  function escapeHtml(s: string): string {
     return String(s).replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' } as Record<string, string>)[c];
     });
   }
 
-  function setActive(i) {
-    const items = resultsEl.querySelectorAll('.result');
+  function setActive(i: number): void {
+    const items = resultsEl!.querySelectorAll<HTMLElement>('.result');
     items.forEach(function (el, idx) {
       el.classList.toggle('is-active', idx === i);
       if (idx === i) el.scrollIntoView({ block: 'nearest' });
     });
   }
 
-  let debounce;
+  let debounce: number | undefined;
   input.addEventListener('input', function () {
-    clearTimeout(debounce);
-    debounce = setTimeout(function () { render(input.value); }, 80);
+    if (debounce) clearTimeout(debounce);
+    debounce = window.setTimeout(function () { render(input.value); }, 80);
   });
 
   input.addEventListener('keydown', function (e) {
-    const items = resultsEl.querySelectorAll('.result');
+    const items = resultsEl!.querySelectorAll<HTMLElement>('.result');
     if (e.key === 'ArrowDown') {
       e.preventDefault();
       if (!items.length) return;

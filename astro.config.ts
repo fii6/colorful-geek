@@ -1,6 +1,7 @@
 import { defineConfig } from 'astro/config';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
+import { parse as parseYaml } from 'yaml';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import expressiveCode from 'astro-expressive-code';
@@ -8,17 +9,27 @@ import { pluginCollapsibleSections } from '@expressive-code/plugin-collapsible-s
 import { pluginLineNumbers } from '@expressive-code/plugin-line-numbers';
 import rehypeSlug from 'rehype-slug';
 import rehypeAutolinkHeadings from 'rehype-autolink-headings';
+import { toString as hastToString } from 'hast-util-to-string';
 import remarkGithubBlockquoteAlert from 'remark-github-blockquote-alert';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
+import type { Plugin as VitePlugin } from 'vite';
 import { siteConfig, themeConfig } from './src/lib/site-config.js';
+import { postPathFromId, pagePathFromId } from './src/lib/paths.js';
 import { pluginCustomCopyButton } from './src/plugins/expressive-code/custom-copy-button.ts';
 import { pluginLanguageBadge } from './src/plugins/expressive-code/language-badge.ts';
 
+interface MdNode {
+  type?: string;
+  lang?: string;
+  value?: string;
+  children?: MdNode[];
+}
+
 function remarkMermaidBlock() {
-  const escape = (s) =>
+  const escape = (s: unknown): string =>
     String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  const walk = (node) => {
+  const walk = (node: MdNode): void => {
     const kids = node && node.children;
     if (!Array.isArray(kids)) return;
     for (let i = 0; i < kids.length; i++) {
@@ -30,44 +41,40 @@ function remarkMermaidBlock() {
       }
     }
   };
-  return (tree, file) => {
+  return (tree: MdNode, file: { data: { astro?: { frontmatter?: { mermaid?: boolean } } } }) => {
     if (file.data.astro?.frontmatter?.mermaid !== true) return;
     walk(tree);
   };
 }
 
-function rehypeKatexFrontmatter(options) {
+function rehypeKatexFrontmatter(options?: Parameters<typeof rehypeKatex>[0]) {
   const transform = rehypeKatex(options);
-  return (tree, file) => {
+  return (tree: unknown, file: { data: { astro?: { frontmatter?: { math?: boolean } } } }) => {
     if (file.data.astro?.frontmatter?.math !== true) return;
-    return transform(tree, file);
+    return (transform as (t: unknown, f: unknown) => unknown)(tree, file);
   };
 }
 
-// Build a Map of URL pathname → lastmod ISO string, scanned from
-// src/content/posts and src/content/pages frontmatter. The sitemap
+// Build a Map of URL pathname → lastmod ISO string by scanning the content
+// directories and parsing each file's YAML frontmatter. The sitemap
 // integration's serialize() hook reads from this map so search engines
 // know when each page actually changed.
-function buildLastmodMap() {
-  const map = new Map();
-  // Extract a scalar value for `key` from a YAML frontmatter block.
-  // Handles plain, single-quoted, and double-quoted values. Block scalars
-  // (`>`, `|`) and arrays/maps return null — those forms aren't used for
-  // dates in this project.
-  const fmDate = (text, key) => {
-    const re = new RegExp(`^${key}:[ \\t]*(.+?)[ \\t]*$`, 'm');
-    const m = text.match(re);
-    if (!m) return null;
-    let v = m[1];
-    if (v === '>' || v === '|' || v === '>-' || v === '|-') return null;
-    // strip a matching pair of surrounding quotes
-    if ((v.startsWith('"') && v.endsWith('"') && v.length >= 2) ||
-        (v.startsWith("'") && v.endsWith("'") && v.length >= 2)) {
-      v = v.slice(1, -1);
-    }
-    return v.trim() || null;
+//
+// URL path computation is delegated to src/lib/paths.ts so the keys here
+// match the routes that posts.ts / pages emit at runtime — the two used
+// to drift (e.g. foo/index.md was keyed as /posts/foo/index/ here but
+// served at /posts/foo/, which silently broke every post's lastmod).
+function buildLastmodMap(): Map<string, string> {
+  const map = new Map<string, string>();
+  const extractIso = (front: unknown): string | null => {
+    if (!front || typeof front !== 'object') return null;
+    const f = front as Record<string, unknown>;
+    const raw = f.updated ?? f.date;
+    if (raw == null) return null;
+    const d = raw instanceof Date ? raw : new Date(String(raw));
+    return Number.isNaN(+d) ? null : d.toISOString();
   };
-  const scan = (dir, toPath, base = dir) => {
+  const scan = (dir: string, toPath: (id: string) => string, base: string = dir): void => {
     let entries;
     try { entries = readdirSync(dir, { withFileTypes: true }); }
     catch (e) { return; }
@@ -79,31 +86,29 @@ function buildLastmodMap() {
       }
       if (!ent.isFile()) continue;
       if (!/\.(md|mdx)$/.test(ent.name)) continue;
-      const slug = relative(base, full).replace(/\\/g, '/').replace(/\.(md|mdx)$/, '');
+      const id = relative(base, full).replace(/\\/g, '/');
       const text = readFileSync(full, 'utf8');
-      const fmMatch = text.match(/^---\n([\s\S]*?)\n---/);
-      const front = fmMatch ? fmMatch[1] : '';
-      const updated = fmDate(front, 'updated') || fmDate(front, 'date');
-      let iso;
-      if (updated) {
-        const d = new Date(updated);
-        if (!Number.isNaN(+d)) iso = d.toISOString();
+      const fmMatch = text.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+      let iso: string | null = null;
+      if (fmMatch) {
+        try { iso = extractIso(parseYaml(fmMatch[1])); }
+        catch (e) {}
       }
       if (!iso) {
         try { iso = statSync(full).mtime.toISOString(); } catch (e) {}
       }
-      if (iso) map.set(toPath(slug), iso);
+      if (iso) map.set(toPath(id), iso);
     }
   };
-  scan('./src/content/posts', (slug) => `/posts/${slug}/`);
-  scan('./src/content/pages', (slug) => `/${slug}/`);
+  scan('./src/content/posts', postPathFromId);
+  scan('./src/content/pages', pagePathFromId);
   return map;
 }
 
 // Strip legacy .woff fallbacks from fontsource-emitted @font-face blocks and
 // drop the matching .woff assets from the bundle. Every modern browser
 // supports woff2; shipping woff doubles the font payload for no benefit.
-function stripWoffPlugin() {
+function stripWoffPlugin(): VitePlugin {
   return {
     name: 'strip-woff-fallback',
     generateBundle(_options, bundle) {
@@ -111,7 +116,7 @@ function stripWoffPlugin() {
         if (chunk.type === 'asset' && fileName.endsWith('.css')) {
           const src = typeof chunk.source === 'string'
             ? chunk.source
-            : new TextDecoder().decode(chunk.source);
+            : new TextDecoder().decode(chunk.source as Uint8Array);
           const next = src.replace(
             /,\s*url\([^)]+\)\s*format\(\s*["']woff["']\s*\)/g,
             ''
@@ -135,17 +140,25 @@ const expressiveCodePlugins = [
 if (postConfig.copy_code !== false) expressiveCodePlugins.push(pluginCustomCopyButton());
 if (postConfig.lang_badge !== false) expressiveCodePlugins.push(pluginLanguageBadge());
 
-const remarkPlugins = [remarkMermaidBlock];
+const remarkPlugins: unknown[] = [remarkMermaidBlock];
 if (postConfig.callouts !== false) remarkPlugins.push(remarkGithubBlockquoteAlert);
 remarkPlugins.push(remarkMath);
 
-const rehypePlugins = [rehypeSlug];
+const rehypePlugins: unknown[] = [rehypeSlug];
 if (postConfig.heading_anchors !== false) {
   rehypePlugins.push([
     rehypeAutolinkHeadings,
     {
       behavior: 'prepend',
-      properties: { className: ['headerlink'], ariaHidden: 'true', tabIndex: -1 },
+      properties: (element: { children?: unknown[] }) => {
+        const text = hastToString(element as never).trim();
+        return {
+          className: ['headerlink'],
+          ariaHidden: 'true',
+          tabIndex: -1,
+          ariaLabel: text ? `Permalink to ${text}` : 'Permalink',
+        };
+      },
     },
   ]);
 }
@@ -189,9 +202,9 @@ export default defineConfig({
           terminalTitlebarBorderBottomColor: 'none',
         },
         textMarkers: {
-          delHue: 0,
-          insHue: 140,
-          markHue: 210,
+          delHue: '0',
+          insHue: '140',
+          markHue: '210',
         },
       },
       frames: {
@@ -206,14 +219,14 @@ export default defineConfig({
           const lastmod = LASTMOD_MAP.get(path);
           if (lastmod) item.lastmod = lastmod;
         } catch (e) {}
-        if (item.url.endsWith('/')) item.changefreq = 'weekly';
+        if (item.url.endsWith('/')) item.changefreq = 'weekly' as never;
         return item;
       },
     }),
   ],
   markdown: {
-    remarkPlugins,
-    rehypePlugins,
+    remarkPlugins: remarkPlugins as never,
+    rehypePlugins: rehypePlugins as never,
   },
   vite: {
     plugins: [stripWoffPlugin()],

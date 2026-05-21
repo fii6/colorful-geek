@@ -33,7 +33,7 @@ The site itself builds and previews without the Pagefind index. Search requires 
 
 ## Site & theme configuration
 
-All configuration lives in `src/lib/site-config.js`:
+All configuration lives in `src/lib/site-config.ts`:
 
 - `siteConfig.url`, `title`, `author`, `description`, `language` — top-level site
 - `themeConfig.brand`, `header`, `menu`, `sidebar`, `profile`, `post`, `license`, `reward`, `appearance`, `footer`, `friend_links`, `favicon`, `since`
@@ -80,13 +80,13 @@ Static pages live under `src/content/pages/*.md`.
 | --- | --- |
 | `src/content/posts/` | Blog posts |
 | `src/content/pages/` | Static pages |
-| `src/lib/site-config.js` | Site and theme configuration |
+| `src/lib/site-config.ts` | Site and theme configuration |
 | `src/components/` | Shared UI components |
 | `src/layouts/BaseLayout.astro` | Page shell |
 | `src/pages/` | Routes and listing pages |
 | `src/styles/` | Global theme styles |
 | `public/` | Static assets copied to the site root |
-| `astro.config.mjs` | Astro, Markdown, Mermaid, KaTeX, sitemap, and syntax-highlight configuration |
+| `astro.config.ts` | Astro, Markdown, Mermaid, KaTeX, sitemap, and syntax-highlight configuration |
 
 ---
 

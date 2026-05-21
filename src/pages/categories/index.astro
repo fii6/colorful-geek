@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import { getPublishedPosts, buildTaxonomy, categoryPath, formatDate } from '~/lib/posts';
-import { t } from '~/lib/i18n.js';
+import { t, format } from '~/lib/i18n.js';
 
 const posts = await getPublishedPosts();
 const categories = buildTaxonomy(posts, 'categories').map((cat) => {
@@ -15,15 +15,15 @@ const categories = buildTaxonomy(posts, 'categories').map((cat) => {
 <BaseLayout pageType="categories" title={t('categories.title')}>
   <section class="taxonomy taxonomy-index categories-page file-manager">
     <header class="fm-toolbar">
-      <div class="fm-nav-buttons" aria-hidden="true">
-        <span class="fm-nav-btn is-disabled" title="Back">
+      <div class="fm-nav-buttons">
+        <span class="fm-nav-btn is-disabled" title={t('categories.nav_back')} aria-hidden="true">
           <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><path d="M9.78 12.78a.75.75 0 0 1-1.06 0L4.47 8.53a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 1 1 1.06 1.06L6.06 8l3.72 3.72a.75.75 0 0 1 0 1.06Z"/></svg>
         </span>
-        <span class="fm-nav-btn is-disabled" title="Forward">
+        <span class="fm-nav-btn is-disabled" title={t('categories.nav_forward')} aria-hidden="true">
           <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><path d="M6.22 3.22a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 1 1-1.06-1.06L9.94 8 6.22 4.28a.75.75 0 0 1 0-1.06Z"/></svg>
         </span>
-        <a class="fm-nav-btn" href="/" title="Home">
-          <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><path d="M6.906 14v-3.594a.5.5 0 0 1 .5-.5h1.187a.5.5 0 0 1 .5.5V14h2.937a.5.5 0 0 0 .5-.5V7.687l-4.531-4.53L3.469 7.687V13.5a.5.5 0 0 0 .5.5h2.937Zm.094-12.281 5.594 5.594V13.5a1.5 1.5 0 0 1-1.5 1.5H4.969a1.5 1.5 0 0 1-1.5-1.5V7.313L7 1.719a.5.5 0 0 1 .707 0Z"/></svg>
+        <a class="fm-nav-btn" href="/" aria-label={t('categories.nav_home')} title={t('categories.nav_home')}>
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M6.906 14v-3.594a.5.5 0 0 1 .5-.5h1.187a.5.5 0 0 1 .5.5V14h2.937a.5.5 0 0 0 .5-.5V7.687l-4.531-4.53L3.469 7.687V13.5a.5.5 0 0 0 .5.5h2.937Zm.094-12.281 5.594 5.594V13.5a1.5 1.5 0 0 1-1.5 1.5H4.969a1.5 1.5 0 0 1-1.5-1.5V7.313L7 1.719a.5.5 0 0 1 .707 0Z"/></svg>
         </a>
       </div>
       <div class="fm-pathbar" role="navigation">
@@ -61,7 +61,7 @@ const categories = buildTaxonomy(posts, 'categories').map((cat) => {
             </span>
             <span class="fm-cell fm-cell-items">
               <span class="fm-count">{cat.length}</span>
-              <span class="fm-count-label">{cat.length === 1 ? 'item' : 'items'}</span>
+              <span class="fm-count-label">{t(cat.length === 1 ? 'categories.fm_count_one' : 'categories.fm_count_many')}</span>
             </span>
             <span class="fm-cell fm-cell-modified">
               {cat.modified ? (
@@ -76,9 +76,9 @@ const categories = buildTaxonomy(posts, 'categories').map((cat) => {
     </ul>
 
     <footer class="fm-statusbar">
-      <span>{categories.length} {categories.length === 1 ? 'folder' : 'folders'}</span>
+      <span>{format(t('categories.status_folders'), { n: categories.length })}</span>
       <span class="fm-statusbar-sep">·</span>
-      <span>{posts.length} {posts.length === 1 ? 'post' : 'posts'} total</span>
+      <span>{format(t('categories.status_posts_total'), { n: posts.length })}</span>
     </footer>
   </section>
 </BaseLayout>

@@ -1,8 +1,6 @@
 ---
 import { siteConfig, themeConfig } from '~/lib/site-config.js';
 import { absoluteUrl as toAbsoluteUrl, jsonLdSerialize } from '~/lib/posts';
-import '@fontsource/inter/latin-400.css';
-import '@fontsource/inter/latin-700.css';
 import '@fontsource/jetbrains-mono/latin-400.css';
 import '@fontsource/jetbrains-mono/latin-700.css';
 import jetbrainsMono400Url from '@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2?url';
@@ -63,7 +61,6 @@ const twitterHandle = siteConfig.twitter_handle
 
 // Resource hints
 const hintOrigins = new Set<string>();
-const crossOriginHosts = new Set<string>();
 if (cover && /^https?:\/\//.test(cover)) {
   try { hintOrigins.add(new URL(cover).origin); } catch (e) {}
 }
@@ -154,7 +151,7 @@ import '~/styles/main.css';
 
   {Array.from(hintOrigins).map((origin) => (
     <>
-      <link rel="preconnect" href={origin} crossorigin={crossOriginHosts.has(origin) ? '' : undefined} />
+      <link rel="preconnect" href={origin} />
       <link rel="dns-prefetch" href={origin} />
     </>
   ))}

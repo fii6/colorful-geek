@@ -3,6 +3,7 @@
 import { getCollection } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
 import { siteConfig } from './site-config.js';
+import { postPathFromId, postSlugFromId } from './paths.js';
 
 export type PostEntry = CollectionEntry<'posts'>;
 export type TaxonomyField = 'categories' | 'tags';
@@ -45,11 +46,11 @@ export function normalizeList(v?: string | string[] | null): string[] {
 }
 
 export function postSlug(entry: Pick<PostEntry, 'id'>): string {
-  return entry.id.replace(/\.(md|mdx)$/, '').replace(/\/index$/, '');
+  return postSlugFromId(entry.id);
 }
 
 export function postPath(entry: Pick<PostEntry, 'id'>): string {
-  return `/posts/${postSlug(entry)}/`;
+  return postPathFromId(entry.id);
 }
 
 export async function getPublishedPosts(): Promise<PostEntry[]> {

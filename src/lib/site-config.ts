@@ -1,7 +1,102 @@
 // Single source of truth for site + theme settings.
 // Central site and theme configuration.
 
-export const siteConfig = {
+export type Language = 'zh-CN' | 'en';
+
+export interface SiteConfig {
+  url: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  keywords: string;
+  author: string;
+  language: Language;
+  date_format: string;
+  per_page: number;
+  feed: { path: string };
+  og_image: string | undefined;
+  twitter_handle: string;
+}
+
+export interface ThemeConfig {
+  brand: { title: string; window_controls: boolean; logo_text: string };
+  header: { show_search: boolean; show_theme_toggle: boolean };
+  menu: Record<string, string>;
+  sidebar: {
+    enable: boolean;
+    position: 'left' | 'right';
+    widgets: string[];
+    show_on: string[];
+  };
+  profile: {
+    enable: boolean;
+    avatar: boolean;
+    username: string;
+    bio: string;
+    social: Record<string, string>;
+  };
+  post: {
+    toc: boolean;
+    toc_max_depth: number;
+    reading_progress: boolean;
+    copy_code: boolean;
+    related_posts: number;
+    show_updated: boolean;
+    fancybox: boolean;
+    external_link: boolean;
+    heading_anchors: boolean;
+    callouts: boolean;
+    lang_badge: boolean;
+  };
+  license: {
+    enable: boolean;
+    type: 'by' | 'by-sa' | 'by-nc' | 'by-nc-sa' | 'by-nd' | 'by-nc-nd' | 'zero';
+    version: string;
+    url: string | undefined;
+  };
+  reward: {
+    enable: boolean;
+    title: string;
+    description: string;
+    methods: { name: string; qrcode: string }[];
+  };
+  back_to_top: { enable: boolean; threshold: number };
+  search: { enable: boolean; hotkey: string };
+  appearance: {
+    default_mode: 'dark' | 'light';
+    toggle: boolean;
+    font_mono: string;
+    font_sans: string;
+    title_font_family: string;
+    accent: string;
+    theme_color: string;
+    title_separator: string;
+    article_font_family: string;
+  };
+  custom_css: string[];
+  custom_js: string[];
+  assets: {
+    katex_css: string;
+    fancybox_css: string;
+    fancybox_js: string;
+    mermaid_esm: string;
+  };
+  footer: {
+    copyright: string;
+    show_powered_by: boolean;
+    links: { name: string; url: string }[];
+  };
+  friend_links: {
+    name: string;
+    url: string;
+    avatar: string;
+    description: string;
+  }[];
+  favicon: string;
+  since: string;
+}
+
+export const siteConfig: SiteConfig = {
   url: 'https://ericlee.pages.dev',
   title: 'Colorful Geek',
   subtitle: 'A terminal-style blog',
@@ -19,7 +114,7 @@ export const siteConfig = {
   twitter_handle: 'x_ericlee',
 };
 
-export const themeConfig = {
+export const themeConfig: ThemeConfig = {
   brand: {
     title: 'Colorful Geek',
     window_controls: true,
@@ -73,18 +168,16 @@ export const themeConfig = {
 
   license: {
     enable: true,
-    type: 'by-nc-sa', // by | by-sa | by-nc | by-nc-sa | by-nd | by-nc-nd | zero
+    type: 'by-nc-sa',
     version: '4.0',
-    url: undefined, // optional override
+    url: undefined,
   },
 
   reward: {
     enable: false,
     title: '请作者喝杯咖啡 ☕',
     description: '如果觉得这篇文章对你有帮助,可以请我喝杯咖啡 ❤️',
-    methods: [
-      // { name: '微信', qrcode: '/img/reward-wechat.png' },
-    ],
+    methods: [],
   },
 
   back_to_top: {
@@ -98,10 +191,10 @@ export const themeConfig = {
   },
 
   appearance: {
-    default_mode: 'light', // 'dark' | 'light'
+    default_mode: 'light',
     toggle: true,
     font_mono: '"JetBrains Mono", "Fira Code", "SFMono-Regular", "Menlo", "Consolas", monospace',
-    font_sans: '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", sans-serif',
+    font_sans: '-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", sans-serif',
     title_font_family:
       '-apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "微软雅黑", "PingFang SC", "Hiragino Sans GB", sans-serif',
     accent: '#58a6ff',
