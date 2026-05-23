@@ -31,17 +31,21 @@ const tags = showTags ? buildTaxonomy(posts, 'tags') : [];
     if (widget === 'profile' && showProfile) {
       return (
         <section class="widget widget-profile">
+          <span class="profile-aurora" aria-hidden="true"></span>
           <div class="widget-body">
             {profile.avatar !== false && (
-              <Image
-                class="profile-avatar"
-                src={avatarImg}
-                alt="avatar"
-                width={64}
-                height={64}
-                decoding="async"
-                loading="lazy"
-              />
+              <div class="profile-avatar-wrap">
+                <Image
+                  class="profile-avatar"
+                  src={avatarImg}
+                  alt="avatar"
+                  width={64}
+                  height={64}
+                  decoding="async"
+                  loading="lazy"
+                />
+                <span class="profile-status" aria-hidden="true"></span>
+              </div>
             )}
             <div class="profile-name">{profile.username || siteConfig.author}</div>
             {profile.bio && <div class="profile-bio">{profile.bio}</div>}

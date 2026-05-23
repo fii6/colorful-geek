@@ -194,16 +194,121 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* profile widget */
+/* =========================================================================
+   Profile widget — premium card with gradient ring + aurora + status pulse
+   ========================================================================= */
+.widget.widget-profile {
+  position: relative;
+  isolation: isolate;
+  background:
+    linear-gradient(155deg,
+      color-mix(in srgb, var(--brand-blue) 7%, var(--bg-subtle)) 0%,
+      var(--bg-subtle) 48%,
+      color-mix(in srgb, var(--brand-magenta) 6%, var(--bg-subtle)) 100%);
+  border: 1px solid var(--border-default);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, #ffffff 6%, transparent),
+    0 1px 2px rgba(0, 0, 0, 0.08),
+    0 12px 28px -14px color-mix(in srgb, var(--brand-blue) 35%, transparent);
+  transition: var(--transition);
+}
+.widget.widget-profile:hover {
+  border-color: color-mix(in srgb, var(--brand-blue) 35%, var(--border-default));
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, #ffffff 8%, transparent),
+    0 2px 4px rgba(0, 0, 0, 0.1),
+    0 18px 36px -14px color-mix(in srgb, var(--brand-blue) 45%, transparent);
+}
+
+/* Subtle aurora orb behind avatar */
+.profile-aurora {
+  position: absolute;
+  top: -40px; right: -50px;
+  width: 180px; height: 180px;
+  background:
+    radial-gradient(circle at center,
+      color-mix(in srgb, var(--brand-blue) 30%, transparent) 0%,
+      transparent 65%);
+  filter: blur(24px);
+  pointer-events: none;
+  z-index: 0;
+}
+
 .widget-profile .widget-body {
+  position: relative;
+  z-index: 1;
   text-align: center;
 }
+
+/* Avatar — gradient conic ring + soft glow */
+.profile-avatar-wrap {
+  position: relative;
+  display: inline-block;
+  margin: 0 auto 8px;
+  padding: 2px;
+  border-radius: 50%;
+  background: conic-gradient(from 140deg,
+    var(--brand-magenta),
+    var(--done-fg),
+    var(--brand-blue),
+    var(--accent-fg),
+    var(--brand-magenta));
+  transition: transform var(--transition-duration) var(--transition-timing);
+}
+.profile-avatar-wrap::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  background: inherit;
+  filter: blur(8px);
+  opacity: 0.4;
+  z-index: -1;
+  transition: opacity var(--transition-duration) var(--transition-timing);
+}
+.widget-profile:hover .profile-avatar-wrap {
+  transform: rotate(-6deg) scale(1.02);
+}
+.widget-profile:hover .profile-avatar-wrap::before {
+  opacity: 0.65;
+}
 .profile-avatar {
+  display: block;
   width: 64px; height: 64px;
   border-radius: 50%;
-  border: 1px solid var(--border-default);
-  margin-bottom: 8px;
+  border: 2px solid var(--bg-subtle);
+  margin: 0;
+  transition: transform var(--transition-duration) var(--transition-timing);
 }
+.widget-profile:hover .profile-avatar {
+  transform: rotate(6deg);
+}
+
+/* Online status dot with pulse */
+.profile-status {
+  position: absolute;
+  bottom: 2px; right: 2px;
+  width: 11px; height: 11px;
+  border-radius: 50%;
+  background: var(--success-fg);
+  border: 2px solid var(--bg-subtle);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--success-fg) 60%, transparent),
+              0 0 10px color-mix(in srgb, var(--success-fg) 50%, transparent);
+  z-index: 2;
+}
+.profile-status::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 1.5px solid var(--success-fg);
+  animation: profile-status-pulse 2.4s ease-out infinite;
+}
+@keyframes profile-status-pulse {
+  0%   { transform: scale(0.85); opacity: 0.9; }
+  100% { transform: scale(2.4);  opacity: 0;   }
+}
+
 .profile-name {
   font-family: var(--font-sans);
   font-weight: 700;
@@ -215,6 +320,8 @@
   color: var(--fg-muted);
   margin: 6px 0 12px;
 }
+
+/* Social — refined chips */
 .profile-social {
   list-style: none;
   margin: 12px 0 0;
@@ -231,16 +338,19 @@
   width: 32px;
   height: 32px;
   color: var(--fg-muted);
-  background: var(--bg-default);
+  background: color-mix(in srgb, var(--bg-default) 85%, transparent);
   border: 1px solid var(--border-default);
   border-radius: 50%;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   transition: var(--transition);
 }
 .profile-social a:hover {
   color: var(--accent-fg);
   border-color: var(--accent-fg);
-  background: color-mix(in srgb, var(--accent-fg) 10%, var(--bg-default));
-  transform: translateY(-1px);
+  background: color-mix(in srgb, var(--accent-fg) 12%, var(--bg-default));
+  transform: translateY(-2px) scale(1.06);
+  box-shadow: 0 6px 14px color-mix(in srgb, var(--accent-fg) 25%, transparent);
 }
 
 /* Brand colors for profile social icons */
@@ -251,12 +361,12 @@
   color: #229ED9;
   border-color: #229ED9;
   background: color-mix(in srgb, #229ED9 15%, var(--bg-default));
-  box-shadow: 0 6px 16px color-mix(in srgb, #229ED9 22%, transparent);
+  box-shadow: 0 6px 16px color-mix(in srgb, #229ED9 28%, transparent);
 }
 .profile-social a[data-social="email"]:hover {
   border-color: #EA4335;
   background: color-mix(in srgb, #EA4335 12%, var(--bg-default));
-  box-shadow: 0 6px 16px color-mix(in srgb, #EA4335 22%, transparent);
+  box-shadow: 0 6px 16px color-mix(in srgb, #EA4335 28%, transparent);
 }
 /* Keep the gradient fill on email even when the link gets a color override */
 .profile-social a[data-social="email"] .social-svg-email path {
@@ -278,4 +388,13 @@
   height: auto;
   padding: 4px 10px;
   border-radius: 999px;
+}
+
+/* Respect reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .profile-status::after { animation: none; }
+  .widget-profile:hover .profile-avatar-wrap,
+  .widget-profile:hover .profile-avatar {
+    transform: none;
+  }
 }
