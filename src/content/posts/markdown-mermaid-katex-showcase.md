@@ -8,6 +8,7 @@ tags:
   - mermaid
   - katex
   - 效果展示
+math: true
 description: "把 colorful-geek 主题对 Markdown、Mermaid 图表与 KaTeX 公式的渲染效果集中放到一篇文章里,既是样式速查,也是排版参考。"
 ---
 
